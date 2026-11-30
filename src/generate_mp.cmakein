@@ -30,8 +30,7 @@ def parseArguments():
   Alexandria Chemistry Toolkit (ACT, see https://github.com/dspoel/ACT/wiki).
   It will read and process Gaussian output files from the Alexandria Library,
   that you can download from https://zenodo.org/record/1170597.
-  Optionally, experimental data can be added to the molprop file, for this you have to
-  download that database from the ACT wiki. Since the script can take quite some time
+  Since the script can take quite some time
   it runs in parallel using all the available CPU cores on your computer.
   
   Give the directory containing the library with the option -lib. Without it
@@ -51,7 +50,6 @@ def parseArguments():
   parser.add_argument("-o", "--output",            help="Output file, default "+output, type=str, default=output)
   gentop = "ACS-pg.xml"
   parser.add_argument("-ff", "--force_field",      help="Force field input file, default "+gentop, type=str, default=gentop)
-  parser.add_argument("-db", "--database",         help="Optional SQLite database containing experimental data, default none", type=str, default="")
   xmldir = "xmldir"
   parser.add_argument("-xmldir", "--xmldir",       help="Directory for molecule.xml files, leave empty to use the current directory", type=str, default=xmldir)
   parser.add_argument("-skip", "--skip_build",     help="Do not rebuild the xml files for molecules", action="store_true")
@@ -153,7 +151,7 @@ def make_index_list(mols, block_length):
   return index_list
 
 def run_merge(mols, block_length, methods:str, edit_mp:str, xmldir:str, gentop:str,
-              database:str, maxpot, output:str, sdf_ok=False):
+              maxpot, output:str, sdf_ok=False):
 
   index_list = make_index_list(mols, block_length)
   print("Compounds will be merged in %s blocks with a maximum of %s molecules.\nTemporary files will be deleted after merging all molecules." % ((len(index_list)-1), block_length))
@@ -180,8 +178,6 @@ def run_merge(mols, block_length, methods:str, edit_mp:str, xmldir:str, gentop:s
 
   if len(temp_files.strip().split()) > 0:
     command = ("%s -ff %s -o %s -mp %s" % (edit_mp, gentop, output, temp_files))
-    if len(database) > 0:
-      command += " -db " + database
     print(command)
     os.system(command)
     os.system("rm %s" % temp_files)
@@ -230,4 +226,4 @@ if __name__ == "__main__":
   
   block_length = 2000  
   run_merge(mols, block_length, args.methods, edit_mp, args.xmldir,
-            gentop, args.database, maxpot, args.output)
+            gentop, maxpot, args.output)
