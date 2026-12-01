@@ -47,8 +47,43 @@ import argparse, copy, inspect, math, sys, shutil
 from actutils import alexandria_program
 from enum import Enum
 
-# Should correspond to both ACT and OpenMM
+# For the correction of particle mesh Ewald for excluded pairs. The
+# Coulomb interaction itself is in the force field file.
 ONE_4PI_EPS0 = 138.93545758
+
+# The format of the OpenMM force field files of alexandria gentop that this
+# interface reads, ActOpenMMFormat in the file (openMMFormat in
+# openmm_xml.h of ACT).
+openMMFormat = 2
+
+# The global parameters of the electrostatics in the force field file that
+# are set here, see add_custom_forces
+ewaldAlpha = "act_ewald_alpha"
+rfShift    = "act_rf_shift"
+
+def checkFormat(xmlfile:str):
+    """
+    Stop if an OpenMM force field file with custom nonbonded forces of ACT
+    is not in the format that this interface reads. Files without such
+    forces, which OpenMM computes by itself, are read whatever their format.
+    """
+    import xml.etree.ElementTree as ET
+    root   = ET.parse(xmlfile).getroot()
+    found  = root.findtext("Info/ActOpenMMFormat")
+    custom = any(parameter.get("name", "").startswith("pot-")
+                 for force in root.iter("CustomNonbondedForce")
+                 for parameter in force.iter("GlobalParameter"))
+    try:
+        number = int(found) if found is not None else None
+    except ValueError:
+        sys.exit("Incorrect ActOpenMMFormat '%s' in %s" % ( found, xmlfile ))
+    if number is not None and number > openMMFormat:
+        sys.exit("The OpenMM force field file %s has format %d, made by a newer version of alexandria than this interface, which reads format %d. Please update ACT-utilities." %
+                 ( xmlfile, number, openMMFormat ))
+    if custom and number != openMMFormat:
+        sys.exit("The OpenMM force field file %s has %s, this interface reads format %d. Please make the file again with alexandria gentop -openmm of the same version as ACT-utilities." %
+                 ( xmlfile, "format %d" % number if number is not None else "no format (made by an older version of alexandria)",
+                   openMMFormat ))
 
 def loadResidueBonds(xmlfile:str):
     """
@@ -457,14 +492,6 @@ class CombinationRules:
                 mydict[param] = self.combTwoString(self.comb[param], param+"1", param+"2", param)
         return mydict
 
-    def gaussianString(self)->str:
-        if qdistDict[self.qdist] == qDist.Gaussian:
-            return "select(zeta1*zeta2, erf((zeta1*zeta2*r)/sqrt((zeta1^2)+(zeta2^2))), select(zeta1+zeta2, select(zeta1, erf(zeta1*r), erf(zeta2*r)), 1))"
-        elif qdistDict[self.qdist] == qDist.Point:
-            return "1"
-        else:
-            sys.exit("No support for charge distribution type %s" % self.qdist)
-
 class ActForce:
     def __init__(self, fcname:str, fgnumber:int):
         self.fcname = fcname
@@ -559,6 +586,7 @@ class ActOpenMMSim:
 
     def gen_ff(self):
         if None != self.xmlfile:
+            checkFormat(self.xmlfile)
             self.forcefield  = ForceField(self.xmlfile)
             loadResidueBonds(self.xmlfile)
             self.txt.write("force field            %s\n" % self.xmlfile)
@@ -579,6 +607,7 @@ class ActOpenMMSim:
             if not os.path.exists(self.xmloutfile):
                 sys.exit("Failed running '%s'" % mycmd)
             self.txt.write("Succesfully generated an OpenMM force field file %s from ACT force field %s\n" % (self.xmloutfile, self.actfile))
+            checkFormat(self.xmloutfile)
             self.forcefield = ForceField(self.xmloutfile)
             loadResidueBonds(self.xmloutfile)
         # The PDB file is read after the bonds of the residues are known
@@ -596,34 +625,21 @@ class ActOpenMMSim:
             return parameter
 
     def init_force_groups(self)->int:
+        """
+        Give each force a force group of its own, such that the energy of
+        each can be reported, also of forces with the same name.
+        """
         self.force_group = {}
         self.fgnumber    = {}
-        # First, copy existing force groups, but with only one force per group
-        max_fg = -1
-        self.count_forces("Init force group 1")
-        for force in self.system.getForces():
-            fcname   = force.getName()
-            fgnumber = force.getForceGroup()
-            # Find largest group while we are at it
-            max_fg   = max(max_fg, fgnumber)
-            if not fgnumber in self.force_group:
-                self.force_group[fgnumber] = fcname
-                self.fgnumber[fcname]      = fgnumber
-        # Now give remaining forces new force group numbers
-        self.count_forces("Init force group 2")
-        for force in self.system.getForces():
-            fcname   = force.getName()
-            if not fcname in self.fgnumber:
-                max_fg += 1
-                force.setForceGroup(max_fg)
-                self.force_group[max_fg] = fcname
-                self.fgnumber[fcname]    = max_fg
-        self.count_forces("Init force group 3")
+        self.count_forces("Init force group")
+        for number, force in enumerate(self.system.getForces()):
+            fcname = force.getName()
+            force.setForceGroup(number)
+            self.force_group[number] = fcname
+            self.fgnumber[fcname]    = number
         if self.verbose:
             for force in self.system.getForces():
                 self.txt.write("System: %s group %d\n" % ( force.getName(), force.getForceGroup()))
-            for group in self.force_group:
-                self.txt.write("Self: %s group %d\n" % ( self.force_group[group], group ))
         return len(self.force_group.keys())
 
     def add_force_group(self, force, newfg:bool):
@@ -880,39 +896,38 @@ class ActOpenMMSim:
     # CODE FOR ALEXANDRIA NONBONDED FORCES
     ################################################
     def add_customnb(self, force):
+        """
+        Find out what a custom nonbonded force of the force field file is
+        from the names of its global parameters, which alexandria gentop
+        writes: pot- with the potential, cr- with the combination rule of a
+        parameter, and nexcl, the number of exclusions. The force gets a
+        name and is used as it is, with the energy expression of the file.
+        """
         potname = None
-        isVdw   = False
+        kind    = None
         for i in range(force.getNumGlobalParameters()):
             param = force.getGlobalParameterName(i)
             value = force.getGlobalParameterDefaultValue(i)
             # Analyze the parameter
             if param.startswith("pot-"):
-                correct = True
-                if param[4:] in VdWDict:
-                    potname = param[4:]
-                    force.setName(param[4:])
-                    self.vdw = potname
-                    VdWDict[self.vdw]["expression"] = force.getEnergyFunction()
-                    isVdw    = True
-                    self.comb.vdw = self.vdw
-                elif param[4:].startswith("COULOMB_"):
-                    qqname = param[12:]
-                    if qqname in qdistDict:
-                        self.qdist = qqname
-                        self.comb.qdist = qqname
-                    else:
-                        correct = False
-                elif param[4:] in SpecialDict:
-                    # TODO think of what to do here
-                    # correct = False
-                    force.setName(param[4:])
-                    potname = param[4:]
+                pot = param[4:]
+                if pot in VdWDict:
+                    kind          = "vdw"
+                    potname       = "VanderWaals" + pot
+                    self.vdw      = pot
+                    self.comb.vdw = pot
+                elif pot.startswith("COULOMB_") and pot[8:] in qdistDict:
+                    kind            = "coulomb"
+                    self.qdist      = pot[8:]
+                    self.comb.qdist = pot[8:]
+                    potname         = "Coulomb" + self.qdist
+                elif pot in SpecialDict:
+                    kind    = "special"
+                    potname = pot
                 else:
                     # Without this the force would be used as it is in the
                     # force field file, or not at all
-                    correct = False
-                if not correct:
-                    sys.exit("The potential '%s' of the force field file is not supported by the ACT interface to OpenMM" % param[4:])
+                    sys.exit("The potential '%s' of the force field file is not supported by the ACT interface to OpenMM" % pot)
             elif param.startswith("cr-"):
                 if param.endswith("Exp"):
                     cparm, crule = param[3:-3].split("_")
@@ -925,20 +940,21 @@ class ActOpenMMSim:
                         self.comb.add_rule(cparm, crule)
                     except:
                         sys.exit("Invalid combination rule '%s'" % ( param[3:] ) )
-            elif param.startswith("prefactor-"):
-                VdWDict[self.vdw]["prefactor"] = param[10:]
             elif param.startswith("nexcl"):
                 # Zero is a number of exclusions as well
                 if self.nexcl is None:
                     self.nexcl = value
                 elif self.nexcl != value:
                     sys.exit("Different exclusions provided for different forces, this is not supported")
+            elif param in [ ewaldAlpha, rfShift ]:
+                # Set in add_custom_forces
+                pass
             else:
                 sys.exit("Unknown global parameter '%s'" % param)
 
         if potname:
             force.setName(potname)
-            self.customnbs.append( { "pot": potname, "force": force, "vdw": isVdw } )
+            self.customnbs.append( { "pot": potname, "force": force, "vdw": kind == "vdw", "kind": kind } )
 
     def init_forces(self):
         """
@@ -967,29 +983,36 @@ class ActOpenMMSim:
         DDDforce       = "CustomManyParticleForce"
         self.customnbs = []
         self.my_shell = None
-        # Loop over all forces
-        for force in self.system.getForces():
+        # The custom nonbonded forces of the force field file get their
+        # names first, the force groups come after that
+        grouped = []
+        for index, force in enumerate(self.system.getForces()):
             fname = force.getName()
             if self.verbose:
                 self.txt.write("Found force %s force group %d\n" % (fname, force.getForceGroup() ) )
-            if fname == cnbname:
-                # CustomNonbond
+            if fname in [ cnbname, DDDforce ]:
+                # Custom nonbonded forces and three body dispersion
                 self.add_customnb(force)
-                self.add_force_group(force, False)
-            elif fname == DDDforce:
-                # Three body dispersion
-                self.add_customnb(force)
-                self.add_force_group(force, False)
+                grouped.append(index)
             elif dforce == fname:
-                self.add_force_group(force, False)
+                grouped.append(index)
                 self.find_shells_cores(force)
+        for index in grouped:
+            self.add_force_group(self.system.getForce(index), False)
         if qdistDict[self.qdist] == qDist.Slater:
             raise NotImplementedError(
                 "Slater screening is not implemented in the ACT OpenMM backend; "
                 "using point-charge screening would change the force field.")
-        if len(self.customnbs) == 0:
+        # The Van der Waals and Coulomb forces of the force field file
+        for cnb in self.customnbs:
+            if cnb.get("kind") == "vdw":
+                self.custom_vdw = cnb["force"]
+            elif cnb.get("kind") == "coulomb":
+                self.custom_coulomb = cnb["force"]
+        if not any(cnb["vdw"] for cnb in self.customnbs):
+            # OpenMM computes Van der Waals and Coulomb itself
             self.useOpenMMForce = True
-        elif self.useOpenMMForce and any(cnb["vdw"] for cnb in self.customnbs):
+        elif self.useOpenMMForce:
             # alexandria gentop writes a custom force unless the native
             # NonbondedForce of OpenMM computes the same: Lennard-Jones
             # with an arithmetic sigma and a geometric epsilon, and point
@@ -1009,14 +1032,18 @@ class ActOpenMMSim:
             self.txt.write(f"Number of particles (incl. vsites and drudes):  {self.system.getNumParticles()}\n")
         self.count_forces("Direct space 3")
 
-    def makeVdWFunc(self)->bool:
-        vdwParamNames       = VdWDict[self.vdw]["params"]
-        expr = "expression"
-        if not expr in VdWDict[self.vdw]:
-            if not self.vdw == dictVdW[VdW.LJ12_6]:
-                print("No energy expression provided for potential %s" % self.vdw)
-            return False
-        self.vdw_expression = ( "%s" % VdWDict[self.vdw][expr] )
+    def setup_vdw_force(self):
+        """
+        Complete the energy expression of the Van der Waals force of the
+        force field file, which has the potential in terms of the
+        parameters of a pair of particles: add the combination rules of
+        the force field, and with LJPME the term that goes with the
+        dispersion that OpenMM computes in reciprocal space.
+        """
+        force         = self.custom_vdw
+        vdwParamNames = VdWDict[self.vdw]["params"]
+        # The potential, and the definitions that it needs
+        potential, _, definitions = force.getEnergyFunction().partition(";")
         # Not a whole lot of documentation around, but this seems OK.
         # Have to verify that it is the same in OpenMM though.
         # https://manual.gromacs.org/documentation/2019/reference-manual/functions/long-range-vdw.html
@@ -1024,66 +1051,40 @@ class ActOpenMMSim:
         if self.nonbondedMethod == LJPME:
             # NB! the minus sign
             # TODO: IS THIS CORRECT? SHOULD THE SIGN BE REVERSED IN THE NORMAL VDW?
+            # See https://github.com/AlexandriaChemistry/ACT/issues/1717
             self.vdw_pme_excl_corr_expression = ( "-((1-exp(-(%s*r)^2)*(1+(%s*r)^2+0.5*(%s*r)^4))*c6/r^6)" %
                                                  ( self.alphaPME, self.alphaPME, self.alphaPME) )
             if self.debug:
                 self.txt.write("DBG: vdw_pme_excl_corr_expression '%s'\n" % self.vdw_pme_excl_corr_expression)
-            self.vdw_expression += self.vdw_pme_excl_corr_expression
+            potential += self.vdw_pme_excl_corr_expression
             self.vdw_pme_excl_corr_expression += ";"
-        if self.useOpenMMForce:
-            return True
-
-        # close energy expressions
-        self.vdw_expression           += ";"
-        pref = "prefactor"
-        if pref in VdWDict[self.vdw] and len(VdWDict[self.vdw][pref]) > 0:
-            self.vdw_expression += ";" + VdWDict[self.vdw][pref] + "; "
-        # The statements have to be in this order! They are evaluated in the reverse order apparently.
+        expression = potential + ";"
+        if len(definitions.strip()) > 0:
+            expression += definitions.strip().rstrip(";") + ";"
+        # The statements have to be in this order! A definition can only
+        # use names that are defined after it.
         combdict = self.comb.combStrings()
         for pp in vdwParamNames:
-            self.vdw_expression += ('%s = %s;' % ( pp, combdict[pp] ))
+            if not pp in combdict:
+                sys.exit("No combination rule for parameter %s of %s in the force field file" % ( pp, self.vdw ))
+            expression += ('%s = %s;' % ( pp, combdict[pp] ))
         if self.nonbondedMethod == LJPME:
-            self.vdw_expression += ('c6 = sqrt(c61*c62);')
+            expression += ('c6 = sqrt(c61*c62);')
+        self.vdw_expression = expression
         self.txt.write("vdw_expression = '%s'\n" % self.vdw_expression)
- 
-        # custom van der Waals
-        self.custom_vdw = None
-        if not self.custom_vdw:
-            self.custom_vdw = openmm.CustomNonbondedForce(self.vdw_expression)
-            self.custom_vdw.setName("VanderWaals"+ self.vdw)
-        for pp in vdwParamNames:
-            self.custom_vdw.addPerParticleParameter(pp)
+        force.setEnergyFunction(expression)
+
         if self.nonbondedMethod == LJPME:
-            self.custom_vdw.addPerParticleParameter("c6")
-
-        if self.debug:
-            for i in range(self.custom_vdw.getNumPerParticleParameters()):
-                self.txt.write("self.custom_vdw parameter %d %s\n" % ( i, self.custom_vdw.getPerParticleParameterName(i)))
-        for index in range(self.nonbondedforce.getNumParticles()):
-            [ charge, sigma, epsilon ] = self.nonbondedforce.getParticleParameters(index)
-            ppp = None
-            if self.useOpenMMForce or len(self.customnbs) == 0:
-                ppp = [ self.get_value(sigma), self.get_value(epsilon) ]
-            else:
-                for cnb in self.customnbs:
-                    if cnb["vdw"]:
-                        ppp = list(cnb["force"].getParticleParameters(index))
-            if not ppp:
-                sys.exit("No vanderwaals function")
-            ppp = ppp[:len(vdwParamNames)]
-            # Compute the c6 for LJPME correction
-            if self.nonbondedMethod == LJPME:
+            # The dispersion coefficient of each particle for the correction
+            force.addPerParticleParameter("c6")
+            for index in range(force.getNumParticles()):
+                [ charge, sigma, epsilon ] = self.nonbondedforce.getParticleParameters(index)
+                ppp = list(force.getParticleParameters(index))
                 ppp.append(4*self.get_value(epsilon)*self.get_value(sigma)**6)
-
-            self.custom_vdw.addParticle(ppp)
-            if self.debug:
-                self.txt.write("index %d" % index)
-                myparm = self.custom_vdw.getParticleParameters(index)
-                for mypp in range(self.custom_vdw.getNumPerParticleParameters()):
-                    self.txt.write(" %s %g" % ( self.custom_vdw.getPerParticleParameterName(mypp),
-                                                myparm[mypp] ) )
-                self.txt.write("\n")
-        return True
+                force.setParticleParameters(index, ppp)
+        if self.debug:
+            for i in range(force.getNumPerParticleParameters()):
+                self.txt.write("Van der Waals parameter %d %s\n" % ( i, force.getPerParticleParameterName(i)))
 
     def set_nb_method(self, force):
         if self.nonbondedMethod == NoCutoff:
@@ -1135,96 +1136,74 @@ class ActOpenMMSim:
                            ( force.getNumParticles(), force.getName(), mynexcl ))
 
     def add_custom_forces(self):
+        """
+        Set up the nonbonded forces. OpenMM computes Lennard-Jones and point
+        charges itself. All else is in custom forces of the force field
+        file, one for Van der Waals and one for electrostatics, with their
+        energy expressions; here they get the settings of the simulation.
+        """
+        self.charges = []
+        for index in range(self.nonbondedforce.getNumParticles()):
+            charge, _, _ = self.nonbondedforce.getParticleParameters(index)
+            self.charges.append(self.get_value(charge))
         if self.useOpenMMForce:
             self.txt.write("Using native OpenMM forces\n")
             self.set_nb_method(self.nonbondedforce)
             self.do_force_settings(self.nonbondedforce)
-        else:
-            expression = None
-            # OpenMM uses Reaction Field if a Cutoff is specified. Even with
-            # a dielectric constant of 1, there is a constant off-set in the
-            # energy we have to take into account. If the dielectric constant
-            # is NOT 1, this will not work.
-            # http://docs.openmm.org/7.1.0/userguide/theory.html#coulomb-interaction-with-cutoff
-            if ('dielectricConstant' in self.sim_params.params and
-                1 != self.sim_params.getFloat('dielectricConstant')):
-                sys.exit("No support for dielectric constant other than 1.0 with custom forces")
-            # It seems this is not needed for PME, but it prevent confusing
-            # numbers in the log file.
-            if hasattr(self.nonbondedforce, 'setReactionFieldDielectric'):
-                if 'dielectricConstant' in self.sim_params.params:
-                    self.nonbondedforce.setReactionFieldDielectric(self.sim_params.getFloat('dielectricConstant'))
+            return
+        if not hasattr(self, "custom_coulomb"):
+            sys.exit("The force field file has a custom force for Van der Waals but none for electrostatics")
+        # OpenMM uses Reaction Field if a Cutoff is specified. Even with
+        # a dielectric constant of 1, there is a constant off-set in the
+        # energy we have to take into account. If the dielectric constant
+        # is NOT 1, this will not work.
+        # http://docs.openmm.org/7.1.0/userguide/theory.html#coulomb-interaction-with-cutoff
+        if ('dielectricConstant' in self.sim_params.params and
+            1 != self.sim_params.getFloat('dielectricConstant')):
+            sys.exit("No support for dielectric constant other than 1.0 with custom forces")
+        # It seems this is not needed for PME, but it prevent confusing
+        # numbers in the log file.
+        if hasattr(self.nonbondedforce, 'setReactionFieldDielectric'):
+            if 'dielectricConstant' in self.sim_params.params:
+                self.nonbondedforce.setReactionFieldDielectric(self.sim_params.getFloat('dielectricConstant'))
 
-            # Import info for Screened Charges
-            # https://github.com/openmm/openmm/issues/3676
-            elec_string = ""
-            screening   = "1"
-            if qdistDict[self.qdist] == qDist.Gaussian:
-                screening = "Gaussian"
-            # Madeleine's original solution:
-            # Keep native nonbondedforce and subtract short range point charge from
-            # the Gaussian charge.
-            if self.nonbondedMethod in [ PME, LJPME ]:
-                elec_string = ("((%s - erf(%s*r))/r)" % ( screening, self.alphaPME ) )
-            elif self.nonbondedMethod in [ CutoffNonPeriodic, CutoffPeriodic ]:
-                elec_string = ("(%s/r - %g)" % ( screening, 1.0/self.nonbondedCutoff ))
-            elif self.nonbondedMethod == NoCutoff:
-                elec_string = ("(%s/r)" % screening)
-            else:
-                sys.exit("Death horror")
-            self.qq_expression = ( '(%s*charge1*charge2*%s);' % ( ONE_4PI_EPS0, elec_string  ) )
-            if qdistDict[self.qdist] == qDist.Gaussian:
-                # Electrostatics is our screened Coulomb minus the point charge based potential
-                self.qq_expression += ( "Gaussian = %s;" % self.comb.gaussianString())
+        # The Coulomb expression of the force field file has two global
+        # parameters for the long range part, which are zero without
+        # cut-off. With particle mesh Ewald the native NonbondedForce
+        # computes the reciprocal space part with point charges, and the
+        # custom force the rest: the screened Coulomb interaction minus
+        # that of the point charges in reciprocal space, erf(alpha*r)/r,
+        # see https://github.com/openmm/openmm/issues/3676
+        # With a plain cut-off the potential is shifted to zero there.
+        globalValues = { ewaldAlpha: 0.0, rfShift: 0.0 }
+        if self.nonbondedMethod in [ PME, LJPME ]:
+            globalValues[ewaldAlpha] = self.alphaPME
+        elif self.nonbondedMethod in [ CutoffNonPeriodic, CutoffPeriodic ]:
+            globalValues[rfShift] = 1.0/self.nonbondedCutoff
+        elif self.nonbondedMethod != NoCutoff:
+            sys.exit("The nonbonded method %s is not supported with custom forces" % self.sim_params.getStr('nonbondedMethod'))
+        coulomb = self.custom_coulomb
+        found   = []
+        for i in range(coulomb.getNumGlobalParameters()):
+            name = coulomb.getGlobalParameterName(i)
+            if name in globalValues:
+                coulomb.setGlobalParameterDefaultValue(i, globalValues[name])
+                found.append(name)
+        if sorted(found) != sorted(globalValues.keys()):
+            sys.exit("The electrostatics of the force field file has no global parameters %s and %s" % ( ewaldAlpha, rfShift ))
+        if self.verbose:
+            self.txt.write("Electrostatics function %s '%s' with %s\n" %
+                           ( coulomb.getName(), coulomb.getEnergyFunction(), str(globalValues) ))
 
-            self.custom_coulomb = openmm.CustomNonbondedForce(self.qq_expression)
-            self.custom_coulomb.setName("Coulomb"+self.qdist)
-            if self.verbose:
-                self.txt.write("Created electrostatics function %s '%s'\n" % ( self.custom_coulomb.getName(), self.qq_expression))
-            self.custom_coulomb.addPerParticleParameter("charge")
-            if qdistDict[self.qdist] != qDist.Point:
-                self.custom_coulomb.addPerParticleParameter("zeta")
-
-        self.charges = []
-        for index in range(self.nonbondedforce.getNumParticles()):
-            if self.useOpenMMForce or qdistDict[self.qdist] == qDist.Point or len(self.customnbs) == 0:
-                *myparams, = self.nonbondedforce.getParticleParameters(index)
-                allParam   = {parameter: myparams[idx] for parameter, idx in self.parameter_indices[self.nonbondedforce.getName()].items()}
-                charge     = self.get_value(allParam["charge"])
-                if hasattr(self, "custom_coulomb"):
-                    self.custom_coulomb.addParticle([charge])
-                    if self.debug:
-                        self.txt.write(f"Adding {self.qdist} charge {charge} to particle {index}\n")
-            else:
-                for cnb in self.customnbs:
-                    if cnb["vdw"]:
-                        *myparams, = cnb["force"].getParticleParameters(index)
-                        allParam   = {parameter: myparams[idx] for parameter, idx in self.parameter_indices[cnb["force"].getName()].items()}
-                        if not "charge" in allParam:
-                            sys.exit("No charge in %s" % str(allParam))
-                        charge     = allParam["charge"]
-                        zeta       = allParam["zeta"]
-                        if hasattr(self, "custom_coulomb"):
-                            self.custom_coulomb.addParticle([charge, zeta]) # should these be turned into quantities as well?
-                            if self.debug:
-                                self.txt.write(f"Adding {self.qdist} charge {charge} and zeta {zeta} to particle {index}\n")
-            self.charges.append(charge)
-
-        # Van der Waals, is our custom potential
-        if self.makeVdWFunc():
-            # General settings for custom non-bonded potentials, if they are present!
-            self.do_force_settings(self.nonbondedforce)
-            # Only the van der Waals force can get a long range correction
-            for forcenm, longRange in [ ( "custom_vdw", self.useLongRangeCorrection() ),
-                                        ( "custom_coulomb", False ) ]:
-                if hasattr(self, forcenm):
-                    # This is now extremely ugly code
-                    force = getattr(self, forcenm)
-                    self.set_nb_method(force)
-                    self.do_force_settings(force, longRange)
-                    # Finally add it to the system forces. Well done!
-                    self.add_force_group(force, True)
-                    self.system.addForce(force)
+        # Van der Waals
+        self.setup_vdw_force()
+        # General settings for the nonbonded forces. Only the Van der
+        # Waals force can get a long range correction.
+        self.do_force_settings(self.nonbondedforce)
+        for force, longRange in [ ( self.custom_vdw, self.useLongRangeCorrection() ),
+                                  ( self.custom_coulomb, False ) ]:
+            self.set_nb_method(force)
+            self.do_force_settings(force, longRange)
 
     #################################################
 
@@ -1268,6 +1247,8 @@ class ActOpenMMSim:
                         *jparameters, = vdwforce.getParticleParameters(jatom)
                         fname = vdwforce.getName()
                         allParam      = {parameter: [iparameters[idx], jparameters[idx]] for parameter, idx in self.parameter_indices[fname].items()}
+                        # The charges are not in the Van der Waals force
+                        allParam["charge"] = [ self.charges[iatom], self.charges[jatom] ]
                         if self.debug:
                             self.txt.write(f" custom nonbonded force i {', '.join([f'{parameter}={iparameters[idx]}' for parameter, idx in self.parameter_indices[fname].items()])}\n")
                             self.txt.write(f" custom nonbonded force j {', '.join([f'{parameter}={jparameters[idx]}' for parameter, idx in self.parameter_indices[fname].items()])}\n")
@@ -1771,12 +1752,6 @@ class ActOpenMMSim:
             # Remove the default Non-Bonded with OpenMM
             self.txt.write("Will remove standard (OpenMM) NonBondedForce\n")
             self.del_force(self.nonbondedforce, False)
-        # TODO check whether this statement is correct.
-        # We remove the input vdw function that is now split over separate coulomb and vdw
-        for cnb in self.customnbs:
-            if cnb["vdw"]:
-                self.txt.write("Will remove CustomNonBondedForce %s\n" % cnb["pot"])
-                self.del_force(cnb["force"])
 
     def update_forces(self):
         for myforce in self.system.getForces():
