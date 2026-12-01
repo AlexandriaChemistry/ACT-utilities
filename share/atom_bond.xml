@@ -31,6 +31,31 @@
       <bondtype ai="0" aj="11" order="1"/>
     </bondtypes>
   </atombondtype>
+  <atombondtype name="guanidinium" smarts="[#6](~[#7](-[H])-[H])(~[#7](-[H])-[H])~[#7](-[H])-[H]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="c2" atomnumber="6"/>
+      <atomtype index="1" name="n2" atomnumber="7"/>
+      <atomtype index="2" name="hn" atomnumber="1"/>
+      <atomtype index="3" name="hn" atomnumber="1"/>
+      <atomtype index="4" name="n2" atomnumber="7"/>
+      <atomtype index="5" name="hn" atomnumber="1"/>
+      <atomtype index="6" name="hn" atomnumber="1"/>
+      <atomtype index="7" name="n2" atomnumber="7"/>
+      <atomtype index="8" name="hn" atomnumber="1"/>
+      <atomtype index="9" name="hn" atomnumber="1"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="1" aj="2" order="1"/>
+      <bondtype ai="1" aj="3" order="1"/>
+      <bondtype ai="0" aj="4" order="1.5"/>
+      <bondtype ai="4" aj="5" order="1"/>
+      <bondtype ai="4" aj="6" order="1"/>
+      <bondtype ai="0" aj="7" order="1.5"/>
+      <bondtype ai="7" aj="8" order="1"/>
+      <bondtype ai="7" aj="9" order="1"/>
+    </bondtypes>
+  </atombondtype>
   <atombondtype name="sulfate" smarts="[#16](=[#8])(=[#8])(-[#8-])-[#8-]" charge="-2" multiplicity="1">
     <atomtypes>
       <atomtype index="0" name="s3" atomnumber="16"/>
