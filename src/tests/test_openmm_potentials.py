@@ -414,10 +414,13 @@ class VanDerWaalsCorrectionTest(CompareTestBase):
         corrected = os.path.join(self.workDir, "corrected")
         os.makedirs(without)
         os.makedirs(corrected)
-        # The electrostatics of this force field, which has second charges
-        # on its atoms, differs a little between ACT and OpenMM. Therefore
-        # the correction of ACT, the difference between the energies with
-        # and without it, is compared with the force of OpenMM.
+        # The two molecules of this dimer do not have the same bond length,
+        # and ACT gives each its own charges, whereas OpenMM has the charges
+        # of the first molecule for both, see
+        # https://github.com/AlexandriaChemistry/ACT/issues/1721
+        # The Coulomb energies therefore differ a little. The correction of
+        # ACT, the difference between the energies with and without it, is
+        # compared with the force of OpenMM.
         reference = oc.compare(alexandria, source, structure, without, minimize=False)
         result    = oc.compare(alexandria, ff, structure, corrected, minimize=False)
         self.assertNotIn("BORN_MAYER", reference["forces"])
