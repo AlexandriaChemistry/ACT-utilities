@@ -337,7 +337,9 @@ class CombinationRules:
             return ("select(%s*%s,((2.0 * %s * %s)/( %s + %s )),0)" %  ( vara, varb, vara, varb, vara, varb ))
         elif "generalizedmean" == myrule:
             p = self.exponents.get(param, 0.0) if hasattr(self, 'exponents') and param else 0.0
-            if abs(p) < 1e-6:
+            # The geometric mean for small exponents, as ACT does
+            # (generalizedMean in combinationkernels.h)
+            if abs(p) < 0.1:
                 return self.geometricString(vara, varb)
             else:
                 return ("(0.5*(%s^(%g) + %s^(%g)))^(1.0/(%g))" % (vara, p, varb, p, p))
@@ -426,7 +428,10 @@ class CombinationRules:
             if hvs == self.comb[param].lower():
                 e12 = self.combTwoString("hogervorstepsilon", "epsilon1", "epsilon2", "epsilon")
                 if VdWDict[self.vdw]["func"] == VdW.WBHAM and param == sigma:
-                    mydict[sigma]  = ("select(epsilon,((((sqrt(((epsilon1*gamma1*(sigma1^6))/(gamma1-6)) * ((epsilon2*gamma2*(sigma2^6))/(gamma2-6)))*(gamma-6))/(epsilon*gamma))^(1.0/6.0))),0);")
+                    # With the epsilon of Hogervorst and the arithmetic mean of
+                    # gamma, whatever the rules of epsilon and gamma, as ACT
+                    # does (hogervorstSigma in combinationkernels.h)
+                    mydict[sigma]  = ("select(e12,(((sqrt(((epsilon1*gamma1*sigma1^6)/(gamma1-6)) * ((epsilon2*gamma2*sigma2^6)/(gamma2-6)))*((gamma1+gamma2)/2-6))/(e12*(gamma1+gamma2)/2))^(1.0/6.0)),0);e12=%s" % e12)
                 elif VdWDict[self.vdw]["func"] == VdW.GBHAM and param == 'rmin':
                     mydict["rmin"] = ("select(e12,(((sqrt(((epsilon1*gamma1*rmin1^6)/(gamma1-6)) * ((epsilon2*gamma2*rmin2^6)/(gamma2-6)))*((gamma1+gamma2)/2-6))/(e12*(gamma1+gamma2)/2))^(1.0/6.0)),0);e12=%s" % e12)
                 else:
@@ -1747,11 +1752,14 @@ class ActOpenMMSim:
         #### simtk.openmm.OpenMMException: Particle coordinate is nan
         pos = list(self.modeller.positions)
         drude_force = next(f for f in self.system.getForces() if isinstance(f, DrudeForce))
+        # The same displacements in each run if shellSeed is given
+        seed   = self.sim_params.getInt('shellSeed', 0)
+        random = np.random.default_rng(seed) if seed > 0 else np.random.default_rng()
         for i in range(drude_force.getNumParticles()):
             drude, parent, *_   = drude_force.getParticleParameters(i)
-            r_s                 = np.random.rand()*(self.maxDrudeDist-0.001) + 0.001
-            theta_s             = np.random.rand()*np.pi
-            phi_s               = np.random.rand()*np.pi*2
+            r_s                 = random.random()*(self.maxDrudeDist-0.001) + 0.001
+            theta_s             = random.random()*np.pi
+            phi_s               = random.random()*np.pi*2
             pos[drude]          = Vec3(pos[parent].x + r_s*np.sin(theta_s)*np.cos(phi_s),
                                        pos[parent].y + r_s*np.sin(theta_s)*np.sin(phi_s),
                                        pos[parent].z + r_s*np.cos(theta_s))

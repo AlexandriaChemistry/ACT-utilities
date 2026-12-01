@@ -104,6 +104,12 @@ if(BUILD_TESTING)
     add_test(NAME OpenMMEnergiesTest
              COMMAND ${Python3_EXECUTABLE} -m unittest -v test_openmm_energies
              WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+    add_test(NAME OpenMMPotentialsTest
+             COMMAND ${Python3_EXECUTABLE} -m unittest -v test_openmm_potentials
+             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+    add_test(NAME OpenMMRegressionTest
+             COMMAND ${Python3_EXECUTABLE} -m unittest -v test_openmm_regression
+             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
     add_test(NAME Coords2MolpropTest
              COMMAND ${Python3_EXECUTABLE} -m unittest -v test_coords2molprop
              WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
