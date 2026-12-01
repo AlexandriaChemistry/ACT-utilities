@@ -374,8 +374,9 @@ class InductionCorrectionTest(CompareTestBase):
         induction = { atom: { "a1dexp": ( 4000.0 if heavy(atom) else 300.0, "kJ/mol" ),
                               "a2dexp": ( 9000.0 if heavy(atom) else 900.0, "kJ/mol" ),
                               "bdexp":  ( 28.0 if heavy(atom) else 33.0, "1/nm" ) } for atom in atoms }
-        induction.update({ shell: { "a1dexp": ( 0.0, "kJ/mol" ), "a2dexp": ( 0.0, "kJ/mol" ),
-                                    "bdexp": ( 5.0, "1/nm" ) } for shell in shells })
+        # The shells take part in the correction too
+        induction.update({ shell: { "a1dexp": ( 1500.0, "kJ/mol" ), "a2dexp": ( 3000.0, "kJ/mol" ),
+                                    "bdexp": ( 25.0, "1/nm" ) } for shell in shells })
         ff = os.path.join(self.workDir, "induction.xml")
         oc.editForceField(os.path.join(testData, "forcefields", "ACS-pol.xml"), ff, {
             "VANDERWAALS": oc.interaction("VANDERWAALS", "WANG_BUCKINGHAM", vdw, options={ "nexcl": 2 },

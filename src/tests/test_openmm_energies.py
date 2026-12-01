@@ -260,5 +260,52 @@ class UnknownPotentialTest(unittest.TestCase):
         self.assertIn("TANG_TOENNIES", str(refused.exception))
         self.assertEqual([], sim.customnbs)
 
+@unittest.skipUnless(haveOpenMM, "OpenMM not available")
+class FormatTest(unittest.TestCase):
+    """
+    The interface reads force field files with custom nonbonded forces of
+    ACT only in its own format
+    """
+
+    def setUp(self):
+        self.workDir = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.workDir, ignore_errors=True)
+
+    def write(self, info:str, custom:bool)->str:
+        fileName = os.path.join(self.workDir, "ff.xml")
+        with open(fileName, "w") as outf:
+            outf.write('<ForceField>\n%s  <AtomTypes/>\n' % info)
+            if custom:
+                outf.write('  <CustomNonbondedForce energy="0" bondCutoff="0">\n'
+                           '    <GlobalParameter name="pot-LJ14_7" defaultValue="1"/>\n'
+                           '  </CustomNonbondedForce>\n')
+            outf.write('  <NonbondedForce coulomb14scale="1" lj14scale="1"/>\n</ForceField>\n')
+        return fileName
+
+    @staticmethod
+    def info(number)->str:
+        return "  <Info>\n    <ActOpenMMFormat>%s</ActOpenMMFormat>\n  </Info>\n" % str(number)
+
+    def test_format(self):
+        from act_openmm import checkFormat, openMMFormat
+        # The format of this interface, with and without custom forces
+        checkFormat(self.write(self.info(openMMFormat), True))
+        checkFormat(self.write(self.info(openMMFormat), False))
+        # A file of an older alexandria, without a format: only if OpenMM
+        # computes all forces itself
+        checkFormat(self.write("", False))
+        with self.assertRaises(SystemExit) as refused:
+            checkFormat(self.write("", True))
+        self.assertIn("alexandria gentop", str(refused.exception))
+        # A file of a newer alexandria
+        for custom in [ True, False ]:
+            with self.assertRaises(SystemExit) as refused:
+                checkFormat(self.write(self.info(openMMFormat + 1), custom))
+            self.assertIn("update ACT-utilities", str(refused.exception))
+        with self.assertRaises(SystemExit):
+            checkFormat(self.write(self.info("two"), True))
+
 if __name__ == "__main__":
     unittest.main()
