@@ -40,8 +40,10 @@
 
 from openmm import *
 from openmm.app import *
-from simtk.unit import *
-from simtk import openmm, unit
+from openmm.unit import *
+# After the lines above, which define another openmm
+import openmm
+from openmm import unit
 import numpy as np
 import argparse, copy, inspect, math, sys, shutil
 from actutils import alexandria_program
@@ -54,7 +56,7 @@ ONE_4PI_EPS0 = 138.93545758
 # The format of the OpenMM force field files of alexandria gentop that this
 # interface reads, ActOpenMMFormat in the file (openMMFormat in
 # openmm_xml.h of ACT).
-openMMFormat = 2
+openMMFormat = 3
 
 # The global parameters of the electrostatics in the force field file that
 # are set here, see add_custom_forces
@@ -107,38 +109,23 @@ def loadResidueBonds(xmlfile:str):
                                           "to":   bond.get("atomName2") })
     Topology.loadBondDefinitions(io.BytesIO(ET.tostring(definitions)))
 
-# To distinguish
-class VdW(Enum):
-    LJ8_6  = 1
-    LJ12_6 = 2
-    LJ14_7 = 3
-    WBHAM  = 4
-    GBHAM  = 5
-    TT2b   = 6
-    LJ12_6_4 = 7
-    BHAM   = 8
-    SLATER_ISA_TT = 9
-
-# Map strings to VdW entries. The dispersionTail is whether the potential
-# decays as a power of the distance, such that the long range correction of
-# OpenMM, which integrates it beyond the cut-off, applies, see
+# The Van der Waals potentials of an OpenMM force field file of alexandria
+# gentop that this interface knows. The energy expressions, with the
+# combination rules, are in the file. The dispersionTail is whether the
+# potential decays as a power of the distance, such that the long range
+# correction of OpenMM, which integrates it beyond the cut-off, applies, see
 # useLongRangeCorrection.
 VdWDict = {
-    'LJ8_6':  { "func": VdW.LJ8_6, "params": [ "sigma", "epsilon" ], "dispersionTail": True },
-    'LJ12_6': { "func": VdW.LJ12_6, "params": [ "sigma", "epsilon" ], "dispersionTail": True },
-    'LJ12_6_4': { "func": VdW.LJ12_6_4, "params": [ "sigma", "epsilon", "gamma" ], "dispersionTail": True },
-    'LJ14_7': { "func": VdW.LJ14_7, "params": [ "sigma", "epsilon", "gamma", "delta" ], "dispersionTail": True },
-    'WANG_BUCKINGHAM':  { "func": VdW.WBHAM, "params": [ "sigma", "epsilon", "gamma" ], "dispersionTail": True },
-    'GENERALIZED_BUCKINGHAM': { "func": VdW.GBHAM, "params": [ "rmin",  "epsilon", "gamma", "delta" ], "dispersionTail": True },
-    'BUCKINGHAM': { "func": VdW.BHAM, "params": [ "Abh", "bbh", "c6bh" ], "dispersionTail": True },
-    'TT2b': { "func": VdW.TT2b, "params": [ "Att2b", "bExchtt2b", "bDisptt2b", "c6tt2b", "c8tt2b", "c10tt2b" ], "dispersionTail": True },
-    'SLATER_ISA_TT': { "func": VdW.SLATER_ISA_TT, "params": [ "A", "bExch", "bDisp", "c6", "c8", "c10" ], "dispersionTail": True }
+    'LJ8_6':                  { "dispersionTail": True },
+    'LJ12_6':                 { "dispersionTail": True },
+    'LJ12_6_4':               { "dispersionTail": True },
+    'LJ14_7':                 { "dispersionTail": True },
+    'WANG_BUCKINGHAM':        { "dispersionTail": True },
+    'GENERALIZED_BUCKINGHAM': { "dispersionTail": True },
+    'BUCKINGHAM':             { "dispersionTail": True },
+    'TT2b':                   { "dispersionTail": True },
+    'SLATER_ISA_TT':          { "dispersionTail": True }
 }
-
-# Make reverse map as well.
-dictVdW = {}
-for key in VdWDict:
-    dictVdW[VdWDict[key]["func"]] = key
 
 class qDist(Enum):
     Point = 1
@@ -151,7 +138,9 @@ dictQdist = {}
 for key in qdistDict:
     dictQdist[qdistDict[key]] = key
 
-SpecialDict = { "BORN_MAYER": 0, "MACDANIEL_SCHMIDT": 0, "MORSE_BONDS": 0 }
+# The corrections of Van der Waals and induction, forces that are used as
+# they are in the file
+SpecialDict = { "BORN_MAYER": 0, "MACDANIEL_SCHMIDT": 0 }
 
 nbmethod = {
     'LJPME':          LJPME,
@@ -318,180 +307,6 @@ class SimParams:
             self.txt.write("Unknown or empty key '%s' in %s, using default value = '%s'\n" % ( key, self.filename, str(default) ))
             return default
 
-class CombinationRules:
-    def __init__(self, qdist:str, vdw:str):
-        self.qdist = qdist
-        self.vdw   = vdw
-        self.comb  = {}
-
-        # Use default combination rules of OpenMM if nothing is specified, maybe changed later
-        self.add_rule("epsilon", "geometric")
-        self.add_rule("sigma", "arithmetic")
-
-    def add_rule(self, param:str, rule:str):
-        self.comb[param] = rule
-
-    def rule(self, param:str)->str:
-        if not param in self.comb:
-            print("WARNING: No such parameter '%s' in combination rules" % param)
-            return "Cucumber"
-        else:
-            return self.comb[param]
-
-    def geometricString(self, vara:str, varb:str)->str:
-        return ("sqrt(%s*%s)" % ( vara, varb ))
-
-    def geometric(self, vara:float, varb:float)->float:
-        return eval(self.geometricString(str(vara), str(varb)))
-
-    def arithmeticString(self, vara:str, varb:str)->str:
-        return ("0.5*(%s+%s)" % ( vara, varb ))
-
-    def arithmetic(self, vara:float, varb:float)->float:
-        return eval(self.arithmeticString(str(vara), str(varb)))
-
-    def combTwoString(self, rule:str, vara:str, varb:str, param:str=None)->str:
-        myrule = rule.lower()
-        if "geometric" == myrule:
-            return self.geometricString(vara, varb)
-        elif "arithmetic" == myrule:
-            return self.arithmeticString(vara, varb)
-        elif "yang" == myrule:
-            return ("select(%s+%s, (%s*%s)*(%s+%s)/(%s*%s+%s*%s), 0)" % ( vara, varb, vara, varb, vara, varb, vara, vara, varb, varb ))
-        elif "waldmansigma" == myrule:
-            return ("(0.5*(%s^6 + %s^6))^(1.0/6.0)" % ( vara, varb ))
-        elif "volumetric" == myrule:
-            return ("(0.5*(%s^3 + %s^3))^(1.0/3.0)" % ( vara, varb ))
-        elif "inversesquare" == myrule:
-            return ("sqrt(2/(%s^(-2) + %s^(-2)))" % (vara, varb) )
-        elif "qisigma" == myrule:
-            return ("select(%s+%s,(%s^3+%s^3)/(%s^2+%s^2),0)" % ( vara, varb, vara, varb, vara, varb ))
-        elif "halgrenepsilon" == myrule:
-            return ("select(%s^2+%s^2,(4*%s*%s/(sqrt(%s)+sqrt(%s))^2),0)" % ( vara, varb, vara, varb, vara, varb ))
-        elif "hogervorstepsilon" == myrule:
-            return ("select(%s*%s,((2.0 * %s * %s)/( %s + %s )),0)" %  ( vara, varb, vara, varb, vara, varb ))
-        elif "generalizedmean" == myrule:
-            p = self.exponents.get(param, 0.0) if hasattr(self, 'exponents') and param else 0.0
-            # The geometric mean for small exponents, as ACT does
-            # (generalizedMean in combinationkernels.h)
-            if abs(p) < 0.1:
-                return self.geometricString(vara, varb)
-            else:
-                return ("(0.5*(%s^(%g) + %s^(%g)))^(1.0/(%g))" % (vara, p, varb, p, p))
-        else:
-            print("Ignoring unknown combination rule '%s'" % rule)
-            return ""
-
-    def combTwoFloats(self, param:str, vara:float, varb:float)->float:
-        myrule = self.comb[param].lower()
-        try:
-            mystring = self.combTwoString(myrule, vara, varb, param).replace("^", "**").replace("sqrt", "math.sqrt")
-            return eval(mystring)
-        except Exception as e:
-            if (vara + varb) == 0 and myrule in ["qisigma", "halgrenepsilon", "hogervorstepsilon", "yang"]:
-                return 0
-            else:
-                raise e
-
-    def combFloats(self, allParam:dict)->list:
-        mydict = {}
-        for param in self.comb.keys():
-            hve = "hogervorstepsilon"
-            hvs = "hogervorstsigma"
-            wme = "waldmanepsilon"
-            qie = "qiepsilon"
-            mng = "masongamma"
-            epsilon1 = allParam["epsilon"][0]
-            epsilon2 = allParam["epsilon"][1]
-            if "sigma" in allParam:
-                sigma1 = allParam["sigma"][0]
-                sigma2 = allParam["sigma"][1]
-            elif "rmin" in allParam:
-                rmin1 = allParam["rmin"][0]
-                rmin2 = allParam["rmin"][1]
-            if "gamma" in allParam:
-                gamma1 = allParam["gamma"][0]
-                gamma2 = allParam["gamma"][1]
-            if hvs == self.comb[param].lower():
-                e12 = self.combineTwoFloat(hve, epsilon1, epsilon2)
-                if e12 == 0:
-                    mydict[param] = 0
-                else:
-                    if VdWDict[self.vdw]["func"] == VdW.WBHAM and param == "sigma":
-                        mydict["sigma"]  = math.sqrt(((epsilon1*gamma1*sigma1**6)/(gamma1-6)) * ((epsilon2*gamma2*sigma2**6)/(gamma2-6)))*((gamma1+gamma2)/2-6)/(e12*(gamma1+gamma2)/2)**(1.0/6.0)
-                    elif VdWDict[self.vdw]["func"] == VdW.GBHAM and param == "rmin":
-                        mydict["rmin"]   = math.sqrt(((epsilon1*gamma1*rmin1**6)/(gamma1-6)) * ((epsilon2*gamma2*rmin2**6)/(gamma2-6)))*((gamma1+gamma2)/2-6)/(e12*(gamma1+gamma2)/2)**(1.0/6.0)
-                    else:
-                        sys.exit("Combination rule %s not supported for param %s and VdW function %s" % ( hvs, param, self.vdw ))
-            elif self.comb[param].lower() in [ wme, qie ]:
-                # Qi et al. use the epsilon of Waldman and Hagler
-                if "epsilon" == param:
-                    if "sigma" in allParam:
-                        dist1, dist2 = sigma1, sigma2
-                    elif "rmin" in allParam:
-                        dist1, dist2 = rmin1, rmin2
-                    else:
-                        sys.exit("Combination rule %s requires either sigma or rmin to calculate %s" % ( self.comb[param], param ))
-                    denominator = (dist1**6)+(dist2**6)
-                    # check for division by zero
-                    if denominator != 0:
-                        mydict["epsilon"] = math.sqrt(epsilon1*epsilon2)*(2*(dist1**3)*(dist2**3))/(denominator)
-                    else:
-                        mydict["epsilon"] = 0
-                else:
-                    sys.exit("Combination rule %s not supported for param %s" % ( self.comb[param], param ))
-            elif mng == self.comb[param].lower():
-                if "gamma" == param:
-                    sigmaIJ = math.sqrt(allParam["sigma"][0]*allParam["sigma"][1])
-                    mydict["gamma"] = sigmaIJ*(0.5*(allParam["gamma"][0]/allParam["sigma"][0]+allParam["gamma"][1]/allParam["sigma"][1]))
-                else:
-                    sys.exit("Combination rule %s not supported for param %s" % ( mng, param ))
-            else:
-                mydict[param] = self.combTwoFloats(param, allParam[param][0], allParam[param][1])
-        return mydict
-
-    def combStrings(self)->dict:
-        mydict  = {}
-        sigma   = "sigma"
-        epsilon = "epsilon"
-        hvs     = "hogervorstsigma"
-        wme     = "waldmanepsilon"
-        qie     = "qiepsilon"
-        mng     = "masongamma"
-        geom    = "geometric"
-        for param in self.comb.keys():
-            if hvs == self.comb[param].lower():
-                e12 = self.combTwoString("hogervorstepsilon", "epsilon1", "epsilon2", "epsilon")
-                if VdWDict[self.vdw]["func"] == VdW.WBHAM and param == sigma:
-                    # With the epsilon of Hogervorst and the arithmetic mean of
-                    # gamma, whatever the rules of epsilon and gamma, as ACT
-                    # does (hogervorstSigma in combinationkernels.h)
-                    mydict[sigma]  = ("select(e12,(((sqrt(((epsilon1*gamma1*sigma1^6)/(gamma1-6)) * ((epsilon2*gamma2*sigma2^6)/(gamma2-6)))*((gamma1+gamma2)/2-6))/(e12*(gamma1+gamma2)/2))^(1.0/6.0)),0);e12=%s" % e12)
-                elif VdWDict[self.vdw]["func"] == VdW.GBHAM and param == 'rmin':
-                    mydict["rmin"] = ("select(e12,(((sqrt(((epsilon1*gamma1*rmin1^6)/(gamma1-6)) * ((epsilon2*gamma2*rmin2^6)/(gamma2-6)))*((gamma1+gamma2)/2-6))/(e12*(gamma1+gamma2)/2))^(1.0/6.0)),0);e12=%s" % e12)
-                else:
-                    sys.exit("Combination rule %s not supported for param %s and VdW function %s" % ( hvs, param, self.vdw ))
-            elif self.comb[param].lower() in [ wme, qie ]:
-                # Qi et al. use the epsilon of Waldman and Hagler
-                if epsilon == param:
-                    if "rmin" in self.comb.keys():
-                        mydict[epsilon] = ("select(rmin1+rmin2, sqrt(epsilon1*epsilon2)*(2*(rmin1^3)*(rmin2^3))/((rmin1^6)+(rmin2^6)), 0)")
-                    elif sigma in self.comb.keys():
-                        mydict[epsilon] = ("select(sigma1+sigma2, sqrt(epsilon1*epsilon2)*(2*(sigma1^3)*(sigma2^3))/((sigma1^6)+(sigma2^6)), 0)")
-                    else:
-                        sys.exit("Combination rule %s requires either sigma or rmin to calculate %s" % ( wme, param ))
-                else:
-                    sys.exit("Combination rule %s not supported for param %s" % ( self.comb[param], param ))
-            elif mng == self.comb[param].lower():
-                if "gamma" == param:
-                    sigmaIJ = self.combTwoString(geom, "sigma1", "sigma2", "sigma")
-                    mydict["gamma"] = ("select(sigma1*sigma2,%s*(0.5*(gamma1/sigma1+gamma2/sigma2)),0)" % sigmaIJ)
-                else:
-                    sys.exit("Combination rule %s not supported for param %s" % ( mng, param ))
-            else:
-                mydict[param] = self.combTwoString(self.comb[param], param+"1", param+"2", param)
-        return mydict
-
 class ActForce:
     def __init__(self, fcname:str, fgnumber:int):
         self.fcname = fcname
@@ -548,19 +363,14 @@ class ActOpenMMSim:
             msg = ("WARNING: useLongRangeCorrection in %s is ignored, please use useDispersionCorrection, which applies to all van der Waals potentials.\n" % self.datfile)
             self.txt.write(msg)
             sys.stderr.write(msg)
-        # Default is 12-6 + Point charges, may be updated later.
+        # Default is 12-6 + Point charges, the force field file tells
+        # whether it is something else, see init_forces.
         self.qdist = dictQdist[qDist.Point]
-        self.vdw   = dictVdW[VdW.LJ12_6]
-        self.comb  = CombinationRules(self.qdist, self.vdw)
-        # Check which code path to choose
-        self.useOpenMMForce = False
-        if self.sim_params.getBool("useOpenMMForce", False):
-            if (qdistDict[self.qdist] == qDist.Point and VdWDict[self.vdw]["func"] == VdW.LJ12_6 and
-                self.comb.rule("epsilon").lower() == "geometric" and
-                self.comb.rule("sigma").lower() == "arithmetic"):
-                self.useOpenMMForce = True
-            else:
-                sys.exit("OpenMMForce routines are supported only with 'LJ12_6' (%s), 'Point' charges (%s) and 'geometric' combination rule for epsilon (%s) and 'arithmetic' for sigma (%s)" % ( self.vdw, self.qdist, self.comb.rule("epsilon").lower(), self.comb.rule("sigma").lower() ))
+        self.vdw   = 'LJ12_6'
+        # Whether the user asks for the forces of OpenMM itself, which is
+        # only possible if the force field file has no custom forces for
+        # Van der Waals and electrostatics, see init_forces.
+        self.useOpenMMForce = self.sim_params.getBool("useOpenMMForce", False)
         self.force_group = None
         self.txt_header()
         self.gen_ff()
@@ -899,9 +709,10 @@ class ActOpenMMSim:
         """
         Find out what a custom nonbonded force of the force field file is
         from the names of its global parameters, which alexandria gentop
-        writes: pot- with the potential, cr- with the combination rule of a
-        parameter, and nexcl, the number of exclusions. The force gets a
-        name and is used as it is, with the energy expression of the file.
+        writes: pot- with the potential and nexcl, the number of
+        exclusions. The force gets a name and is used as it is, with the
+        energy expression of the file, which has the combination rules of
+        the force field.
         """
         potname = None
         kind    = None
@@ -912,15 +723,13 @@ class ActOpenMMSim:
             if param.startswith("pot-"):
                 pot = param[4:]
                 if pot in VdWDict:
-                    kind          = "vdw"
-                    potname       = "VanderWaals" + pot
-                    self.vdw      = pot
-                    self.comb.vdw = pot
+                    kind     = "vdw"
+                    potname  = "VanderWaals" + pot
+                    self.vdw = pot
                 elif pot.startswith("COULOMB_") and pot[8:] in qdistDict:
-                    kind            = "coulomb"
-                    self.qdist      = pot[8:]
-                    self.comb.qdist = pot[8:]
-                    potname         = "Coulomb" + self.qdist
+                    kind       = "coulomb"
+                    self.qdist = pot[8:]
+                    potname    = "Coulomb" + self.qdist
                 elif pot in SpecialDict:
                     kind    = "special"
                     potname = pot
@@ -928,18 +737,6 @@ class ActOpenMMSim:
                     # Without this the force would be used as it is in the
                     # force field file, or not at all
                     sys.exit("The potential '%s' of the force field file is not supported by the ACT interface to OpenMM" % pot)
-            elif param.startswith("cr-"):
-                if param.endswith("Exp"):
-                    cparm, crule = param[3:-3].split("_")
-                    if not hasattr(self.comb, "exponents"):
-                        self.comb.exponents = {}
-                    self.comb.exponents[cparm] = value
-                else:
-                    try:
-                        cparm, crule = param[3:].split("_")
-                        self.comb.add_rule(cparm, crule)
-                    except:
-                        sys.exit("Invalid combination rule '%s'" % ( param[3:] ) )
             elif param.startswith("nexcl"):
                 # Zero is a number of exclusions as well
                 if self.nexcl is None:
@@ -1017,10 +814,8 @@ class ActOpenMMSim:
             # NonbondedForce of OpenMM computes the same: Lennard-Jones
             # with an arithmetic sigma and a geometric epsilon, and point
             # charges.
-            rules = ", ".join("%s %s" % ( self.comb.rule(param), param ) for param in VdWDict[self.vdw]["params"]
-                              if param in self.comb.comb)
-            sys.exit("useOpenMMForce cannot be used: the native force of OpenMM does not compute the %s potential with %s charges and the combination rules of the force field (%s). Please remove useOpenMMForce from %s." %
-                     ( self.vdw, self.qdist, rules, self.datfile ))
+            sys.exit("useOpenMMForce cannot be used: the native force of OpenMM does not compute the %s potential with %s charges and the combination rules of the force field. Please remove useOpenMMForce from %s." %
+                     ( self.vdw, self.qdist, self.datfile ))
         # Check whether the user wants us to use OpenMM forces or ACT forces
         # If we should use OpenMMForce routines
         if not self.useOpenMMForce:
@@ -1034,21 +829,20 @@ class ActOpenMMSim:
 
     def setup_vdw_force(self):
         """
-        Complete the energy expression of the Van der Waals force of the
-        force field file, which has the potential in terms of the
-        parameters of a pair of particles: add the combination rules of
-        the force field, and with LJPME the term that goes with the
-        dispersion that OpenMM computes in reciprocal space.
+        The Van der Waals force of the force field file has its whole
+        energy expression, with the combination rules of the force field.
+        Only with LJPME it gets a term, for the dispersion that OpenMM
+        computes in reciprocal space.
         """
-        force         = self.custom_vdw
-        vdwParamNames = VdWDict[self.vdw]["params"]
-        # The potential, and the definitions that it needs
-        potential, _, definitions = force.getEnergyFunction().partition(";")
-        # Not a whole lot of documentation around, but this seems OK.
-        # Have to verify that it is the same in OpenMM though.
-        # https://manual.gromacs.org/documentation/2019/reference-manual/functions/long-range-vdw.html
+        force = self.custom_vdw
         self.vdw_pme_excl_corr_expression = None
+        self.vdw_expression = force.getEnergyFunction()
         if self.nonbondedMethod == LJPME:
+            # The potential, and the definitions that it needs
+            potential, _, definitions = force.getEnergyFunction().partition(";")
+            # Not a whole lot of documentation around, but this seems OK.
+            # Have to verify that it is the same in OpenMM though.
+            # https://manual.gromacs.org/documentation/2019/reference-manual/functions/long-range-vdw.html
             # NB! the minus sign
             # TODO: IS THIS CORRECT? SHOULD THE SIGN BE REVERSED IN THE NORMAL VDW?
             # See https://github.com/AlexandriaChemistry/ACT/issues/1717
@@ -1056,35 +850,22 @@ class ActOpenMMSim:
                                                  ( self.alphaPME, self.alphaPME, self.alphaPME) )
             if self.debug:
                 self.txt.write("DBG: vdw_pme_excl_corr_expression '%s'\n" % self.vdw_pme_excl_corr_expression)
-            potential += self.vdw_pme_excl_corr_expression
+            # The dispersion coefficient of a pair for LJPME is the
+            # geometric mean of those of the particles, which is how OpenMM
+            # computes the reciprocal space part. This has nothing to do
+            # with the combination rules of the force field.
+            self.vdw_expression = ( potential + self.vdw_pme_excl_corr_expression + ";" +
+                                    definitions.strip().rstrip(";") + "; c6 = sqrt(c61*c62);" )
             self.vdw_pme_excl_corr_expression += ";"
-        expression = potential + ";"
-        if len(definitions.strip()) > 0:
-            expression += definitions.strip().rstrip(";") + ";"
-        # The statements have to be in this order! A definition can only
-        # use names that are defined after it.
-        combdict = self.comb.combStrings()
-        for pp in vdwParamNames:
-            if not pp in combdict:
-                sys.exit("No combination rule for parameter %s of %s in the force field file" % ( pp, self.vdw ))
-            expression += ('%s = %s;' % ( pp, combdict[pp] ))
-        if self.nonbondedMethod == LJPME:
-            expression += ('c6 = sqrt(c61*c62);')
-        self.vdw_expression = expression
-        self.txt.write("vdw_expression = '%s'\n" % self.vdw_expression)
-        force.setEnergyFunction(expression)
-
-        if self.nonbondedMethod == LJPME:
-            # The dispersion coefficient of each particle for the correction
+            force.setEnergyFunction(self.vdw_expression)
+            # The dispersion coefficient of each particle
             force.addPerParticleParameter("c6")
             for index in range(force.getNumParticles()):
                 [ charge, sigma, epsilon ] = self.nonbondedforce.getParticleParameters(index)
                 ppp = list(force.getParticleParameters(index))
                 ppp.append(4*self.get_value(epsilon)*self.get_value(sigma)**6)
                 force.setParticleParameters(index, ppp)
-        if self.debug:
-            for i in range(force.getNumPerParticleParameters()):
-                self.txt.write("Van der Waals parameter %d %s\n" % ( i, force.getPerParticleParameterName(i)))
+        self.txt.write("vdw_expression = '%s'\n" % self.vdw_expression)
 
     def set_nb_method(self, force):
         if self.nonbondedMethod == NoCutoff:
@@ -1406,11 +1187,6 @@ class ActOpenMMSim:
                 qq_pme_excl_corr_self = openmm.CustomCompoundBondForce(1, qq_pme_excl_corr_self_expression)
                 qq_pme_excl_corr_self.addPerBondParameter("charge")
                 qq_pme_excl_corr_self.setName("CoulombPMESelfEnergy")
-
-        combdict = self.comb.combStrings()
-        if self.debug:
-            for param in combdict:
-                self.txt.write("%s = %s\n" % ( param, combdict[param] ))
 
         # Now loop over missing exclusions
         for ( iatom, jatom ) in self.nb_excl:

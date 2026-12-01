@@ -389,6 +389,45 @@ class InductionCorrectionTest(CompareTestBase):
         self.check("induction correction", ff, os.path.join(testData, "molecules", "water_dimer.pdb"),
                    forces=[ "MACDANIEL_SCHMIDT", "VanderWaalsWANG_BUCKINGHAM", "DrudeForce" ])
 
+class VanDerWaalsCorrectionTest(CompareTestBase):
+    """
+    The Born-Mayer correction of Van der Waals with the Kronecker
+    combination rule: only between a virtual site and an atom. With
+    hydrogen fluoride with virtual sites of the force field HF-LJ14-7 of
+    the test data, to which the correction is added.
+    """
+
+    def test_born_mayer_kronecker(self):
+        source    = os.path.join(testData, "forcefields", "HF-LJ14-7.xml")
+        structure = os.path.join(testData, "molecules", "hydrogen-fluoride#hydrogen-fluoride.pdb")
+        # Not zero for the atoms either, such that a pair of atoms or of
+        # virtual sites would count if the rule were another one
+        correction = oc.interaction("VDWCORRECTION", "BORN_MAYER",
+                                    { "f":    { "aexp": ( 9000.0, "kJ/mol" ),  "bexp": ( 30.0, "1/nm" ) },
+                                      "hf":   { "aexp": ( 2000.0, "kJ/mol" ),  "bexp": ( 35.0, "1/nm" ) },
+                                      "v2f1": { "aexp": ( 60000.0, "kJ/mol" ), "bexp": ( 28.0, "1/nm" ) },
+                                      "v2f2": { "aexp": ( 20000.0, "kJ/mol" ), "bexp": ( 33.0, "1/nm" ) } },
+                                    rules={ "aexp": "Kronecker", "bexp": "Arithmetic" }, options={ "nexcl": 2 })
+        ff = os.path.join(self.workDir, "bornmayer.xml")
+        oc.editForceField(source, ff, {}, added=[ correction ])
+        without = os.path.join(self.workDir, "without")
+        corrected = os.path.join(self.workDir, "corrected")
+        os.makedirs(without)
+        os.makedirs(corrected)
+        # The electrostatics of this force field, which has second charges
+        # on its atoms, differs a little between ACT and OpenMM. Therefore
+        # the correction of ACT, the difference between the energies with
+        # and without it, is compared with the force of OpenMM.
+        reference = oc.compare(alexandria, source, structure, without, minimize=False)
+        result    = oc.compare(alexandria, ff, structure, corrected, minimize=False)
+        self.assertNotIn("BORN_MAYER", reference["forces"])
+        self.assertIn("BORN_MAYER", result["forces"])
+        actCorrection = result["single"][0] - reference["single"][0]
+        self.assertGreater(abs(actCorrection), 1.0)
+        self.assertAlmostEqual(actCorrection, result["forces"]["BORN_MAYER"], delta=5e-4)
+        # The rest is as without the correction
+        self.assertAlmostEqual(reference["single"][1], result["single"][1] - result["forces"]["BORN_MAYER"], delta=1e-6)
+
 class BondedTest(CompareTestBase):
     """ The bond and angle potentials, on water """
 

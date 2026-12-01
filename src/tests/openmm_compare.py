@@ -141,14 +141,20 @@ def interaction(itype:str, function:str, parameters:dict, rules:dict=None,
         text += '    </parameterlist>\n'
     return text + '  </interaction>'
 
-def editForceField(source:str, target:str, interactions:dict):
+def editForceField(source:str, target:str, interactions:dict, added:list=None):
     """
     Copy the ACT force field file source to target, with the interactions
     in the dictionary, from the type of an interaction to its new text,
-    replaced.
+    replaced, and with the texts of the interactions in added, which the
+    force field does not have, added to it.
     """
     with open(source) as inf:
         ff = inf.read()
+    for text in added or []:
+        ff, count = re.subn(r'(  <interaction type="VANDERWAALS")', lambda m: "  " + text + "\n" + m.group(1),
+                            ff, count=1)
+        if count != 1:
+            raise RuntimeError("No Van der Waals interaction in %s" % source)
     for itype, text in interactions.items():
         # An interaction without parameters is an empty element
         ff, count = re.subn(r'<interaction type="%s"[^>]*(/>|[^/]>.*?</interaction>)' % itype,

@@ -429,15 +429,14 @@ class SingleMoleculeTest(unittest.TestCase):
 class SlaterScreeningTest(unittest.TestCase):
     def test_recognized_slater_is_rejected(self):
         """Reading Slater metadata must not silently select point screening."""
-        from act_openmm import ActOpenMMSim, CombinationRules
+        from act_openmm import ActOpenMMSim
         system = openmm.System()
         native = openmm.NonbondedForce()
         system.addForce(native)
         coulomb = openmm.CustomNonbondedForce("0")
         coulomb.addGlobalParameter("pot-COULOMB_SLATER", 1)
         system.addForce(coulomb)
-        sim = SimpleNamespace(system=system, verbose=False, qdist="POINT", vdw="LJ12_6",
-                              comb=CombinationRules("POINT", "LJ12_6"), nexcl=0)
+        sim = SimpleNamespace(system=system, verbose=False, qdist="POINT", vdw="LJ12_6", nexcl=0)
         sim.add_customnb = lambda force: ActOpenMMSim.add_customnb(sim, force)
         sim.add_force_group = lambda *args: None
         with self.assertRaisesRegex(NotImplementedError, "Slater screening is not implemented"):
