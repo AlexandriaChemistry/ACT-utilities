@@ -250,11 +250,10 @@ class OpenMMEnergyTest(unittest.TestCase):
 class UnknownPotentialTest(unittest.TestCase):
     def test_unknown_potential_is_refused(self):
         """ A potential that the interface does not know is not left out """
-        from act_openmm import ActOpenMMSim, CombinationRules
+        from act_openmm import ActOpenMMSim
         force = openmm.CustomNonbondedForce("0")
         force.addGlobalParameter("pot-TANG_TOENNIES", 1)
-        sim = SimpleNamespace(verbose=False, qdist="POINT", vdw="LJ12_6",
-                              comb=CombinationRules("POINT", "LJ12_6"), nexcl=0, customnbs=[])
+        sim = SimpleNamespace(verbose=False, qdist="POINT", vdw="LJ12_6", nexcl=0, customnbs=[])
         with self.assertRaises(SystemExit) as refused:
             ActOpenMMSim.add_customnb(sim, force)
         self.assertIn("TANG_TOENNIES", str(refused.exception))
