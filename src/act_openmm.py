@@ -81,6 +81,8 @@ class VdW(Enum):
     GBHAM  = 5
     TT2b   = 6
     LJ12_6_4 = 7
+    BHAM   = 8
+    SLATER_ISA_TT = 9
 
 # Map strings to VdW entries. The dispersionTail is whether the potential
 # decays as a power of the distance, such that the long range correction of
@@ -93,7 +95,9 @@ VdWDict = {
     'LJ14_7': { "func": VdW.LJ14_7, "params": [ "sigma", "epsilon", "gamma", "delta" ], "dispersionTail": True },
     'WANG_BUCKINGHAM':  { "func": VdW.WBHAM, "params": [ "sigma", "epsilon", "gamma" ], "dispersionTail": True },
     'GENERALIZED_BUCKINGHAM': { "func": VdW.GBHAM, "params": [ "rmin",  "epsilon", "gamma", "delta" ], "dispersionTail": True },
-    'TT2b': { "func": VdW.TT2b, "params": [ "Att2b", "bExchtt2b", "bDisptt2b", "c6tt2b", "c8tt2b", "c10tt2b" ], "dispersionTail": True }
+    'BUCKINGHAM': { "func": VdW.BHAM, "params": [ "Abh", "bbh", "c6bh" ], "dispersionTail": True },
+    'TT2b': { "func": VdW.TT2b, "params": [ "Att2b", "bExchtt2b", "bDisptt2b", "c6tt2b", "c8tt2b", "c10tt2b" ], "dispersionTail": True },
+    'SLATER_ISA_TT': { "func": VdW.SLATER_ISA_TT, "params": [ "A", "bExch", "bDisp", "c6", "c8", "c10" ], "dispersionTail": True }
 }
 
 # Make reverse map as well.
@@ -898,8 +902,12 @@ class ActOpenMMSim:
                     # correct = False
                     force.setName(param[4:])
                     potname = param[4:]
+                else:
+                    # Without this the force would be used as it is in the
+                    # force field file, or not at all
+                    correct = False
                 if not correct:
-                    sys.exit("Invalid potential name '%s'" % potname)
+                    sys.exit("The potential '%s' of the force field file is not supported by the ACT interface to OpenMM" % param[4:])
             elif param.startswith("cr-"):
                 if param.endswith("Exp"):
                     cparm, crule = param[3:-3].split("_")
@@ -976,6 +984,15 @@ class ActOpenMMSim:
                 "using point-charge screening would change the force field.")
         if len(self.customnbs) == 0:
             self.useOpenMMForce = True
+        elif self.useOpenMMForce and any(cnb["vdw"] for cnb in self.customnbs):
+            # alexandria gentop writes a custom force unless the native
+            # NonbondedForce of OpenMM computes the same: Lennard-Jones
+            # with an arithmetic sigma and a geometric epsilon, and point
+            # charges.
+            rules = ", ".join("%s %s" % ( self.comb.rule(param), param ) for param in VdWDict[self.vdw]["params"]
+                              if param in self.comb.comb)
+            sys.exit("useOpenMMForce cannot be used: the native force of OpenMM does not compute the %s potential with %s charges and the combination rules of the force field (%s). Please remove useOpenMMForce from %s." %
+                     ( self.vdw, self.qdist, rules, self.datfile ))
         # Check whether the user wants us to use OpenMM forces or ACT forces
         # If we should use OpenMMForce routines
         if not self.useOpenMMForce:
@@ -1228,7 +1245,8 @@ class ActOpenMMSim:
             cexcl = ( iatom, jatom )
 
             allParam = None
-            if VdWDict[self.vdw]["func"] == VdW.LJ12_6 and qdistDict[self.qdist] == qDist.Point:
+            customVdw = any(cnb["vdw"] for cnb in self.customnbs)
+            if not customVdw:
                 # Get the parameters from the standard NB force
                 *iparameters, = self.nonbondedforce.getParticleParameters(iatom)
                 *jparameters, = self.nonbondedforce.getParticleParameters(jatom)
@@ -1236,7 +1254,7 @@ class ActOpenMMSim:
                 if self.debug:
                     self.txt.write(f" default nonbonded force i {', '.join([f'{parameter}={self.get_value(iparameters[idx])}' for parameter, idx in self.parameter_indices['NonbondedForce'].items()])}\n")
                     self.txt.write(f" default nonbonded force j {', '.join([f'{parameter}={self.get_value(jparameters[idx])}' for parameter, idx in self.parameter_indices['NonbondedForce'].items()])}\n")
-            elif (VdWDict[self.vdw]["func"] == VdW.LJ12_6 and qdistDict[self.qdist] == qDist.Gaussian) or VdWDict[self.vdw]["func"] in [VdW.WBHAM, VdW.GBHAM, VdW.LJ14_7, VdW.TT2b]:
+            else:
                 # or get the parameters from the Custom NB force
                 for cnb in self.customnbs:
                     if cnb["vdw"]:
@@ -1248,9 +1266,6 @@ class ActOpenMMSim:
                         if self.debug:
                             self.txt.write(f" custom nonbonded force i {', '.join([f'{parameter}={iparameters[idx]}' for parameter, idx in self.parameter_indices[fname].items()])}\n")
                             self.txt.write(f" custom nonbonded force j {', '.join([f'{parameter}={jparameters[idx]}' for parameter, idx in self.parameter_indices[fname].items()])}\n")
-            else:
-                sys.exit("Unsupported combination of VdW (%s) and ChargeDistribution (%s)" %
-                         ( self.vdw, self.qdist ) )
 
             self.nb_excl[cexcl] = allParam
 
@@ -1463,6 +1478,9 @@ class ActOpenMMSim:
     def add_bonded_forces(self):
         self.bonds      = []
         self.bond_force = None
+        # A bond can be in two forces, for instance the harmonic bonds and
+        # their constants (HARMONIC_BONDS_ENERGY), but is one bond
+        bondsFound      = set()
         cbfname = 'CustomBondForce'
         hbfname = 'HarmonicBondForce'
         # pairs without constraints
@@ -1498,7 +1516,9 @@ class ActOpenMMSim:
                         for kk in range(2, len(bondinfo)):
                             self.txt.write(" bondinfo[%d] %s" % ( kk, str(bondinfo[kk]) ) )
                         self.txt.write("\n")
-                    self.bonds.append((bondinfo[0], bondinfo[1]))
+                    if not ( bondinfo[0], bondinfo[1] ) in bondsFound:
+                        bondsFound.add(( bondinfo[0], bondinfo[1] ))
+                        self.bonds.append((bondinfo[0], bondinfo[1]))
                 self.bond_force = bond_force
         # pairs with constraints
         for index in range(self.system.getNumConstraints()):
