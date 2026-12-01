@@ -43,6 +43,9 @@ except ImportError:
 
 testDir = os.path.dirname(os.path.abspath(__file__))
 script  = os.path.join(os.path.dirname(testDir), "coords2molprop")
+# The data files of this source tree, not those of an installation that
+# the environment variable ACTDATA may point to
+dataDir = os.path.join(os.path.dirname(os.path.dirname(testDir)), "share")
 
 waterDimer = [ ( "O", 1, -0.067,  0.000,  1.494 ),
                ( "H", 1,  0.816,  0.000,  1.866 ),
@@ -81,7 +84,8 @@ class Coords2MolpropTest(unittest.TestCase):
         result  = subprocess.run([ sys.executable, script, "-i", inFile, "-nA", "a", "-nB", "b",
                                    "-qa", str(chargeA), "-o", outFile ],
                                  cwd=self.workDir, capture_output=True, text=True,
-                                 env=dict(os.environ, PYTHONPATH=os.path.dirname(script)))
+                                 env=dict(os.environ, PYTHONPATH=os.path.dirname(script),
+                                          ACTDATA=dataDir))
         fragments = []
         if result.returncode == 0:
             for frag in ET.parse(outFile).getroot().iter("fragment"):
@@ -129,6 +133,31 @@ class Coords2MolpropTest(unittest.TestCase):
         self.assertEqual((0, [ ( "Na+", [ "1" ] ), ( "H2O", [ "2", "3", "4" ] ) ]),
                          self.run_script(pdb, chargeA=1))
         self.assertEqual([ ( 3, 2 ), ( 4, 2 ) ], self.bonds())
+
+    def test_guanidinium(self):
+        """
+        The three bonds between carbon and nitrogen of guanidinium are
+        equivalent, with bond order 1.5 from the entry in atom_bond.xml
+        """
+        pdb = os.path.join(self.workDir, "guanidinium_water.pdb")
+        writePdb(pdb, [ ( "C", 1, -0.007,  0.025, 0.0 ), ( "N", 1, -1.093, -0.750, 0.0 ),
+                        ( "N", 1,  1.207, -0.528, 0.0 ), ( "N", 1, -0.136,  1.353, 0.0 ),
+                        ( "H", 1,  2.067,  0.012, 0.0 ), ( "H", 1,  1.365, -1.531, 0.0 ),
+                        ( "H", 1, -2.041, -0.385, 0.0 ), ( "H", 1, -1.056, -1.765, 0.0 ),
+                        ( "H", 1, -1.033,  1.828, 0.0 ), ( "H", 1,  0.654,  1.991, 0.0 ),
+                        ( "O", 2,  0.000,  0.000, 3.2 ), ( "H", 2,  0.760,  0.000, 3.8 ),
+                        ( "H", 2, -0.760,  0.000, 3.8 ) ])
+        self.assertEqual((0, [ ( "CH6N3+", [ str(i) for i in range(1, 11) ] ),
+                               ( "H2O", [ "11", "12", "13" ] ) ]),
+                         self.run_script(pdb, chargeA=1))
+        root   = ET.parse(os.path.join(self.workDir, "out.xml")).getroot()
+        orders = { ( int(b.get("ai")), int(b.get("aj")) ): float(b.get("bondorder"))
+                   for b in root.iter("bond") }
+        self.assertEqual(11, len(orders))
+        for bond, order in orders.items():
+            self.assertEqual(1.5 if 1 in bond else 1, order, msg="bond %s" % str(bond))
+        obtypes = [ a.get("obtype") for a in root.iter("atom") ]
+        self.assertEqual([ "c2" ] + [ "n2" ]*3 + [ "hn" ]*6 + [ "ow", "hw", "hw" ], obtypes)
 
     def test_xyz(self):
         """ Without residues the compounds are found from the bonds """
