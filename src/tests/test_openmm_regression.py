@@ -40,13 +40,18 @@ test_openmm_potentials.py for the comparison without cut-off. Instead
   change them.
 - the energy of a water dimer in a large box with PME is that without
   cut-off, which tests the corrections for the excluded pairs.
+- LJPME with the custom forces of the interface is compared with the
+  NonbondedForce of OpenMM for Lennard-Jones, and its parts are compared
+  with sums over the pairs of particles for the other potentials, see
+  https://github.com/AlexandriaChemistry/ACT/issues/1717
 
 The tests are skipped if OpenMM cannot be imported, the alexandria program
 cannot be found (PATH or ACT_ALEXANDRIA) or the test data of ACT cannot be
 found (ACT_TESTDATA), unless ACT_REQUIRE_OPENMM is set, then they fail.
 """
 
-import json, os, shutil, sys, tempfile, unittest
+import json, math, os, shutil, sys, tempfile, unittest
+from unittest import mock
 
 try:
     import openmm
@@ -104,8 +109,6 @@ forceFields = {
 # The methods for the nonbonded interactions, with the dispersion correction or without
 methods = [ ( "CutoffPeriodic", False ), ( "CutoffPeriodic", True ), ( "PME", False ), ( "PME", True ),
             ( "LJPME", False ) ]
-# LJPME needs a sigma and an epsilon of each particle, which Buckingham has not
-noLJPME = [ "bk3" ]
 
 @unittest.skipUnless(available, "OpenMM, alexandria or the test data of ACT (ACT_TESTDATA) not available")
 class PeriodicTestBase(unittest.TestCase):
@@ -150,8 +153,6 @@ class RegressionTest(PeriodicTestBase):
             pdbFile = os.path.join(self.workDir, name + "_box.pdb")
             oc.waterBox(pdbFile, n=n)
             for method, dispersion in methods:
-                if method == "LJPME" and name in noLJPME:
-                    continue
                 case = "%s %s%s" % ( name, method, " dispersion" if dispersion else "" )
                 with self.subTest(case=case):
                     settings = ( "nonbondedMethod = %s\nnonbondedCutoff = %g*nanometers\n"
@@ -204,6 +205,314 @@ class EwaldTest(PeriodicTestBase):
                                           "nonbondedMethod = PME\nnonbondedCutoff = 1.5*nanometers\n"
                                           "ewaldErrorTolerance = 1e-6\nuseOpenMMForce = False\n", relax)
                 self.assertAlmostEqual(vacuum, pme, delta=0.1, msg=name)
+
+# Van der Waals parameters of the hydrogen (ho) and the oxygen (o3) of water
+# for LJPME, with combination rules that make the dispersion coefficient
+# of a pair the geometric mean of those of the particles, as LJPME does
+ljpmeModels = {
+    "LJ12_6": ( { "ho": { "sigma": ( 0.12, "nm" ), "epsilon": ( 0.2, "kJ/mol" ) },
+                  "o3": { "sigma": ( 0.3165558, "nm" ), "epsilon": ( 0.65017032, "kJ/mol" ) } },
+                { "sigma": "Geometric", "epsilon": "Geometric" } ),
+    "LJ8_6":  ( { "ho": { "sigma": ( 0.14, "nm" ), "epsilon": ( 0.2, "kJ/mol" ) },
+                  "o3": { "sigma": ( 0.35, "nm" ), "epsilon": ( 0.65, "kJ/mol" ) } },
+                { "sigma": "Geometric", "epsilon": "Geometric" } ),
+    "LJ14_7": ( { "ho": { "sigma": ( 0.16, "nm" ), "epsilon": ( 0.1, "kJ/mol" ), "gamma": ( 0.10, "" ), "delta": ( 0.09, "" ) },
+                  "o3": { "sigma": ( 0.36, "nm" ), "epsilon": ( 0.6, "kJ/mol" ), "gamma": ( 0.12, "" ), "delta": ( 0.07, "" ) } },
+                { "sigma": "Geometric", "epsilon": "Geometric", "gamma": "Arithmetic", "delta": "Arithmetic" } ),
+    "WANG_BUCKINGHAM": ( { "ho": { "sigma": ( 0.18, "nm" ), "epsilon": ( 0.1, "kJ/mol" ), "gamma": ( 11, "" ) },
+                           "o3": { "sigma": ( 0.35, "nm" ), "epsilon": ( 0.7, "kJ/mol" ), "gamma": ( 13, "" ) } },
+                         { "sigma": "Geometric", "epsilon": "Geometric", "gamma": "Geometric" } ),
+    # With delta = 6 this is the Wang-Buckingham potential
+    "GENERALIZED_BUCKINGHAM": ( { "ho": { "rmin": ( 0.18, "nm" ), "epsilon": ( 0.1, "kJ/mol" ), "gamma": ( 11, "" ), "delta": ( 6, "" ) },
+                                  "o3": { "rmin": ( 0.36, "nm" ), "epsilon": ( 0.6, "kJ/mol" ), "gamma": ( 13, "" ), "delta": ( 6, "" ) } },
+                                { "rmin": "Geometric", "epsilon": "Geometric", "gamma": "Geometric", "delta": "Geometric" } ),
+    "BUCKINGHAM": ( { "ho": { "Abh": ( 10000, "kJ/mol" ),  "bbh": ( 40, "1/nm" ), "c6bh": ( 0.0002, "kJ/mol nm6" ) },
+                      "o3": { "Abh": ( 200000, "kJ/mol" ), "bbh": ( 35, "1/nm" ), "c6bh": ( 0.003, "kJ/mol nm6" ) } },
+                    { "Abh": "Geometric", "bbh": "Arithmetic", "c6bh": "Geometric" } ),
+    "TT2b": ( { "ho": { "Att2b": ( 10000, "kJ/mol" ), "bExchtt2b": ( 40, "1/nm" ), "bDisptt2b": ( 38, "1/nm" ),
+                        "c6tt2b": ( 0.0002, "kJ/mol nm6" ), "c8tt2b": ( 5e-6, "kJ/mol nm8" ),
+                        "c10tt2b": ( 1e-7, "kJ/mol nm10" ) },
+                "o3": { "Att2b": ( 200000, "kJ/mol" ), "bExchtt2b": ( 35, "1/nm" ), "bDisptt2b": ( 33, "1/nm" ),
+                        "c6tt2b": ( 0.003, "kJ/mol nm6" ), "c8tt2b": ( 1e-4, "kJ/mol nm8" ),
+                        "c10tt2b": ( 3e-6, "kJ/mol nm10" ) } },
+              { "Att2b": "Geometric", "bExchtt2b": "Arithmetic", "bDisptt2b": "Arithmetic",
+                "c6tt2b": "Geometric", "c8tt2b": "Geometric", "c10tt2b": "Geometric" } ),
+    # This potential has a parameter c6 of its own
+    "SLATER_ISA_TT": ( { "ho": { "A": ( 1000, "kJ/mol" ), "bExch": ( 40, "1/nm" ), "bDisp": ( 38, "1/nm" ),
+                                 "c6": ( 0.0002, "kJ/mol nm6" ), "c8": ( 5e-6, "kJ/mol nm8" ),
+                                 "c10": ( 1e-7, "kJ/mol nm10" ) },
+                         "o3": { "A": ( 20000, "kJ/mol" ), "bExch": ( 35, "1/nm" ), "bDisp": ( 33, "1/nm" ),
+                                 "c6": ( 0.003, "kJ/mol nm6" ), "c8": ( 1e-4, "kJ/mol nm8" ),
+                                 "c10": ( 3e-6, "kJ/mol nm10" ) } },
+                       { "A": "Geometric", "bExch": "Arithmetic", "bDisp": "Arithmetic",
+                         "c6": "Geometric", "c8": "Geometric", "c10": "Geometric" } )
+}
+
+def vanDerWaals(function:str, parameters:dict=None, rules:dict=None)->str:
+    """ The Van der Waals interaction of a model for LJPME, with other parameters or rules if given """
+    myparameters, myrules = ljpmeModels[function]
+    return oc.interaction("VANDERWAALS", function, parameters or myparameters,
+                          rules=rules or myrules, options={ "nexcl": 2 })
+
+class LJPMETest(PeriodicTestBase):
+    """
+    LJPME with a custom force for the Van der Waals potential. OpenMM
+    computes the dispersion -sqrt(C_i*C_j)/r^6 of all pairs of particles
+    in reciprocal space, the custom force adds the difference with the
+    potential of the force field for the pairs within the cut-off, and
+    the excluded pairs are taken out.
+    """
+    nwater    = 4
+    cutoff    = 0.6
+    tolerance = 1e-6
+
+    def forceField(self, name:str, vdw:str)->str:
+        """ \return the OpenMM force field file for SPC/E with another Van der Waals interaction """
+        ff    = os.path.join(self.workDir, name + ".xml")
+        oc.editForceField(spce, ff, { "VANDERWAALS": vdw })
+        water = os.path.join(self.workDir, "water.pdb")
+        oc.waterBox(water, n=1)
+        xmlFile, _ = oc.openmmFiles(alexandria, ff, water, self.workDir, label=name)
+        return xmlFile
+
+    def simulation(self, xmlFile:str, label:str, method:str, cutoff:float=None):
+        """ \return a simulation of a box of water, to be closed by the caller """
+        pdbFile = os.path.join(self.workDir, "box.pdb")
+        if not os.path.exists(pdbFile):
+            oc.waterBox(pdbFile, n=self.nwater)
+        settings = ( "nonbondedMethod = %s\nnonbondedCutoff = %g*nanometers\newaldErrorTolerance = %g\n"
+                     "useDispersionCorrection = False\n" % ( method, cutoff or self.cutoff, self.tolerance ) )
+        return oc.openmmSimulation(xmlFile, pdbFile, self.workDir, settings, label=label)
+
+    def pairs(self, sim, cutoff:float)->list:
+        """ \return the pairs of particles within the cut-off, with the distance of the nearest image """
+        import openmm.unit as unit
+        state = sim.simulation.context.getState(getPositions=True)
+        x     = state.getPositions(asNumpy=True).value_in_unit(unit.nanometer)
+        box   = state.getPeriodicBoxVectors(asNumpy=True).value_in_unit(unit.nanometer)
+        found = []
+        for i in range(len(x)):
+            for j in range(i+1, len(x)):
+                r2 = 0
+                for m in range(3):
+                    dx  = x[i][m]-x[j][m]
+                    dx -= box[m][m]*round(dx/box[m][m])
+                    r2 += dx*dx
+                if r2 < cutoff*cutoff:
+                    found.append(( i, j, math.sqrt(r2) ))
+        return found
+
+    @staticmethod
+    def gridTerm(alpha:float, r:float)->float:
+        """ \return what the reciprocal space gives a pair with a dispersion coefficient of one, with the opposite sign """
+        x2 = (alpha*r)**2
+        return (1-math.exp(-x2)*(1+x2+0.5*x2*x2))/r**6
+
+    def test_native_and_custom_force(self):
+        """
+        Lennard-Jones on the oxygens and the hydrogens with the same sigma
+        for both, such that the combination rule for sigma does not matter.
+        OpenMM computes this with its NonbondedForce for an arithmetic
+        sigma, and the interface does with a custom force for a geometric
+        sigma. The excluded pairs have Lennard-Jones parameters here.
+        The energies are the same if the custom force uses the dispersion
+        coefficients of the NonbondedForce, 4*epsilon*sigma^6, but for the
+        shift to zero at the cut-off that only OpenMM applies to the
+        potential of each pair.
+        """
+        from act_openmm import ActOpenMMSim
+        import openmm.unit as unit
+        sigma      = 0.25
+        epsilon    = { "ho": 0.2, "o3": 0.65 }
+        parameters = { key: { "sigma": ( sigma, "nm" ), "epsilon": ( value, "kJ/mol" ) } for key, value in epsilon.items() }
+        energy     = {}
+
+        def lennardJones(sim, force)->list:
+            names = [ force.getPerParticleParameterName(i) for i in range(force.getNumPerParticleParameters()) ]
+            isig  = names.index("sigma")
+            ieps  = names.index("epsilon")
+            return [ 4*force.getParticleParameters(i)[ieps]*force.getParticleParameters(i)[isig]**6
+                     for i in range(force.getNumParticles()) ]
+
+        for label, rule in [ ( "native", "Arithmetic" ), ( "custom", "Geometric" ) ]:
+            xmlFile = self.forceField(label, vanDerWaals("LJ12_6", parameters=parameters,
+                                                         rules={ "sigma": rule, "epsilon": "Geometric" }))
+            with mock.patch.object(ActOpenMMSim, "dispersion_coefficients", lennardJones):
+                sim = self.simulation(xmlFile, label, "LJPME")
+            try:
+                self.assertEqual(label == "native", sim.useOpenMMForce)
+                energy[label], _ = oc.openmmEnergies(sim)
+                if label == "native":
+                    # The shift of the potential of OpenMM
+                    nb       = sim.nonbondedforce
+                    excluded = set()
+                    for i in range(nb.getNumExceptions()):
+                        iatom, jatom, *_ = nb.getExceptionParameters(i)
+                        excluded.add(( min(iatom, jatom), max(iatom, jatom) ))
+                    eps   = [ nb.getParticleParameters(i)[2].value_in_unit(unit.kilojoule_per_mole)
+                              for i in range(nb.getNumParticles()) ]
+                    s6    = (sigma/self.cutoff)**6
+                    grid  = self.gridTerm(sim.alphaPME, self.cutoff)
+                    shift = 0
+                    for i, j, _ in self.pairs(sim, self.cutoff):
+                        if not ( i, j ) in excluded:
+                            eij    = math.sqrt(eps[i]*eps[j])
+                            shift -= 4*eij*(s6*s6-s6) + 4*eij*sigma**6*grid
+            finally:
+                sim.txt.close()
+        self.assertGreater(abs(shift), 0.1)
+        self.assertAlmostEqual(energy["native"] - shift, energy["custom"],
+                               delta=2e-4 + 1e-8*abs(energy["native"]))
+
+    def test_dispersion_coefficients(self):
+        """
+        The dispersion coefficient of a particle is such that -C/r^6 has
+        the integral of the potential of two such particles beyond the
+        cut-off rc: C = -3 rc^3 int_rc^infinity r^2 V(r) dr
+        """
+        rc = self.cutoff
+        def lennardJones(p):
+            # 4 epsilon sigma^6 less the repulsion beyond the cut-off
+            return 4*p["epsilon"]*p["sigma"]**6*(1-(p["sigma"]/rc)**6/3)
+        def buckingham(p):
+            A, b  = p["Abh"], p["bbh"]
+            return p["c6bh"] - 3*rc**3*A*math.exp(-b*rc)*(rc*rc/b + 2*rc/b**2 + 2/b**3)
+        def wangBuckingham(p):
+            # The equation of the reference manual of ACT, without the
+            # exponential term, which is 2e-5 of the other at the cut-off
+            s, g = p["sigma"], p["gamma"]
+            return p["epsilon"]*(3+g)/g*rc**3*s**3*(math.pi-2*math.atan((rc/s)**3))
+        for function, expected, relative in [ ( "LJ12_6", lennardJones, 1e-7 ),
+                                              ( "BUCKINGHAM", buckingham, 1e-7 ),
+                                              ( "WANG_BUCKINGHAM", wangBuckingham, 1e-4 ) ]:
+            with self.subTest(function=function):
+                sim = self.simulation(self.forceField(function, vanDerWaals(function)), function, "LJPME")
+                try:
+                    force = sim.custom_vdw
+                    names = [ force.getPerParticleParameterName(i) for i in range(force.getNumPerParticleParameters()) ]
+                    self.assertEqual(sim.system.getNumParticles(), len(sim.dispersion))
+                    for index in range(6):
+                        params = dict(zip(names, force.getParticleParameters(index)))
+                        c6     = expected(params)
+                        self.assertGreater(c6, 0)
+                        self.assertAlmostEqual(c6, sim.dispersion[index], delta=relative*c6,
+                                               msg="%s particle %d" % ( function, index ))
+                        # The reciprocal space part of OpenMM uses 4 epsilon sigma^6
+                        _, sigma, epsilon = sim.nonbondedforce.getParticleParameters(index)
+                        self.assertAlmostEqual(c6, 4*sim.get_value(epsilon)*sim.get_value(sigma)**6,
+                                               delta=relative*c6)
+                finally:
+                    sim.txt.close()
+
+    def test_direct_space_and_exclusions(self):
+        """
+        With LJPME the Van der Waals force has, in addition to the
+        potential that it has with PME, the term that takes out the
+        reciprocal space part for the pairs within the cut-off, and the
+        correction force does the same for the excluded pairs.
+        """
+        for function in ljpmeModels:
+            with self.subTest(function=function):
+                xmlFile = self.forceField(function, vanDerWaals(function))
+                vdw     = {}
+                for method in [ "PME", "LJPME" ]:
+                    sim = self.simulation(xmlFile, function + method, method)
+                    try:
+                        _, forces   = oc.openmmEnergies(sim)
+                        vdw[method] = forces["VanderWaals" + function]
+                        if method == "LJPME":
+                            force    = sim.custom_vdw
+                            excluded = set()
+                            for i in range(force.getNumExclusions()):
+                                iatom, jatom = force.getExclusionParticles(i)
+                                excluded.add(( min(iatom, jatom), max(iatom, jatom) ))
+                            c6     = sim.dispersion
+                            direct = 0
+                            excl   = 0
+                            for i, j, r in self.pairs(sim, self.cutoff):
+                                term = math.sqrt(c6[i]*c6[j])*self.gridTerm(sim.alphaPME, r)
+                                if ( i, j ) in excluded:
+                                    excl += term
+                                else:
+                                    direct += term
+                            # Three excluded pairs in each water
+                            self.assertEqual(3*self.nwater**3, len(excluded))
+                            self.assertGreater(excl, 0.01)
+                            self.assertAlmostEqual(excl, forces["VanderWaalsPMEExclusionCorrection"],
+                                                   delta=1e-6 + 1e-9*excl)
+                    finally:
+                        sim.txt.close()
+                self.assertGreater(direct, 1.0)
+                self.assertAlmostEqual(direct, vdw["LJPME"] - vdw["PME"],
+                                       delta=1e-5 + 1e-9*( abs(vdw["PME"]) + direct ))
+
+    def test_energy_does_not_depend_on_cutoff(self):
+        """
+        The energy with a plain cut-off for the Van der Waals potential
+        (PME) changes with the cut-off, that with LJPME hardly, since the
+        dispersion beyond the cut-off is in reciprocal space.
+        """
+        for function in [ "LJ12_6", "WANG_BUCKINGHAM", "BUCKINGHAM", "TT2b" ]:
+            with self.subTest(function=function):
+                xmlFile = self.forceField(function, vanDerWaals(function))
+                energy  = {}
+                for method in [ "PME", "LJPME" ]:
+                    for cutoff in [ 0.5, 0.6 ]:
+                        sim = self.simulation(xmlFile, "%s%s%g" % ( function, method, cutoff ), method, cutoff)
+                        try:
+                            energy[( method, cutoff )], _ = oc.openmmEnergies(sim)
+                        finally:
+                            sim.txt.close()
+                plain = abs(energy[( "PME", 0.5 )] - energy[( "PME", 0.6 )])
+                ljpme = abs(energy[( "LJPME", 0.5 )] - energy[( "LJPME", 0.6 )])
+                self.assertGreater(plain, 20)
+                self.assertLess(ljpme, 0.02*plain, "%s: %g with LJPME, %g with a plain cut-off" % ( function, ljpme, plain ))
+
+    def test_slow_decay_is_refused(self):
+        """ A potential that decays as 1/r^3 has no integral beyond the cut-off """
+        parameters = { key: dict(value, delta=( 3, "" ))
+                       for key, value in ljpmeModels["GENERALIZED_BUCKINGHAM"][0].items() }
+        xmlFile    = self.forceField("slow", vanDerWaals("GENERALIZED_BUCKINGHAM", parameters=parameters))
+        with self.assertRaises(SystemExit) as context:
+            self.simulation(xmlFile, "slow", "LJPME")
+        self.assertIn("decays too slowly", str(context.exception))
+
+    def test_correction_at_zero_distance(self):
+        """
+        The correction for an excluded pair is finite for two particles at
+        the same position, a shell on its core, and continuous where the
+        series for short distances takes over.
+        """
+        import openmm, openmm.unit as unit
+        sim = self.simulation(self.forceField("LJ12_6", vanDerWaals("LJ12_6")), "zero", "LJPME")
+        sim.txt.close()
+        alpha  = sim.alphaPME
+        system = openmm.System()
+        for i in range(2):
+            system.addParticle(1.0)
+        bond = openmm.CustomBondForce(sim.vdw_pme_excl_corr_expression)
+        bond.addPerBondParameter("act_c6")
+        bond.addBond(0, 1, [ 1.0 ])
+        system.addForce(bond)
+        context = openmm.Context(system, openmm.VerletIntegrator(0.001),
+                                 openmm.Platform.getPlatformByName("Reference"))
+        def energy(r:float)->float:
+            context.setPositions([ openmm.Vec3(0, 0, 0), openmm.Vec3(r, 0, 0) ])
+            state = context.getState(getEnergy=True, getForces=True)
+            force = state.getForces(asNumpy=True).value_in_unit(unit.kilojoule_per_mole/unit.nanometer)
+            self.assertTrue(all(math.isfinite(f) for f in force.flatten()), "force at %g nm" % r)
+            return state.getPotentialEnergy().value_in_unit(unit.kilojoule_per_mole)
+        def expected(x:float)->float:
+            # The whole series for short distances, where gridTerm is the
+            # difference of two numbers close to one
+            if x > 1:
+                return self.gridTerm(alpha, x/alpha)
+            return alpha**6*sum((-1)**k*x**(2*k)/( 2*math.factorial(k)*(k+3) ) for k in range(30))
+        self.assertAlmostEqual(alpha**6/6, energy(0.0), delta=1e-9*alpha**6)
+        # Below and above x = alpha*r = 0.3, and far beyond
+        for x in [ 0.01, 0.1, 0.2999, 0.3001, 1.0, 3.0 ]:
+            self.assertAlmostEqual(expected(x), energy(x/alpha), delta=1e-7*alpha**6/6, msg="x = %g" % x)
+        self.assertAlmostEqual(expected(1.0), self.gridTerm(alpha, 1.0/alpha), delta=1e-9*alpha**6)
 
 if __name__ == "__main__":
     unittest.main()

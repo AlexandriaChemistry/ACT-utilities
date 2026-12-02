@@ -19,6 +19,18 @@
   "VanderWaalsBUCKINGHAM": -19.85122700757133,
   "potential": -1329.1823307047978
  },
+ "bk3 LJPME": {
+  "CMMotionRemover": 0.0,
+  "CoulombGAUSSIAN": 263.98508311903754,
+  "CoulombPMEExclusionCorrection": 29762.474942808585,
+  "DrudeForce": 218.53104114532974,
+  "HarmonicAngleForce": 83.62344084837056,
+  "HarmonicBondForce": 78.3049459690232,
+  "NonbondedForce": 0.0,
+  "NonbondedForce (reciprocal space)": -30718.220644059133,
+  "VanderWaalsBUCKINGHAM": 387.783929569608,
+  "potential": 76.48273940081708
+ },
  "bk3 PME": {
   "CMMotionRemover": 0.0,
   "CoulombGAUSSIAN": 263.98508311903754,
@@ -68,10 +80,10 @@
   "HarmonicAngleForce": 0.0016276235544645894,
   "HarmonicBondForce": 0.0006855366987864122,
   "NonbondedForce": 0.0,
-  "NonbondedForce (reciprocal space)": -29608.89468137376,
-  "VanderWaalsLJ14_7": 49.118019225026224,
-  "VanderWaalsPMEExclusionCorrection": -87.78622545167929,
-  "potential": -535.6370377181702
+  "NonbondedForce (reciprocal space)": -29307.850566319074,
+  "VanderWaalsLJ14_7": 897.4211188710611,
+  "VanderWaalsPMEExclusionCorrection": 18.70821607697794,
+  "potential": 720.2046185112122
  },
  "lj147-point PME": {
   "CMMotionRemover": 0.0,
@@ -205,10 +217,10 @@
   "HarmonicAngleForce": 0.0016276235544645894,
   "HarmonicBondForce": 0.0006855366987864122,
   "NonbondedForce": 0.0,
-  "NonbondedForce (reciprocal space)": -29657.073455887734,
-  "VanderWaalsPMEExclusionCorrection": -124.72884573398035,
-  "VanderWaalsWANG_BUCKINGHAM": -801.5724595035655,
-  "potential": -1740.048102323315
+  "NonbondedForce (reciprocal space)": -29814.22155945514,
+  "VanderWaalsPMEExclusionCorrection": 77.57348603568207,
+  "VanderWaalsWANG_BUCKINGHAM": 472.7703010201972,
+  "potential": -420.5511135972956
  },
  "wbh-gaussian PME": {
   "CMMotionRemover": 0.0,
