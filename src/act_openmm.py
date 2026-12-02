@@ -65,6 +65,12 @@ rfShift    = "act_rf_shift"
 # The dispersion coefficient of a particle or a pair of particles for LJPME,
 # with a name that no parameter of a potential has
 dispersionC6 = "act_c6"
+# The kind of a particle and the shift of the potential of a pair of kinds at
+# the cut-off, with LJPME
+dispersionKind  = "act_kind"
+dispersionShift = "act_shift"
+# The constant of the correction for the pairs beyond the cut-off, with LJPME
+dispersionResidual = "act_ljpme_residual"
 
 def checkFormat(xmlfile:str):
     """
@@ -860,24 +866,39 @@ class ActOpenMMSim:
         return ( "%s*select(step(x2-0.09),(1-exp(-x2)*(1+x2+0.5*x2^2))/r^6,%s);x2=(%s*r)^2" %
                  ( dispersionC6, series, alpha ) )
 
-    def dispersion_coefficients(self, force)->list:
-        """
-        The dispersion coefficient C of each particle for LJPME. The
-        reciprocal space part of OpenMM gives a pair of particles i and j
-        beyond the cut-off the energy -sqrt(C_i*C_j)/r^6, whatever the Van
-        der Waals potential of the force field is. Here C_i is such that
-        for two particles of the same kind -C_i/r^6 has the same integral
-        over the volume beyond the cut-off rc as the potential V,
+    def ljpme_grid_fraction(self, r:float)->float:
+        """ The part 1-g(r) of the dispersion of a pair at distance r that the reciprocal space part of LJPME computes """
+        x2 = (self.alphaPME*r)**2
+        return 1-math.exp(-x2)*(1+x2+0.5*x2*x2)
 
-        C_i = -3 rc^3 int_rc^infinity r^2 V(r) dr
+    def ljpme_pair_potentials(self, force):
+        """
+        What LJPME needs to know of the Van der Waals potential V_ab of
+        each pair of kinds of particles a and b, where a kind is a set of
+        parameters. The reciprocal space part of OpenMM gives a pair of
+        particles beyond the cut-off rc the energy -C (1-g(r))/r^6,
+        whatever the potential of the force field is, see ljpme_expression.
+        The coefficient that a pair should have is such that this has the
+        same integral over the volume beyond the cut-off as the potential,
+
+        C_ab = -int_rc^infinity r^2 V_ab(r) dr / int_rc^infinity r^2 (1-g(r))/r^6 dr
 
         see the section on long range dispersion in the reference manual of
         ACT. For Lennard-Jones this is close to 4*epsilon*sigma^6, but it
         includes other terms of the potential beyond the cut-off, such as
         the repulsion and the higher dispersion terms. The potential is
-        that of the force field file, evaluated by OpenMM for two
-        particles. With u = rc/r the integral is that of -V*r^6*u^2 from
-        zero to one, a smooth function if the potential decays as 1/r^6.
+        that of the force field file, with its combination rules,
+        evaluated by OpenMM for two particles. With u = rc/r the first
+        integral is that of -V*r^6*u^2 from zero to one, a smooth function
+        if the potential decays as 1/r^6, and the second that of
+        u^2*(1-g), which is close to 1/3.
+
+        Sets
+        - ljpme_kinds: the parameters of each kind,
+        - ljpme_kind: the kind of each particle,
+        - ljpme_target: the matrix of the coefficients C_ab,
+        - ljpme_at_cutoff: the matrix of the potentials V_ab(rc),
+        - ljpme_norm: the second integral times rc^3.
         """
         cutoff = self.nonbondedCutoff
         pair   = openmm.CustomNonbondedForce(force.getEnergyFunction())
@@ -894,39 +915,156 @@ class ActOpenMMSim:
         context = openmm.Context(system, openmm.VerletIntegrator(0.001),
                                  openmm.Platform.getPlatformByName("Reference"))
 
-        def integral(npoint:int)->float:
+        def potential(r:float)->float:
+            context.setPositions([ Vec3(0, 0, 0), Vec3(r, 0, 0) ])
+            return context.getState(getEnergy=True).getPotentialEnergy().value_in_unit(kilojoule_per_mole)
+
+        def integrals(npoint:int):
+            """ The integral of -V*r^6*u^2 and that of u^2*(1-g) """
             nodes, weights = np.polynomial.legendre.leggauss(npoint)
             total = 0.0
+            norm  = 0.0
             for node, weight in zip(nodes, weights):
                 u = 0.5*(node+1)
                 r = cutoff/u
-                context.setPositions([ Vec3(0, 0, 0), Vec3(r, 0, 0) ])
-                energy = context.getState(getEnergy=True).getPotentialEnergy().value_in_unit(kilojoule_per_mole)
-                total -= 1.5*weight*u*u*energy*r**6
-            return total
+                total -= 0.5*weight*u*u*potential(r)*r**6
+                norm  += 0.5*weight*u*u*self.ljpme_grid_fraction(r)
+            return total, norm
 
-        known        = {}
-        coefficients = []
+        self.ljpme_kinds = []
+        self.ljpme_kind  = []
         for index in range(force.getNumParticles()):
             params = tuple(force.getParticleParameters(index))
-            if not params in known:
-                for i in range(2):
-                    pair.setParticleParameters(i, params)
+            if not params in self.ljpme_kinds:
+                self.ljpme_kinds.append(params)
+            self.ljpme_kind.append(self.ljpme_kinds.index(params))
+        nkind                = len(self.ljpme_kinds)
+        self.ljpme_target    = np.zeros(( nkind, nkind ))
+        self.ljpme_at_cutoff = np.zeros(( nkind, nkind ))
+        self.ljpme_norm      = 1.0/3.0
+        for a in range(nkind):
+            for b in range(a, nkind):
+                pair.setParticleParameters(0, self.ljpme_kinds[a])
+                pair.setParticleParameters(1, self.ljpme_kinds[b])
                 pair.updateParametersInContext(context)
-                c6    = integral(32)
-                check = integral(48)
-                if not math.isfinite(c6) or abs(c6-check) > 1e-4*abs(check)+1e-12:
-                    sys.exit("LJPME cannot be used with this force field: the Van der Waals potential %s with parameters %s decays too slowly to integrate it beyond the cut-off." %
-                             ( self.vdw, self.vdw_parameter_string(force, params) ))
-                if c6 < 0:
-                    self.txt.write("WARNING: the Van der Waals potential %s with parameters %s is repulsive beyond the cut-off of %g nm. No long range dispersion for these particles.\n" %
-                                   ( self.vdw, self.vdw_parameter_string(force, params), cutoff ))
-                    c6 = 0.0
-                known[params] = c6
-                self.txt.write("LJPME dispersion coefficient %g kJ/mol nm^6 for %s\n" %
-                               ( c6, self.vdw_parameter_string(force, params) ))
-            coefficients.append(known[params])
+                total, norm      = integrals(32)
+                check, checkNorm = integrals(48)
+                if not math.isfinite(total) or abs(total-check) > 1e-4*abs(check)+1e-12:
+                    sys.exit("LJPME cannot be used with this force field: the Van der Waals potential %s of particles with parameters %s and %s decays too slowly to integrate it beyond the cut-off." %
+                             ( self.vdw, self.vdw_parameter_string(force, self.ljpme_kinds[a]),
+                               self.vdw_parameter_string(force, self.ljpme_kinds[b]) ))
+                self.ljpme_norm           = checkNorm
+                self.ljpme_target[a][b]   = self.ljpme_target[b][a]    = check/checkNorm
+                self.ljpme_at_cutoff[a][b] = self.ljpme_at_cutoff[b][a] = potential(cutoff)
+
+    def ljpme_pair_weights(self):
+        """
+        Returns the matrix of the number of pairs of particles of each
+        pair of kinds, in which a particle makes half a pair with itself,
+        for its periodic images.
+        """
+        nkind  = len(self.ljpme_kinds)
+        counts = np.array([ self.ljpme_kind.count(a) for a in range(nkind) ], dtype=float)
+        weight = np.outer(counts, counts)
+        for a in range(nkind):
+            weight[a][a] *= 0.5
+        return weight
+
+    def fit_dispersion(self, target, weight)->list:
+        """
+        The dispersion coefficient of each kind of particle for LJPME.
+        The reciprocal space part of OpenMM uses the geometric mean of
+        the coefficients of two particles for a pair, sqrt(c_a*c_b), which
+        cannot be equal to the coefficient C_ab that each pair of kinds
+        should have, see ljpme_pair_potentials, unless the combination
+        rules of the force field happen to give that. The sum over all
+        pairs of particles of the squared difference, the sum over the
+        pairs of kinds of weight_ab*(sqrt(c_a*c_b)-C_ab)^2, is minimized
+        here, as in the section on long range dispersion of the reference
+        manual of ACT, starting from the coefficients of pairs of the same
+        kind, c_a = C_aa.
+        The arguments are the matrix C_ab and the matrix of the number of
+        pairs. Returns the coefficients c_a, none of which is negative.
+        """
+        nkind = len(target)
+        scale = np.max(np.abs(target)) if nkind > 0 else 0.0
+        if scale == 0:
+            return [ 0.0 ]*nkind
+        goal   = target/scale
+        # Kinds without any Van der Waals interaction have no coefficient
+        active = [ a for a in range(nkind) if np.any(goal[a] != 0) ]
+        pairs  = [ ( i, j ) for i in range(len(active)) for j in range(i, len(active)) ]
+        root   = [ math.sqrt(weight[active[i]][active[j]]) for i, j in pairs ]
+
+        def residuals(x):
+            return np.array([ root[k]*(x[i]*x[j] - goal[active[i]][active[j]]) for k, ( i, j ) in enumerate(pairs) ])
+
+        x       = np.array([ math.sqrt(max(goal[a][a], 0.0)) for a in active ])
+        res     = residuals(x)
+        cost    = float(res @ res)
+        damping = 1e-3
+        # Levenberg-Marquardt
+        for iteration in range(500):
+            jacobian = np.zeros(( len(pairs), len(active) ))
+            for k, ( i, j ) in enumerate(pairs):
+                jacobian[k][i] += root[k]*x[j]
+                jacobian[k][j] += root[k]*x[i]
+            hessian  = jacobian.T @ jacobian
+            gradient = jacobian.T @ res
+            diagonal = np.diag(hessian).copy()
+            diagonal[diagonal == 0] = 1.0
+            step     = np.linalg.lstsq(hessian + damping*np.diag(diagonal), -gradient, rcond=None)[0]
+            trial    = np.maximum(x + step, 0.0)
+            trialRes = residuals(trial)
+            trialCost = float(trialRes @ trialRes)
+            if trialCost < cost:
+                done    = cost - trialCost <= 1e-14*cost
+                x, res, cost = trial, trialRes, trialCost
+                damping = max(damping/3, 1e-12)
+                if done:
+                    break
+            else:
+                damping *= 5
+                if damping > 1e12:
+                    break
+        coefficients = [ 0.0 ]*nkind
+        for i, a in enumerate(active):
+            coefficients[a] = float(x[i]*x[i]*scale)
         return coefficients
+
+    def dispersion_coefficients(self, force)->list:
+        """
+        The dispersion coefficient c of each particle for LJPME, with
+        which the reciprocal space part of OpenMM gives a pair of
+        particles i and j beyond the cut-off the energy
+        -sqrt(c_i*c_j)*(1-g(r))/r^6. They are fitted to the coefficients
+        that the pairs of kinds of particles should have, see
+        ljpme_pair_potentials, which has to be called first, and
+        fit_dispersion.
+        """
+        kinds = self.fit_dispersion(self.ljpme_target, self.ljpme_pair_weights())
+        return [ kinds[kind] for kind in self.ljpme_kind ]
+
+    def ljpme_report(self, force, kindCoefficients:list, weight):
+        """ Write the dispersion coefficients and what the fit leaves to the output file """
+        nkind = len(self.ljpme_kinds)
+        for a in range(nkind):
+            self.txt.write("LJPME dispersion coefficient %g kJ/mol nm^6 (of two such particles: %g) for %s\n" %
+                           ( kindCoefficients[a], self.ljpme_target[a][a],
+                             self.vdw_parameter_string(force, self.ljpme_kinds[a]) ))
+            if self.ljpme_target[a][a] < 0:
+                self.txt.write("WARNING: the Van der Waals potential %s with parameters %s is repulsive beyond the cut-off of %g nm.\n" %
+                               ( self.vdw, self.vdw_parameter_string(force, self.ljpme_kinds[a]), self.nonbondedCutoff ))
+        self.txt.write("LJPME pairs of kinds of particles: the coefficient of the potential beyond the cut-off, that of the reciprocal space part, their difference and the shift at the cut-off\n")
+        for a in range(nkind):
+            for b in range(a, nkind):
+                if weight[a][b] > 0 and ( self.ljpme_target[a][b] != 0 or kindCoefficients[a]*kindCoefficients[b] > 0 ):
+                    recip = math.sqrt(kindCoefficients[a]*kindCoefficients[b])
+                    self.txt.write("LJPME kinds %d %d: %g %g kJ/mol nm^6, %+.2f%%, shift %g kJ/mol\n" %
+                                   ( a, b, self.ljpme_target[a][b], recip,
+                                     100*( recip-self.ljpme_target[a][b] )/abs(self.ljpme_target[a][b])
+                                     if self.ljpme_target[a][b] != 0 else float("inf"),
+                                     self.ljpme_shift[a][b] ))
 
     def vdw_parameter_string(self, force, params)->str:
         """ The names and values of the parameters of a particle """
@@ -943,23 +1081,52 @@ class ActOpenMMSim:
         self.vdw_pme_excl_corr_expression = None
         self.vdw_expression = force.getEnergyFunction()
         if self.nonbondedMethod == LJPME:
-            # The dispersion coefficient of each particle, before the
-            # force changes
+            # The potential of each pair of kinds of particles beyond and
+            # at the cut-off, and the dispersion coefficient of each
+            # particle, before the force changes
+            self.ljpme_pair_potentials(force)
             self.dispersion = self.dispersion_coefficients(force)
+            nkind           = len(self.ljpme_kinds)
+            kindC6          = [ self.dispersion[self.ljpme_kind.index(a)] for a in range(nkind) ]
+            weight          = self.ljpme_pair_weights()
+            cutoff          = self.nonbondedCutoff
             # The reciprocal space part computes -c6*(1-g(r))/r^6 for all
             # pairs of particles, see ReferenceLJCoulombIxn.cpp of OpenMM.
             # Within the cut-off the potential of the force field is used
             # instead, so the force adds c6*(1-g(r))/r^6 to it, and the
             # same is needed for the excluded pairs, see
-            # add_pme_excl_correction. Unlike the NonbondedForce of OpenMM
-            # the potential is not shifted to zero at the cut-off.
+            # add_pme_excl_correction. This is what GROMACS does for
+            # combination rules that are not geometric, here for any
+            # potential, see the section on Lennard-Jones PME of its
+            # reference manual and
             # https://github.com/AlexandriaChemistry/ACT/issues/1717
             ljpme, _, x2 = self.ljpme_expression().partition(";")
             self.vdw_pme_excl_corr_expression = self.ljpme_expression()
             if self.debug:
                 self.txt.write("DBG: vdw_pme_excl_corr_expression '%s'\n" % self.vdw_pme_excl_corr_expression)
+            # At the cut-off the potential of a pair goes from that of the
+            # force field to what the reciprocal space part gives. The
+            # difference is taken out with a constant for each pair of
+            # kinds, such that the energy is continuous, as OpenMM does for
+            # its own force and GROMACS with its potential shift. A
+            # switching function makes the force take the difference to
+            # zero itself.
+            self.ljpme_shift = np.zeros(( nkind, nkind ))
+            shifted          = not self.sim_params.getBool('useSwitchingFunction', False)
+            if shifted:
+                grid = self.ljpme_grid_fraction(cutoff)/cutoff**6
+                for a in range(nkind):
+                    for b in range(nkind):
+                        self.ljpme_shift[a][b] = -( self.ljpme_at_cutoff[a][b] +
+                                                    math.sqrt(kindC6[a]*kindC6[b])*grid )
             # The potential, and the definitions that it needs
             potential, _, definitions = force.getEnergyFunction().partition(";")
+            if shifted:
+                ljpme += "+%s(%s1,%s2)" % ( dispersionShift, dispersionKind, dispersionKind )
+                force.addTabulatedFunction(dispersionShift,
+                                           openmm.Discrete2DFunction(nkind, nkind,
+                                                                     [ float(self.ljpme_shift[a][b])
+                                                                       for b in range(nkind) for a in range(nkind) ]))
             # The dispersion coefficient of a pair for LJPME is the
             # geometric mean of those of the particles, which is how OpenMM
             # computes the reciprocal space part. This has nothing to do
@@ -969,15 +1136,36 @@ class ActOpenMMSim:
                                     "; %s = sqrt(%s1*%s2);" % ( dispersionC6, dispersionC6, dispersionC6 ) )
             force.setEnergyFunction(self.vdw_expression)
             force.addPerParticleParameter(dispersionC6)
+            if shifted:
+                force.addPerParticleParameter(dispersionKind)
             for index in range(force.getNumParticles()):
                 ppp = list(force.getParticleParameters(index))
                 ppp.append(self.dispersion[index])
+                if shifted:
+                    ppp.append(self.ljpme_kind[index])
                 force.setParticleParameters(index, ppp)
                 # The reciprocal space part of OpenMM takes the coefficient
                 # from the Lennard-Jones parameters, 4*epsilon*sigma^6.
                 # The direct space part of this force is not used.
                 [ charge, _, _ ] = self.nonbondedforce.getParticleParameters(index)
                 self.nonbondedforce.setParticleParameters(index, charge, 1.0, 0.25*self.dispersion[index])
+            # What the reciprocal space part cannot give, since the
+            # coefficient of a pair is a geometric mean there: for a
+            # uniform density beyond the cut-off the energy of all pairs
+            # of particles is this constant divided by the volume of the
+            # box, see add_pme_excl_correction.
+            self.ljpme_residual = 0.0
+            for a in range(nkind):
+                for b in range(a, nkind):
+                    self.ljpme_residual += ( 4*math.pi*self.ljpme_norm/cutoff**3*weight[a][b]*
+                                             ( math.sqrt(kindC6[a]*kindC6[b])-self.ljpme_target[a][b] ) )
+            self.ljpme_report(force, kindC6, weight)
+            self.txt.write("LJPME: %g kJ/mol nm^3 divided by the volume of the box corrects for the pairs beyond the cut-off of which the reciprocal space part has another coefficient.\n" %
+                           self.ljpme_residual)
+            if self.vdw == "LJ12_6_4":
+                msg = "WARNING: with LJPME the 1/r^4 term of the LJ12_6_4 potential is summed as 1/r^6 beyond the cut-off, with the same integral.\n"
+                self.txt.write(msg)
+                sys.stderr.write(msg)
         self.txt.write("vdw_expression = '%s'\n" % self.vdw_expression)
 
     def set_nb_method(self, force):
@@ -1345,6 +1533,20 @@ class ActOpenMMSim:
                 self.system.addForce(myforce)
                 mystring = ( "%s %d entries" % ( myforce.getName(), myforce.getNumBonds()))
                 self.count_forces(mystring)
+        # With LJPME, the pairs beyond the cut-off of which the reciprocal
+        # space part has another dispersion coefficient than the potential
+        # has, as a function of the volume, see setup_vdw_force. A barostat
+        # takes it into account that way.
+        if self.nonbondedMethod == LJPME and getattr(self, "ljpme_residual", 0.0) != 0.0:
+            if hasattr(openmm, "CustomVolumeForce"):
+                residual = openmm.CustomVolumeForce("%s/v" % dispersionResidual)
+                residual.addGlobalParameter(dispersionResidual, self.ljpme_residual)
+                residual.setName("VanderWaalsPMEResidualCorrection")
+                self.add_force_group(residual, True)
+                self.system.addForce(residual)
+            else:
+                self.txt.write("WARNING: this OpenMM has no CustomVolumeForce, the correction of %g kJ/mol nm^3 divided by the volume of the box is not applied.\n" %
+                               self.ljpme_residual)
 
     def add_bonded_forces(self):
         self.bonds      = []
