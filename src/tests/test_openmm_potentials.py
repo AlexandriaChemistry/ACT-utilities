@@ -201,10 +201,13 @@ class CompareTestBase(unittest.TestCase):
             # which computes in double precision here.
         return result
 
-    def checkWater(self, label:str, interactions:dict, **kwargs)->dict:
-        """ A water dimer with SPC/E with the interactions replaced """
+    def checkWater(self, label:str, interactions:dict, rows:dict=None, **kwargs)->dict:
+        """
+        A water dimer with SPC/E with the interactions replaced, and with
+        the rows of the particle types hw and ow if given
+        """
         ff = os.path.join(self.workDir, "".join(c if c.isalnum() else "_" for c in label) + ".xml")
-        oc.editForceField(spce, ff, interactions)
+        oc.editForceField(spce, ff, interactions, rows=rows)
         return self.check(label, ff, self.dimer, **kwargs)
 
 class ForceFieldTest(CompareTestBase):
@@ -340,6 +343,147 @@ class ChargeTest(CompareTestBase):
                                   "COULOMB": coulomb("COULOMB_GAUSSIAN", zetaH, zetaO) },
                                 forces=[ "CoulombGAUSSIAN" ])
 
+    # Slater charges are supported in OpenMM for the first row only, hence
+    # the oxygen of these tests is of the first row
+    firstRow = { "hw": 1, "ow": 1 }
+
+    def test_slater_widths(self):
+        """
+        Slater charges of the first row: widths that differ a factor of
+        two or more, less than that, very little and not at all, widths
+        for which the series for short distances is used, and a Slater
+        charge with a point charge.
+        """
+        for zetaH, zetaO in [ ( 14.0, 9.0 ), ( 5.0, 22.0 ), ( 11.0, 11.0 ), ( 12.0, 12.000001 ), ( 20.0, 20.01 ),
+                              ( 5.0, 5.0 ), ( 4.0, 6.0 ), ( 3.0, 7.5 ), ( 0.0, 11.0 ), ( 12.0, 0.0 ) ]:
+            with self.subTest(zetaH=zetaH, zetaO=zetaO):
+                self.checkWater("slater %g %g" % ( zetaH, zetaO ),
+                                { "VANDERWAALS": vanDerWaals("LJ12_6"),
+                                  "COULOMB": coulomb("COULOMB_SLATER", zetaH, zetaO) },
+                                rows=self.firstRow, forces=[ "CoulombSLATER" ])
+
+    def test_slater_force_field(self):
+        """
+        Hydrogen fluoride in ACS-ps: Slater charges of the first row on
+        the atoms, the shells and the virtual site on the bond. The
+        charges that ACT generates depend on the structure, and an OpenMM
+        force field file has one set of charges for a compound, hence the
+        charges of the fluorine, its shell, the hydrogen, its shell and
+        the virtual site are given.
+        """
+        self.check("ACS-ps hydrogen fluoride", os.path.join(testData, "forcefields", "ACS-ps.xml"),
+                   os.path.join(testData, "molecules", "hydrogen-fluoride#hydrogen-fluoride.pdb"),
+                   charges=2*[ 1.33, -1.0, 1.4, -1.0, -0.73 ], forces=[ "CoulombSLATER", "DrudeForce" ])
+        # In a molecule a shell has the row of its atom. The shell of
+        # helium has the width and minus the charge of its atom, and a
+        # particle type of row zero. Were it a point charge for that
+        # reason, two helium atoms would have a Coulomb energy.
+        result = self.check("ACS-ps helium", os.path.join(testData, "forcefields", "ACS-ps.xml"),
+                            os.path.join(testData, "molecules", "helium#helium.pdb"), minimize=False)
+        self.assertLess(abs(result["forces"]["CoulombSLATER"]), 1e-6)
+
+    def test_slater_rows(self):
+        """
+        A Slater charge of row zero is a point charge, whatever its width,
+        and charges beyond the first row are not written.
+        """
+        energy = {}
+        for label, function, rows in [ ( "point", "COULOMB_POINT", {} ),
+                                       ( "slater", "COULOMB_SLATER", self.firstRow ),
+                                       ( "slater h0", "COULOMB_SLATER", { "hw": 0, "ow": 1 } ),
+                                       ( "slater o0", "COULOMB_SLATER", { "hw": 1, "ow": 0 } ),
+                                       ( "slater h0 o0", "COULOMB_SLATER", { "hw": 0, "ow": 0 } ) ]:
+            with self.subTest(label=label):
+                # Point charges have no width in the force field
+                zeta   = ( 0.0, 0.0 ) if function == "COULOMB_POINT" else ( 14.0, 9.0 )
+                result = self.checkWater(label, { "VANDERWAALS": vanDerWaals("LJ12_6"),
+                                                  "COULOMB": coulomb(function, zeta[0], zeta[1]) },
+                                         rows=rows, minimize=False)
+                energy[label] = result["single"][1]
+        # The rows matter, and two charges of row zero are point charges
+        self.assertEqual(4, len(set(round(energy[label], 3) for label in energy if label != "slater h0 o0")),
+                         str(energy))
+        self.assertAlmostEqual(energy["point"], energy["slater h0 o0"], delta=1e-6)
+        with self.assertRaisesRegex(RuntimeError, "Slater charges of row 2 are not supported for OpenMM"):
+            self.checkWater("slater second row", { "VANDERWAALS": vanDerWaals("LJ12_6"),
+                                                   "COULOMB": coulomb("COULOMB_SLATER", 14.0, 9.0) },
+                            minimize=False)
+
+    def test_slater_single_precision(self):
+        """
+        Most platforms of OpenMM compute in single precision. The energy
+        expression for Slater charges should then be as good as it is in
+        double precision, also for widths that are close to each other and
+        at short distances, where the formulas of the Coulomb integrals
+        lose all their digits.
+        """
+        import xml.etree.ElementTree as ET
+        try:
+            platform = openmm.Platform.getPlatformByName("CPU")
+        except Exception:
+            self.skipTest("No CPU platform in OpenMM")
+        ff = os.path.join(self.workDir, "slater.xml")
+        oc.editForceField(spce, ff, { "VANDERWAALS": vanDerWaals("LJ12_6"),
+                                      "COULOMB": coulomb("COULOMB_SLATER", 14.0, 9.0) }, rows=self.firstRow)
+        xmlFile, _ = oc.openmmFiles(alexandria, ff, self.dimer, self.workDir, label="slater")
+        expression = None
+        for node in ET.parse(xmlFile).getroot().iter("CustomNonbondedForce"):
+            if any(par.get("name") == "pot-COULOMB_SLATER" for par in node.iter("GlobalParameter")):
+                expression = node.get("energy")
+        self.assertIsNotNone(expression, "No force for Slater charges in " + xmlFile)
+        # The expression starts with the electric conversion factor
+        coulombFactor = float(expression.split("*")[0])
+        self.assertAlmostEqual(138.935458, coulombFactor, delta=1e-5)
+
+        def context(platform):
+            system = openmm.System()
+            force  = openmm.CustomNonbondedForce(expression)
+            for name in [ "act_ewald_alpha", "act_rf_shift" ]:
+                force.addGlobalParameter(name, 0.0)
+            for name in [ "charge", "zeta" ]:
+                force.addPerParticleParameter(name)
+            for i in range(2):
+                system.addParticle(1.0)
+                force.addParticle([ 1.0, 1.0 ])
+            force.setNonbondedMethod(openmm.CustomNonbondedForce.NoCutoff)
+            system.addForce(force)
+            return force, openmm.Context(system, openmm.VerletIntegrator(0.001), platform)
+
+        def energyAndForce(force, context, r:float, zi:float, zj:float):
+            force.setParticleParameters(0, [ 1.0, zi ])
+            force.setParticleParameters(1, [ 1.0, zj ])
+            force.updateParametersInContext(context)
+            context.setPositions([ openmm.Vec3(0, 0, 0), openmm.Vec3(r, 0, 0) ])
+            state = context.getState(getEnergy=True, getForces=True)
+            return ( state.getPotentialEnergy().value_in_unit(openmm.unit.kilojoule_per_mole),
+                     state.getForces()[1][0].value_in_unit(openmm.unit.kilojoule_per_mole/openmm.unit.nanometer) )
+
+        single    = context(platform)
+        reference = context(openmm.Platform.getPlatformByName("Reference"))
+        count     = 0
+        for zi, zj in [ ( 15.0, 15.0 ), ( 12.0, 12.000001 ), ( 20.0, 20.01 ), ( 20.0, 20.4 ), ( 18.0, 22.0 ),
+                        ( 30.0, 15.5 ), ( 30.0, 14.5 ), ( 40.0, 9.0 ), ( 300.0, 2.0 ), ( 0.0, 11.0 ), ( 40.0, 0.0 ),
+                        ( 0.0, 0.0 ) ]:
+            for s in [ 0.05, 0.4, 0.76, 1.49, 1.51, 1.99, 2.01, 3.0, 4.01, 7.0, 25.0, 60.0, 400.0 ]:
+                r      = s/( zi + zj if zi + zj > 0 else 20.0 )
+                eS, fS = energyAndForce(single[0], single[1], r, zi, zj)
+                eD, fD = energyAndForce(reference[0], reference[1], r, zi, zj)
+                with self.subTest(zi=zi, zj=zj, r=r):
+                    self.assertTrue(math.isfinite(eS) and math.isfinite(fS))
+                    self.assertAlmostEqual(eD, eS, delta=2e-6*abs(eD))
+                    # At short distances the force goes to zero, the energy
+                    # over the distance is the measure there
+                    self.assertAlmostEqual(fD, fS, delta=2e-6*max(abs(fD), abs(eD)/r))
+                    if zi == zj and zi > 0:
+                        # The integral for equal widths
+                        a = zi*r
+                        self.assertAlmostEqual(coulombFactor*( 1 - math.exp(-2*a)*( 24 + 33*a + 18*a*a + 4*a**3 )/24 )/r,
+                                               eD, delta=1e-9*abs(eD))
+                    elif zi + zj == 0:
+                        self.assertAlmostEqual(coulombFactor/r, eD, delta=1e-12*abs(eD))
+                count += 1
+        self.assertEqual(12*13, count)
+
     def test_relative_dielectric_constant(self):
         """ A relative dielectric constant that is not one scales the charges """
         for charge, zeta in [ ( "POINT", ( 0.0, 0.0 ) ), ( "GAUSSIAN", ( 14.0, 9.0 ) ) ]:
@@ -473,18 +617,20 @@ class ExclusionTest(CompareTestBase):
     def test_exclusions(self):
         energies = {}
         for nexcl in [ 0, 1, 2 ]:
-            for charge in [ "POINT", "GAUSSIAN" ]:
+            for charge in [ "POINT", "GAUSSIAN", "SLATER" ]:
                 with self.subTest(nexcl=nexcl, charge=charge):
-                    zeta   = ( 14.0, 9.0 ) if charge == "GAUSSIAN" else ( 0.0, 0.0 )
+                    zeta   = ( 0.0, 0.0 ) if charge == "POINT" else ( 14.0, 9.0 )
                     # Without exclusions the atoms of a bond attract each
                     # other, there is no minimum to compare for all cases
                     result = self.checkWater("nexcl %d %s" % ( nexcl, charge ),
                                              { "VANDERWAALS": vanDerWaals("LJ12_6", nexcl=nexcl),
                                                "COULOMB": coulomb("COULOMB_" + charge, zeta[0], zeta[1], nexcl=nexcl) },
+                                             # Slater charges of the first row only
+                                             rows={ "hw": 1, "ow": 1 } if charge == "SLATER" else None,
                                              minimize=nexcl > 0)
                     energies[( nexcl, charge )] = result["single"][0]
         # The exclusions matter
-        for charge in [ "POINT", "GAUSSIAN" ]:
+        for charge in [ "POINT", "GAUSSIAN", "SLATER" ]:
             self.assertEqual(3, len(set(round(energies[( nexcl, charge )], 3) for nexcl in [ 0, 1, 2 ])), charge)
 
 if __name__ == "__main__":
