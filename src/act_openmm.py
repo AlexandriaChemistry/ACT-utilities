@@ -62,6 +62,9 @@ openMMFormat = 3
 # are set here, see add_custom_forces
 ewaldAlpha = "act_ewald_alpha"
 rfShift    = "act_rf_shift"
+# The dispersion coefficient of a particle or a pair of particles for LJPME,
+# with a name that no parameter of a potential has
+dispersionC6 = "act_c6"
 
 def checkFormat(xmlfile:str):
     """
@@ -755,12 +758,14 @@ class ActOpenMMSim:
 
     def init_forces(self):
         """
-        TODO: Update comment
-        Create a CustomNonbondedForce to calculate the direct-space forces of the Alexandria
-        Van der Waals potential as well (Gaussian distributed charge) Coulomb,
-        placing it in specified force groups.
-        The LJ and point charge is used for both the dispersion correction and for LJPME and PME
-        and a correction is needed for the exclusioms.
+        Find the nonbonded forces of the system: the NonbondedForce of
+        OpenMM and, if the force field file has them, the custom forces
+        for the Van der Waals potential and the electrostatics, which
+        compute the direct space part instead of the NonbondedForce. Then
+        the NonbondedForce does the reciprocal space part of PME, with
+        point charges, and of LJPME, with the dispersion coefficients of
+        dispersion_coefficients, and corrections are needed for the
+        excluded pairs, see add_pme_excl_correction.
         """
 
         # There always is a regular NonbondedForce
@@ -827,6 +832,93 @@ class ActOpenMMSim:
             self.txt.write(f"Number of particles (incl. vsites and drudes):  {self.system.getNumParticles()}\n")
         self.count_forces("Direct space 3")
 
+    def ljpme_expression(self)->str:
+        """
+        What the reciprocal space part of LJPME computes for a pair of
+        particles with dispersion coefficient act_c6, with the opposite
+        sign: act_c6*(1-g(r))/r^6, where g(r) = exp(-x^2)*(1+x^2+x^4/2)
+        and x = alpha*r. OpenMM uses the Ewald parameter alpha of the
+        electrostatics for the dispersion as well. For small x the
+        expression is the difference of two numbers close to one, and at
+        zero distance, a shell on its core, 0/0; there a series is used.
+        """
+        alpha  = repr(self.alphaPME)
+        series = "%s^6*(1/6-x2/8+x2^2/20-x2^3/72+x2^4/336-x2^5/1920)" % alpha
+        return ( "%s*select(step(x2-0.09),(1-exp(-x2)*(1+x2+0.5*x2^2))/r^6,%s);x2=(%s*r)^2" %
+                 ( dispersionC6, series, alpha ) )
+
+    def dispersion_coefficients(self, force)->list:
+        """
+        The dispersion coefficient C of each particle for LJPME. The
+        reciprocal space part of OpenMM gives a pair of particles i and j
+        beyond the cut-off the energy -sqrt(C_i*C_j)/r^6, whatever the Van
+        der Waals potential of the force field is. Here C_i is such that
+        for two particles of the same kind -C_i/r^6 has the same integral
+        over the volume beyond the cut-off rc as the potential V,
+
+        C_i = -3 rc^3 int_rc^infinity r^2 V(r) dr
+
+        see the section on long range dispersion in the reference manual of
+        ACT. For Lennard-Jones this is close to 4*epsilon*sigma^6, but it
+        includes other terms of the potential beyond the cut-off, such as
+        the repulsion and the higher dispersion terms. The potential is
+        that of the force field file, evaluated by OpenMM for two
+        particles. With u = rc/r the integral is that of -V*r^6*u^2 from
+        zero to one, a smooth function if the potential decays as 1/r^6.
+        """
+        cutoff = self.nonbondedCutoff
+        pair   = openmm.CustomNonbondedForce(force.getEnergyFunction())
+        for i in range(force.getNumGlobalParameters()):
+            pair.addGlobalParameter(force.getGlobalParameterName(i), force.getGlobalParameterDefaultValue(i))
+        for i in range(force.getNumPerParticleParameters()):
+            pair.addPerParticleParameter(force.getPerParticleParameterName(i))
+        pair.setNonbondedMethod(openmm.CustomNonbondedForce.NoCutoff)
+        system = openmm.System()
+        for i in range(2):
+            system.addParticle(1.0)
+            pair.addParticle(force.getParticleParameters(0))
+        system.addForce(pair)
+        context = openmm.Context(system, openmm.VerletIntegrator(0.001),
+                                 openmm.Platform.getPlatformByName("Reference"))
+
+        def integral(npoint:int)->float:
+            nodes, weights = np.polynomial.legendre.leggauss(npoint)
+            total = 0.0
+            for node, weight in zip(nodes, weights):
+                u = 0.5*(node+1)
+                r = cutoff/u
+                context.setPositions([ Vec3(0, 0, 0), Vec3(r, 0, 0) ])
+                energy = context.getState(getEnergy=True).getPotentialEnergy().value_in_unit(kilojoule_per_mole)
+                total -= 1.5*weight*u*u*energy*r**6
+            return total
+
+        known        = {}
+        coefficients = []
+        for index in range(force.getNumParticles()):
+            params = tuple(force.getParticleParameters(index))
+            if not params in known:
+                for i in range(2):
+                    pair.setParticleParameters(i, params)
+                pair.updateParametersInContext(context)
+                c6    = integral(32)
+                check = integral(48)
+                if not math.isfinite(c6) or abs(c6-check) > 1e-4*abs(check)+1e-12:
+                    sys.exit("LJPME cannot be used with this force field: the Van der Waals potential %s with parameters %s decays too slowly to integrate it beyond the cut-off." %
+                             ( self.vdw, self.vdw_parameter_string(force, params) ))
+                if c6 < 0:
+                    self.txt.write("WARNING: the Van der Waals potential %s with parameters %s is repulsive beyond the cut-off of %g nm. No long range dispersion for these particles.\n" %
+                                   ( self.vdw, self.vdw_parameter_string(force, params), cutoff ))
+                    c6 = 0.0
+                known[params] = c6
+                self.txt.write("LJPME dispersion coefficient %g kJ/mol nm^6 for %s\n" %
+                               ( c6, self.vdw_parameter_string(force, params) ))
+            coefficients.append(known[params])
+        return coefficients
+
+    def vdw_parameter_string(self, force, params)->str:
+        """ The names and values of the parameters of a particle """
+        return " ".join("%s=%g" % ( force.getPerParticleParameterName(i), params[i] ) for i in range(len(params)))
+
     def setup_vdw_force(self):
         """
         The Van der Waals force of the force field file has its whole
@@ -838,33 +930,41 @@ class ActOpenMMSim:
         self.vdw_pme_excl_corr_expression = None
         self.vdw_expression = force.getEnergyFunction()
         if self.nonbondedMethod == LJPME:
-            # The potential, and the definitions that it needs
-            potential, _, definitions = force.getEnergyFunction().partition(";")
-            # Not a whole lot of documentation around, but this seems OK.
-            # Have to verify that it is the same in OpenMM though.
-            # https://manual.gromacs.org/documentation/2019/reference-manual/functions/long-range-vdw.html
-            # NB! the minus sign
-            # TODO: IS THIS CORRECT? SHOULD THE SIGN BE REVERSED IN THE NORMAL VDW?
-            # See https://github.com/AlexandriaChemistry/ACT/issues/1717
-            self.vdw_pme_excl_corr_expression = ( "-((1-exp(-(%s*r)^2)*(1+(%s*r)^2+0.5*(%s*r)^4))*c6/r^6)" %
-                                                 ( self.alphaPME, self.alphaPME, self.alphaPME) )
+            # The dispersion coefficient of each particle, before the
+            # force changes
+            self.dispersion = self.dispersion_coefficients(force)
+            # The reciprocal space part computes -c6*(1-g(r))/r^6 for all
+            # pairs of particles, see ReferenceLJCoulombIxn.cpp of OpenMM.
+            # Within the cut-off the potential of the force field is used
+            # instead, so the force adds c6*(1-g(r))/r^6 to it, and the
+            # same is needed for the excluded pairs, see
+            # add_pme_excl_correction. Unlike the NonbondedForce of OpenMM
+            # the potential is not shifted to zero at the cut-off.
+            # https://github.com/AlexandriaChemistry/ACT/issues/1717
+            ljpme, _, x2 = self.ljpme_expression().partition(";")
+            self.vdw_pme_excl_corr_expression = self.ljpme_expression()
             if self.debug:
                 self.txt.write("DBG: vdw_pme_excl_corr_expression '%s'\n" % self.vdw_pme_excl_corr_expression)
+            # The potential, and the definitions that it needs
+            potential, _, definitions = force.getEnergyFunction().partition(";")
             # The dispersion coefficient of a pair for LJPME is the
             # geometric mean of those of the particles, which is how OpenMM
             # computes the reciprocal space part. This has nothing to do
             # with the combination rules of the force field.
-            self.vdw_expression = ( potential + self.vdw_pme_excl_corr_expression + ";" +
-                                    definitions.strip().rstrip(";") + "; c6 = sqrt(c61*c62);" )
-            self.vdw_pme_excl_corr_expression += ";"
+            self.vdw_expression = ( potential + "+" + ljpme + ";" + x2 + ";" +
+                                    definitions.strip().rstrip(";") +
+                                    "; %s = sqrt(%s1*%s2);" % ( dispersionC6, dispersionC6, dispersionC6 ) )
             force.setEnergyFunction(self.vdw_expression)
-            # The dispersion coefficient of each particle
-            force.addPerParticleParameter("c6")
+            force.addPerParticleParameter(dispersionC6)
             for index in range(force.getNumParticles()):
-                [ charge, sigma, epsilon ] = self.nonbondedforce.getParticleParameters(index)
                 ppp = list(force.getParticleParameters(index))
-                ppp.append(4*self.get_value(epsilon)*self.get_value(sigma)**6)
+                ppp.append(self.dispersion[index])
                 force.setParticleParameters(index, ppp)
+                # The reciprocal space part of OpenMM takes the coefficient
+                # from the Lennard-Jones parameters, 4*epsilon*sigma^6.
+                # The direct space part of this force is not used.
+                [ charge, _, _ ] = self.nonbondedforce.getParticleParameters(index)
+                self.nonbondedforce.setParticleParameters(index, charge, 1.0, 0.25*self.dispersion[index])
         self.txt.write("vdw_expression = '%s'\n" % self.vdw_expression)
 
     def set_nb_method(self, force):
@@ -1154,12 +1254,15 @@ class ActOpenMMSim:
         # https://github.com/openmm/openmm/issues/3676
         # PME uses full charges, so subtract those and add
         # TODO fetch this number from system.context
-        # Now corrections for PME, dispersion only. TODO: This needs the erf function!
+        # The reciprocal space part of LJPME includes the excluded pairs,
+        # which is taken out here
         vdw_pme_excl_corr = None
         if self.nonbondedMethod == LJPME and self.vdw_pme_excl_corr_expression:
-            vdw_pme_excl_corr = openmm.CustomBondForce("%s" % self.vdw_pme_excl_corr_expression)
+            vdw_pme_excl_corr = openmm.CustomBondForce(self.vdw_pme_excl_corr_expression)
+            # As the correction for the electrostatics below
+            vdw_pme_excl_corr.setUsesPeriodicBoundaryConditions(True)
             vdw_pme_excl_corr.setName("VanderWaalsPMEExclusionCorrection")
-            vdw_pme_excl_corr.addPerBondParameter("c6")
+            vdw_pme_excl_corr.addPerBondParameter(dispersionC6)
 
         qq_pme_excl_corr      = None
         qq_pme_excl_corr_self = None
@@ -1195,21 +1298,14 @@ class ActOpenMMSim:
             # Always add the PME exclusion, independent of our own exclusion settings.
             # This is necessary since we turned off direct-space evaluation in OpenMM
             # and therefore the PME-exclusions are not computed either.
-            # Also get the parameters from the Custom NB force.
+            # The dispersion coefficient of the pair is that of the
+            # reciprocal space part, the geometric mean, see setup_vdw_force
             if vdw_pme_excl_corr:
-                # Use geometric combination rule
-                if "sigma" in allParam:
-                    sigma   = math.sqrt(allParam['sigma'][0]*allParam['sigma'][1])
-                elif "rmin" in allParam:
-                    sigma   = math.sqrt(allParam['rmin'][0]*allParam['rmin'][1])*2.0^(1.0/6.0)
-                else:
-                    sys.exit("Neither sigma nor rmin present")
-                epsilon = math.sqrt(allParam['epsilon'][0]*allParam['epsilon'][1])
-                c6      = 4*epsilon*sigma**6
-                dist    = self.check_dist(iatom, jatom)
-                vdw_pme_excl_corr.addBond(iatom, jatom, [ c6 ])
-                if self.debug:
-                    self.txt.write("Adding vdw_pme_excl_corr iatom %d jatom %d sigma %g epsilon %g c6 %g dist %g\n" % ( iatom, jatom, sigma, epsilon, c6, dist ))
+                c6 = math.sqrt(self.dispersion[iatom]*self.dispersion[jatom])
+                if c6 > 0:
+                    vdw_pme_excl_corr.addBond(iatom, jatom, [ c6 ])
+                    if self.debug:
+                        self.txt.write("Adding vdw_pme_excl_corr iatom %d jatom %d c6 %g\n" % ( iatom, jatom, c6 ))
             # Coulomb part
             # When using PME, add the PME exclusion, independent of our own exclusion settings
             if qq_pme_excl_corr:
@@ -1499,9 +1595,16 @@ class ActOpenMMSim:
             self.txt.write(f"number of particles (incl. drudes):  {self.system.getNumParticles()}\n")
             for position in self.positions:
                 self.txt.write("%10.5f  %10.5f  %10.5f\n" % ( self.get_value(position[0]), self.get_value(position[1]), self.get_value(position[2]) ))
-        # Check whether we computed alphaPME correctly.
-        #ppp = self.nonbondedforce.getPMEParametersInContext(self.simulation.context)
-        #self.txt.write("Checking that alphaPME = %g is the same as that from OpenMM %g\n" % ( self.alphaPME, ppp[0] ) )
+        # The custom forces compute the direct space part with the Ewald
+        # parameter that OpenMM is expected to use in reciprocal space
+        if not self.useOpenMMForce and self.nonbondedMethod in [ PME, LJPME ]:
+            alphas = { "PME": self.nonbondedforce.getPMEParametersInContext(self.simulation.context)[0] }
+            if self.nonbondedMethod == LJPME:
+                alphas["LJPME"] = self.nonbondedforce.getLJPMEParametersInContext(self.simulation.context)[0]
+            for method, alpha in alphas.items():
+                if abs(alpha-self.alphaPME) > 1e-8*self.alphaPME:
+                    sys.exit("The Ewald parameter of OpenMM for %s, %g/nm, differs from that of the custom forces, %g/nm" %
+                             ( method, alpha, self.alphaPME ))
 
     def update_positions(self):
         #### Set positions of shell system to almost zero) ####
