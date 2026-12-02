@@ -939,5 +939,126 @@ class SlaterPeriodicTest(WaterBoxTestBase):
                     if method == "PME":
                         self.assertIn("CoulombPMEExclusionCorrection", forces)
 
+class DispersionCorrectionTest(WaterBoxTestBase):
+    """
+    The long range correction of OpenMM for the custom Van der Waals force
+    (useDispersionCorrection with PME), for every potential that gets it,
+    see https://github.com/AlexandriaChemistry/ACT/issues/1733
+    """
+
+    @staticmethod
+    def models()->dict:
+        """ The parameters and combination rules of each potential that gets the correction """
+        from act_openmm import VdWDict
+        # The 12-6-4 potential is not in the models for LJPME
+        from test_openmm_potentials import vdwParameters, vdwRules
+        models = dict(ljpmeModels)
+        models["LJ12_6_4"] = ( vdwParameters["LJ12_6_4"], vdwRules["LJ12_6_4"] )
+        return { function: models[function] for function, props in VdWDict.items() if props.get("dispersionTail") }
+
+    def test_every_potential(self):
+        """
+        The correction is what OpenMM computes from the integral of the
+        potential of each pair of kinds of particles beyond the cut-off,
+        for a uniform density: 2 pi N^2/V times the average of these
+        integrals over all pairs, including a particle with itself. Here
+        the integrals are computed in double precision.
+        """
+        import openmm.unit as unit
+        from act_openmm import VdWDict
+        models = self.models()
+        self.assertIn("TT2b", models)
+        self.assertIn("SLATER_ISA_TT", models)
+        for function, ( parameters, rules ) in models.items():
+            with self.subTest(function=function):
+                xmlFile = self.forceField(function, oc.interaction("VANDERWAALS", function, parameters,
+                                                                   rules=rules, options={ "nexcl": 2 }))
+                energy  = {}
+                for correction in [ False, True ]:
+                    sim = self.simulation(xmlFile, "%s%s" % ( function, correction ), "PME",
+                                          extra="useDispersionCorrection = %s\n" % correction)
+                    try:
+                        _, forces = oc.openmmEnergies(sim)
+                        energy[correction] = forces["VanderWaals" + function]
+                        self.assertEqual(correction, sim.custom_vdw.getUseLongRangeCorrection())
+                        if correction:
+                            force       = sim.custom_vdw
+                            kinds, kind = sim.particle_kinds(force)
+                            potential   = sim.pair_potential(force)
+                            volume      = sim.simulation.context.getState().getPeriodicBoxVolume().value_in_unit(unit.nanometer**3)
+                    finally:
+                        sim.txt.close()
+                self.assertTrue(all(math.isfinite(e) for e in energy.values()), str(energy))
+                rc     = self.cutoff
+                counts = [ kind.count(a) for a in range(len(kinds)) ]
+                total  = 0.0
+                for a in range(len(kinds)):
+                    for b in range(a, len(kinds)):
+                        # int_rc^infinity r^2 V dr
+                        integral, _ = sim.tail_integrals(lambda r: potential(kinds[a], kinds[b], r), 48)
+                        pairs  = counts[a]*(counts[a]+1)/2 if a == b else counts[a]*counts[b]
+                        total += -integral/rc**3*pairs
+                npart    = len(kind)
+                expected = 2*math.pi*npart*npart*total/( npart*(npart+1)/2 )/volume
+                self.assertLess(expected, -0.1)
+                self.assertAlmostEqual(expected, energy[True] - energy[False], delta=1e-4*abs(expected),
+                                       msg="%s: %g kJ/mol expected, %g from OpenMM" % ( function, expected, energy[True] - energy[False] ))
+
+    def test_slow_decay_is_refused(self):
+        """
+        A potential that decays as 1/r^3 has no integral beyond the
+        cut-off. OpenMM would stop the program; the interface stops with
+        a message first.
+        """
+        parameters = { key: dict(value, delta=( 3, "" ))
+                       for key, value in ljpmeModels["GENERALIZED_BUCKINGHAM"][0].items() }
+        xmlFile    = self.forceField("slow", vanDerWaals("GENERALIZED_BUCKINGHAM", parameters=parameters))
+        with self.assertRaises(SystemExit) as refused:
+            self.simulation(xmlFile, "slow", "PME", extra="useDispersionCorrection = True\n")
+        self.assertIn("decays too slowly", str(refused.exception))
+        self.assertIn("useDispersionCorrection = False", str(refused.exception))
+        # Without the correction it can be used
+        sim = self.simulation(xmlFile, "slowplain", "PME")
+        try:
+            self.assertTrue(math.isfinite(oc.openmmEnergies(sim)[0]))
+        finally:
+            sim.txt.close()
+
+    def test_not_a_number_in_single_precision(self):
+        """
+        A potential that is fine in double precision, but not a number in
+        single precision far beyond the cut-off, where OpenMM evaluates it
+        for the correction, is refused. This one has the damping of the
+        Tang-Toennies potentials as it was written before issue 1733.
+        """
+        import io
+        import openmm
+        from act_openmm import ActOpenMMSim
+        try:
+            openmm.Platform.getPlatformByName("CPU")
+        except Exception:
+            self.skipTest("No CPU platform in OpenMM")
+        definitions = "c=sqrt(c1*c2); x=0.5*(b1+b2)*r"
+        for damping, refused in [ ( "x", True ), ( "min(x,100)", False ) ]:
+            with self.subTest(damping=damping):
+                force = openmm.CustomNonbondedForce("-c/r^6*(1-exp(-y)*(1+y+y^2/2+y^10/3628800)); y=%s; %s" %
+                                                    ( damping, definitions ))
+                for name in [ "c", "b" ]:
+                    force.addPerParticleParameter(name)
+                force.addParticle([ 0.003, 35.0 ])
+                force.addParticle([ 0.0002, 40.0 ])
+                sim = ActOpenMMSim.__new__(ActOpenMMSim)
+                sim.nonbondedCutoff = 0.6
+                sim.vdw             = "TT2b"
+                sim.txt             = io.StringIO()
+                # Fine in double precision
+                self.assertTrue(sim.integrable(lambda r: sim.pair_potential(force)(( 0.003, 35.0 ), ( 0.003, 35.0 ), r)))
+                if refused:
+                    with self.assertRaises(SystemExit) as stopped:
+                        sim.check_long_range_correction(force)
+                    self.assertIn("not a number in single precision", str(stopped.exception))
+                else:
+                    sim.check_long_range_correction(force)
+
 if __name__ == "__main__":
     unittest.main()
