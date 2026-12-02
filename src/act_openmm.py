@@ -378,11 +378,19 @@ class ActOpenMMSim:
         self.txt_header()
         self.gen_ff()
 
+    def close(self):
+        """ Close the log file, which may be done more than once. """
+        txt = getattr(self, "txt", None)
+        if None != txt and not txt.closed:
+            txt.close()
+
     def __del__(self):
-        if self.verbose:
+        # The log file is closed in all cases, also if the interface stopped
+        # with an error, and not only if verbose.
+        self.close()
+        if getattr(self, "verbose", False):
             if None != self.txt:
                 print("Please check output in %s" % self.txtfile )
-                self.txt.close()
             print("Energies are in %s" % self.enefile )
             if None != self.xtctraj:
                 print("XTC trajectory is in %s" % self.xtctraj )
