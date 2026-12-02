@@ -42,7 +42,7 @@ https://github.com/AlexandriaChemistry/ACT/issues/1344 for the long range
 correction.
 """
 
-import os, re, shutil, subprocess, sys, tempfile, unittest
+import contextlib, io, os, re, shutil, subprocess, sys, tempfile, unittest
 from types import SimpleNamespace
 
 try:
@@ -312,11 +312,15 @@ class LongRangeCorrectionTest(unittest.TestCase):
 
     def test_long_range_correction_ignored(self):
         """ useLongRangeCorrection is not used, but gives a warning """
-        forces, log = self.simulate("lj14_7", "ignored",
-                                    "nonbondedMethod = PME\nuseLongRangeCorrection = True\nuseOpenMMForce = False")
+        # The warning is expected, it is kept out of the output of the tests
+        screen = io.StringIO()
+        with contextlib.redirect_stderr(screen):
+            forces, log = self.simulate("lj14_7", "ignored",
+                                        "nonbondedMethod = PME\nuseLongRangeCorrection = True\nuseOpenMMForce = False")
         vdw, _ = self.customForces(forces)
         self.assertFalse(vdw["longRange"])
         self.assertTrue("WARNING: useLongRangeCorrection" in log, "No warning in the log file")
+        self.assertIn("WARNING: useLongRangeCorrection", screen.getvalue())
 
 @unittest.skipUnless(available, "OpenMM, alexandria or the test data of ACT (ACT_TESTDATA) not available")
 class ResidueBondsTest(unittest.TestCase):
@@ -343,7 +347,8 @@ class ResidueBondsTest(unittest.TestCase):
                                    "-openmm", xmlFile, "-c", pdbFile ] + resnames,
                                  cwd=self.workDir, capture_output=True, text=True)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-        atoms = [ line for line in open(pdbFile) if line.startswith("ATOM") ]
+        with open(pdbFile) as inf:
+            atoms = [ line for line in inf if line.startswith("ATOM") ]
         # Without CONECT, the waters shifted by 4 Angstrom along x
         boxFile = os.path.join(self.workDir, ff + "_box.pdb")
         with open(boxFile, "w") as box:
