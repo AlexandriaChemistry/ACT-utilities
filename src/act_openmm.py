@@ -809,16 +809,21 @@ class ActOpenMMSim:
                 self.find_shells_cores(force)
         for index in grouped:
             self.add_force_group(self.system.getForce(index), False)
-        if qdistDict[self.qdist] == qDist.Slater:
-            raise NotImplementedError(
-                "Slater screening is not implemented in the ACT OpenMM backend; "
-                "using point-charge screening would change the force field.")
         # The Van der Waals and Coulomb forces of the force field file
         for cnb in self.customnbs:
             if cnb.get("kind") == "vdw":
                 self.custom_vdw = cnb["force"]
             elif cnb.get("kind") == "coulomb":
                 self.custom_coulomb = cnb["force"]
+        if qdistDict[self.qdist] == qDist.Slater:
+            # The screening of Slater charges of the first row and point
+            # charges is in the energy expression of the file, see
+            # https://github.com/AlexandriaChemistry/ACT/issues/753
+            # A file of an older alexandria has no electrostatics at all
+            # for Slater charges, which would change the force field.
+            coulomb = getattr(self, "custom_coulomb", None)
+            if coulomb is None or "screen=" not in coulomb.getEnergyFunction().replace(" ", ""):
+                sys.exit("The OpenMM force field file has Slater charges without the expression for their Coulomb interaction. Please make the file again with alexandria gentop -openmm of the same version as ACT-utilities.")
         if not any(cnb["vdw"] for cnb in self.customnbs):
             # OpenMM computes Van der Waals and Coulomb itself
             self.useOpenMMForce = True

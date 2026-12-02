@@ -141,15 +141,21 @@ def interaction(itype:str, function:str, parameters:dict, rules:dict=None,
         text += '    </parameterlist>\n'
     return text + '  </interaction>'
 
-def editForceField(source:str, target:str, interactions:dict, added:list=None):
+def editForceField(source:str, target:str, interactions:dict, added:list=None, rows:dict=None):
     """
     Copy the ACT force field file source to target, with the interactions
     in the dictionary, from the type of an interaction to its new text,
     replaced, and with the texts of the interactions in added, which the
-    force field does not have, added to it.
+    force field does not have, added to it. The particle types in rows get
+    the row given there, which matters for Slater charges.
     """
     with open(source) as inf:
         ff = inf.read()
+    for ptype, row in ( rows or {} ).items():
+        ff, count = re.subn(r'(<particletype identifier="%s"[^>]*>.*?<option key="row" value=")\d+(")' % re.escape(ptype),
+                            lambda m: m.group(1) + str(row) + m.group(2), ff, count=1, flags=re.S)
+        if count != 1:
+            raise RuntimeError("No particle type %s with a row in %s" % ( ptype, source ))
     for text in added or []:
         ff, count = re.subn(r'(  <interaction type="VANDERWAALS")', lambda m: "  " + text + "\n" + m.group(1),
                             ff, count=1)

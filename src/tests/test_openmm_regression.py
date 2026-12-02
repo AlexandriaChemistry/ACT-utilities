@@ -254,22 +254,23 @@ def vanDerWaals(function:str, parameters:dict=None, rules:dict=None)->str:
     return oc.interaction("VANDERWAALS", function, parameters or myparameters,
                           rules=rules or myrules, options={ "nexcl": 2 })
 
-class LJPMETest(PeriodicTestBase):
-    """
-    LJPME with a custom force for the Van der Waals potential. OpenMM
-    computes the dispersion -sqrt(C_i*C_j)/r^6 of all pairs of particles
-    in reciprocal space, the custom force adds the difference with the
-    potential of the force field for the pairs within the cut-off, and
-    the excluded pairs are taken out.
-    """
+class WaterBoxTestBase(PeriodicTestBase):
+    """ A box of SPC/E water with other interactions """
     nwater    = 4
     cutoff    = 0.6
     tolerance = 1e-6
 
-    def forceField(self, name:str, vdw:str)->str:
-        """ \return the OpenMM force field file for SPC/E with another Van der Waals interaction """
-        ff    = os.path.join(self.workDir, name + ".xml")
-        oc.editForceField(spce, ff, { "VANDERWAALS": vdw })
+    def forceField(self, name:str, vdw:str, coulomb:str=None, rows:dict=None)->str:
+        """
+        \return the OpenMM force field file for SPC/E with another Van der
+        Waals interaction and, if given, another Coulomb interaction and
+        other rows of the particle types
+        """
+        ff           = os.path.join(self.workDir, name + ".xml")
+        interactions = { "VANDERWAALS": vdw }
+        if coulomb:
+            interactions["COULOMB"] = coulomb
+        oc.editForceField(spce, ff, interactions, rows=rows)
         water = os.path.join(self.workDir, "water.pdb")
         oc.waterBox(water, n=1)
         xmlFile, _ = oc.openmmFiles(alexandria, ff, water, self.workDir, label=name)
@@ -301,6 +302,15 @@ class LJPMETest(PeriodicTestBase):
                 if r2 < cutoff*cutoff:
                     found.append(( i, j, math.sqrt(r2) ))
         return found
+
+class LJPMETest(WaterBoxTestBase):
+    """
+    LJPME with a custom force for the Van der Waals potential. OpenMM
+    computes the dispersion -sqrt(C_i*C_j)/r^6 of all pairs of particles
+    in reciprocal space, the custom force adds the difference with the
+    potential of the force field for the pairs within the cut-off, and
+    the excluded pairs are taken out.
+    """
 
     @staticmethod
     def gridTerm(alpha:float, r:float)->float:
@@ -513,6 +523,84 @@ class LJPMETest(PeriodicTestBase):
         for x in [ 0.01, 0.1, 0.2999, 0.3001, 1.0, 3.0 ]:
             self.assertAlmostEqual(expected(x), energy(x/alpha), delta=1e-7*alpha**6/6, msg="x = %g" % x)
         self.assertAlmostEqual(expected(1.0), self.gridTerm(alpha, 1.0/alpha), delta=1e-9*alpha**6)
+
+class SlaterPeriodicTest(WaterBoxTestBase):
+    """
+    Slater charges of the first row with a cut-off and with particle mesh
+    Ewald. The reciprocal space part and the correction for the excluded
+    pairs are those of point charges, hence the energy differs from that
+    of point charges by the screening of the pairs within the cut-off
+    that are not excluded.
+    """
+
+    @staticmethod
+    def screening(r:float, zi:float, zj:float)->float:
+        """ \return the Coulomb integral of two 1s Slater charges, or point charges with width zero, times r """
+        if zi == 0 and zj == 0:
+            return 1.0
+        if zi == 0 or zj == 0:
+            z = zi + zj
+            return 1 - ( 1 + z*r )*math.exp(-2*z*r)
+        a = zi*r
+        b = zj*r
+        if zi == zj:
+            return 1 - math.exp(-2*a)*( 24 + 33*a + 18*a*a + 4*a**3 )/24
+        dif = a*a - b*b
+        return ( ( dif**3 + math.exp(-2*a)*b**4*( -3*a*a - a**3 + b*b + a*b*b )
+                   - math.exp(-2*b)*a**4*( a*a*( 1 + b ) - b*b*( 3 + b ) ) )/
+                 ( ( a - b )**3*( a + b )**3 ) )
+
+    def test_screening_within_cutoff(self):
+        from act_openmm import ONE_4PI_EPS0
+        def coulomb(function:str, zetaH:float, zetaO:float)->str:
+            return oc.interaction("COULOMB", function,
+                                  { "ho_z": { "zeta": ( zetaH, "1/nm" ) }, "o3_z": { "zeta": ( zetaO, "1/nm" ) } },
+                                  options={ "epsilonr": "1.0", "nexcl": 2 })
+        vdw      = vanDerWaals("LJ14_7")
+        pointXml = self.forceField("point", vdw, coulomb("COULOMB_POINT", 0.0, 0.0))
+        point    = {}
+        # The oxygen is of the first row here, OpenMM has no other Slater charges
+        for zetaH, zetaO in [ ( 14.0, 9.0 ), ( 5.0, 22.0 ), ( 8.0, 8.0 ), ( 0.0, 7.0 ) ]:
+            name      = "slater_%g_%g" % ( zetaH, zetaO )
+            slaterXml = self.forceField(name, vdw, coulomb("COULOMB_SLATER", zetaH, zetaO),
+                                        rows={ "hw": 1, "ow": 1 })
+            for method in [ "CutoffPeriodic", "PME" ]:
+                with self.subTest(zetaH=zetaH, zetaO=zetaO, method=method):
+                    if method not in point:
+                        sim = self.simulation(pointXml, "point" + method, method)
+                        try:
+                            point[method] = oc.openmmEnergies(sim)[1]
+                        finally:
+                            sim.txt.close()
+                    sim = self.simulation(slaterXml, name + method, method)
+                    try:
+                        _, forces = oc.openmmEnergies(sim)
+                        force     = sim.custom_coulomb
+                        excluded  = set()
+                        for i in range(force.getNumExclusions()):
+                            iatom, jatom = force.getExclusionParticles(i)
+                            excluded.add(( min(iatom, jatom), max(iatom, jatom) ))
+                        particles = [ force.getParticleParameters(i) for i in range(force.getNumParticles()) ]
+                        expected  = 0
+                        for i, j, r in self.pairs(sim, self.cutoff):
+                            if ( i, j ) not in excluded:
+                                expected += ( ONE_4PI_EPS0*particles[i][0]*particles[j][0]*
+                                              ( self.screening(r, particles[i][1], particles[j][1]) - 1 )/r )
+                    finally:
+                        sim.txt.close()
+                    # The widths are those of the force field
+                    self.assertEqual(sorted(set([ zetaH, zetaO ])), sorted(set(p[1] for p in particles)))
+                    # The screening matters
+                    self.assertGreater(abs(expected), 0.01)
+                    self.assertAlmostEqual(expected, forces["CoulombSLATER"] - point[method]["CoulombPOINT"],
+                                           delta=1e-6*( 1 + abs(expected) ))
+                    # All else is as for point charges
+                    for other in forces:
+                        if other != "CoulombSLATER":
+                            self.assertAlmostEqual(point[method][other], forces[other],
+                                                   delta=1e-9*( 1 + abs(forces[other]) ), msg=other)
+                    if method == "PME":
+                        self.assertIn("CoulombPMEExclusionCorrection", forces)
 
 if __name__ == "__main__":
     unittest.main()

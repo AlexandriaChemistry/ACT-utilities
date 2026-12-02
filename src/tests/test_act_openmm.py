@@ -432,8 +432,12 @@ class SingleMoleculeTest(unittest.TestCase):
 
 @unittest.skipUnless(haveOpenMM, "OpenMM not available")
 class SlaterScreeningTest(unittest.TestCase):
-    def test_recognized_slater_is_rejected(self):
-        """Reading Slater metadata must not silently select point screening."""
+    def test_slater_without_screening_is_refused(self):
+        """
+        A file of an older alexandria has Slater charges without the
+        expression for their Coulomb interaction, which must not be read
+        as no electrostatics at all.
+        """
         from act_openmm import ActOpenMMSim
         system = openmm.System()
         native = openmm.NonbondedForce()
@@ -444,8 +448,9 @@ class SlaterScreeningTest(unittest.TestCase):
         sim = SimpleNamespace(system=system, verbose=False, qdist="POINT", vdw="LJ12_6", nexcl=0)
         sim.add_customnb = lambda force: ActOpenMMSim.add_customnb(sim, force)
         sim.add_force_group = lambda *args: None
-        with self.assertRaisesRegex(NotImplementedError, "Slater screening is not implemented"):
+        with self.assertRaises(SystemExit) as refused:
             ActOpenMMSim.init_forces(sim)
+        self.assertIn("Slater charges without the expression", str(refused.exception))
         self.assertEqual("SLATER", sim.qdist)
         self.assertTrue(native.getIncludeDirectSpace())
 
