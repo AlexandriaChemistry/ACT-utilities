@@ -76,12 +76,12 @@ waterDimer = [ ( "O",  1, -0.067,  0.000,  1.494 ),
                ( "H1", 2, -0.407, -0.760, -1.772 ),
                ( "H2", 2, -0.407,  0.760, -1.772 ) ]
 
-def writePdb(fileName:str, atoms:list):
-    """ Write atoms as tuples of name, residue number and coordinates """
+def writePdb(fileName:str, atoms:list, resname:str="HOH"):
+    """ Write atoms as tuples of name, residue number and coordinates in Angstrom """
     with open(fileName, "w") as pdb:
         for i, ( name, resnr, x, y, z ) in enumerate(atoms):
-            pdb.write("HETATM%5d %-4s HOH A%4d    %8.3f%8.3f%8.3f  1.00  0.00          %2s\n" %
-                      ( i+1, name, resnr, x, y, z, name[0] ))
+            pdb.write("HETATM%5d %-4s %3s A%4d    %8.3f%8.3f%8.3f  1.00  0.00          %2s\n" %
+                      ( i+1, name, resname, resnr, x, y, z, name[0] ))
         pdb.write("END\n")
 
 def waterBox(fileName:str, n:int=4, spacing:float=0.31, box:float=None):
@@ -141,13 +141,16 @@ def interaction(itype:str, function:str, parameters:dict, rules:dict=None,
         text += '    </parameterlist>\n'
     return text + '  </interaction>'
 
-def editForceField(source:str, target:str, interactions:dict, added:list=None, rows:dict=None):
+def editForceField(source:str, target:str, interactions:dict, added:list=None, rows:dict=None,
+                   charges:dict=None):
     """
     Copy the ACT force field file source to target, with the interactions
     in the dictionary, from the type of an interaction to its new text,
     replaced, and with the texts of the interactions in added, which the
     force field does not have, added to it. The particle types in rows get
-    the row given there, which matters for Slater charges.
+    the row given there, which matters for Slater charges, and those in
+    charges the fixed charge given there, for instance to give a virtual
+    site a charge.
     """
     with open(source) as inf:
         ff = inf.read()
@@ -156,6 +159,11 @@ def editForceField(source:str, target:str, interactions:dict, added:list=None, r
                             lambda m: m.group(1) + str(row) + m.group(2), ff, count=1, flags=re.S)
         if count != 1:
             raise RuntimeError("No particle type %s with a row in %s" % ( ptype, source ))
+    for ptype, charge in ( charges or {} ).items():
+        ff, count = re.subn(r'(<particletype identifier="%s"[^>]*>(?:(?!</particletype>).)*?)\s*<parameter type="charge"[^>]*/>\n' % re.escape(ptype),
+                            lambda m: m.group(1) + "\n" + parameter("charge", charge, "e"), ff, count=1, flags=re.S)
+        if count != 1:
+            raise RuntimeError("No particle type %s with a charge in %s" % ( ptype, source ))
     for text in added or []:
         ff, count = re.subn(r'(  <interaction type="VANDERWAALS")', lambda m: "  " + text + "\n" + m.group(1),
                             ff, count=1)
@@ -276,9 +284,9 @@ def actMinimize(alexandria:str, ff:str, structure:str, workDir:str, charges:list
     \return a dictionary with the energy terms before and after, in kJ/mol
     (before, after), whether the minimization converged (converged), the
     coordinates of the atoms before and after in nm (atomsBefore,
-    atomsAfter), the charges of the atoms (atomCharges), the number of
-    particles (particles) and whether ACT computes in double precision
-    (doublePrecision)
+    atomsAfter), the charges of the atoms (atomCharges) and of all
+    particles (charges), the number of particles (particles) and whether
+    ACT computes in double precision (doublePrecision)
     """
     jsonFile = os.path.join(workDir, label + ".json")
     logFile  = os.path.join(workDir, label + ".log")
@@ -303,6 +311,7 @@ def actMinimize(alexandria:str, ff:str, structure:str, workDir:str, charges:list
              "atomsBefore": [ result["coordinates"]["before"][i] for i in atoms ],
              "atomsAfter":  [ result["coordinates"]["after"][i] for i in atoms ],
              "atomCharges": [ particles[i]["charge"] for i in atoms ],
+             "charges":     [ p["charge"] for p in particles ],
              "particles":   len(particles) }
 
 def atomIndices(sim)->list:
