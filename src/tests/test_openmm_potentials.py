@@ -82,6 +82,10 @@ rmsdTolerance        = 1e-5   # nm
 shellRmsdTolerance   = 1e-4   # nm
 chargeTolerance      = 1e-6   # e
 
+# Monomers of hydrogen fluoride from which the charges of each molecule of a
+# dimer are generated, see oc.chargeArguments
+hfMonomer  = os.path.join(testData, "molprop", "hf-hf.xml")
+
 # Van der Waals parameters of the hydrogen (ho) and the oxygen (o3) of water
 # for each potential, with their units
 vdwParameters = {
@@ -159,18 +163,19 @@ class CompareTestBase(unittest.TestCase):
         shutil.rmtree(self.workDir, ignore_errors=True)
 
     def check(self, label:str, ff:str, structure:str, minimize:bool=True, forces:list=None,
-              charges:list=None, chargeScale:float=1.0)->dict:
+              charges:list=None, chargeScale:float=1.0, chargeFile:str=None)->dict:
         """
         Compare ACT and OpenMM for a force field file and a structure. The
         forces are names of forces of OpenMM, or the starts of names, that
         must be there with an energy that is not zero, to make sure that
         the potential of the test is used. The charges in OpenMM are those
-        of ACT times chargeScale.
+        of ACT times chargeScale. The charges or the chargeFile with
+        monomers are passed to alexandria, see oc.chargeArguments.
         """
         workDir = os.path.join(self.workDir, "".join(c if c.isalnum() else "_" for c in label))
         os.makedirs(workDir)
         result  = oc.compare(alexandria, ff, structure, workDir, charges=charges, minimize=minimize,
-                             chargeScale=chargeScale)
+                             chargeScale=chargeScale, chargeFile=chargeFile)
         shells  = result["act"]["particles"] > len(result["act"]["atomCharges"])
         etol    = shellEnergyTolerance if shells else energyTolerance
         self.assertLess(result["chargeDifference"], chargeTolerance,
@@ -368,12 +373,12 @@ class ChargeTest(CompareTestBase):
         the atoms, the shells and the virtual site on the bond. The
         charges that ACT generates depend on the structure, and an OpenMM
         force field file has one set of charges for a compound, hence the
-        charges of the fluorine, its shell, the hydrogen, its shell and
-        the virtual site are given.
+        charges are generated from the monomer in a molprop file, for
+        both molecules in both programs.
         """
         self.check("ACS-ps hydrogen fluoride", os.path.join(testData, "forcefields", "ACS-ps.xml"),
                    os.path.join(testData, "molecules", "hydrogen-fluoride#hydrogen-fluoride.pdb"),
-                   charges=2*[ 1.33, -1.0, 1.4, -1.0, -0.73 ], forces=[ "CoulombSLATER", "DrudeForce" ])
+                   chargeFile=hfMonomer, forces=[ "CoulombSLATER", "DrudeForce" ])
         # In a molecule a shell has the row of its atom. The shell of
         # helium has the width and minus the charge of its atom, and a
         # particle type of row zero. Were it a point charge for that
@@ -554,26 +559,20 @@ class VanDerWaalsCorrectionTest(CompareTestBase):
                                     rules={ "aexp": "Kronecker", "bexp": "Arithmetic" }, options={ "nexcl": 2 })
         ff = os.path.join(self.workDir, "bornmayer.xml")
         oc.editForceField(source, ff, {}, added=[ correction ])
-        without = os.path.join(self.workDir, "without")
-        corrected = os.path.join(self.workDir, "corrected")
-        os.makedirs(without)
-        os.makedirs(corrected)
         # The two molecules of this dimer do not have the same bond length,
-        # and ACT gives each its own charges, whereas OpenMM has the charges
-        # of the first molecule for both, see
-        # https://github.com/AlexandriaChemistry/ACT/issues/1721
-        # The Coulomb energies therefore differ a little. The correction of
-        # ACT, the difference between the energies with and without it, is
-        # compared with the force of OpenMM.
-        reference = oc.compare(alexandria, source, structure, without, minimize=False)
-        result    = oc.compare(alexandria, ff, structure, corrected, minimize=False)
+        # and the charges of this force field depend on the structure. They
+        # are generated from the monomer in a molprop file, such that both
+        # molecules have the same charges in ACT, as in OpenMM.
+        reference = self.check("HF-LJ14-7", source, structure, minimize=False, chargeFile=hfMonomer)
+        result    = self.check("HF-LJ14-7 Born-Mayer", ff, structure, minimize=False, chargeFile=hfMonomer,
+                               forces=[ "BORN_MAYER" ])
         self.assertNotIn("BORN_MAYER", reference["forces"])
-        self.assertIn("BORN_MAYER", result["forces"])
-        actCorrection = result["single"][0] - reference["single"][0]
-        self.assertGreater(abs(actCorrection), 1.0)
-        self.assertAlmostEqual(actCorrection, result["forces"]["BORN_MAYER"], delta=5e-4)
-        # The rest is as without the correction
-        self.assertAlmostEqual(reference["single"][1], result["single"][1] - result["forces"]["BORN_MAYER"], delta=1e-6)
+        bornMayer = result["forces"]["BORN_MAYER"]
+        self.assertGreater(abs(bornMayer), 1.0)
+        # The rest is as without the correction, in both programs. ACT
+        # reports its energies with four decimals.
+        for k, delta in enumerate([ 5e-4, 1e-6 ]):
+            self.assertAlmostEqual(reference["single"][k], result["single"][k] - bornMayer, delta=delta)
 
 class BondedTest(CompareTestBase):
     """ The bond and angle potentials, on water """

@@ -186,20 +186,33 @@ def actEnergies(alexandria:str, ff:str, structure:str, workDir:str)->dict:
         energies = json.load(inf)["simulate"]["Energies before"]
     return { term: value["value"] for term, value in energies.items() }
 
+def chargeArguments(charges:list=None, chargeFile:str=None)->list:
+    """
+    The arguments of alexandria for the charges given for all particles,
+    or for a molprop file with the monomers from which the charges of each
+    compound are generated, such that all molecules of a compound have the
+    same charges, as in OpenMM
+    """
+    args = []
+    if charges is not None:
+        args += [ "-qcustom", " ".join("%.10g" % q for q in charges) ]
+    if chargeFile is not None:
+        args += [ "-charges", chargeFile ]
+    return args
+
 def openmmFiles(alexandria:str, ff:str, structure:str, workDir:str, label:str="openmm",
-                charges:list=None):
+                charges:list=None, chargeFile:str=None):
     """
     Let alexandria gentop write the OpenMM force field file and the
     structure with the residue and atom names of that file, with the
-    charges given for all particles if there are any.
+    charges given for all particles or from the monomers in the
+    chargeFile if there are any, see chargeArguments.
     \return the names of the two files
     """
     xmlFile = os.path.join(workDir, label + ".xml")
     pdbFile = os.path.join(workDir, label + ".pdb")
     args    = [ "gentop", "-ff", ff, "-f", structure, "-openmm", xmlFile, "-c", pdbFile,
-                "-g", os.path.join(workDir, label + "_gentop.log") ]
-    if charges is not None:
-        args += [ "-qcustom", " ".join("%.10g" % q for q in charges) ]
+                "-g", os.path.join(workDir, label + "_gentop.log") ] + chargeArguments(charges, chargeFile)
     runAlexandria(alexandria, args, workDir)
     if not os.path.exists(xmlFile):
         raise RuntimeError("alexandria gentop did not write %s" % xmlFile)
@@ -255,10 +268,11 @@ def openmmEnergies(sim):
     return epot, forces
 
 def actMinimize(alexandria:str, ff:str, structure:str, workDir:str, charges:list=None,
-                label:str="act_min")->dict:
+                label:str="act_min", chargeFile:str=None)->dict:
     """
     Minimize the energy of the structure with ACT, with the charges given
-    for all particles if there are any.
+    for all particles or from the monomers in the chargeFile if there are
+    any, see chargeArguments.
     \return a dictionary with the energy terms before and after, in kJ/mol
     (before, after), whether the minimization converged (converged), the
     coordinates of the atoms before and after in nm (atomsBefore,
@@ -269,9 +283,7 @@ def actMinimize(alexandria:str, ff:str, structure:str, workDir:str, charges:list
     jsonFile = os.path.join(workDir, label + ".json")
     logFile  = os.path.join(workDir, label + ".log")
     args     = [ "minimize", "-ff", ff, "-f", structure, "-json", jsonFile,
-                 "-c", os.path.join(workDir, label + ".pdb"), "-g", logFile ]
-    if charges is not None:
-        args += [ "-qcustom", " ".join("%.10g" % q for q in charges) ]
+                 "-c", os.path.join(workDir, label + ".pdb"), "-g", logFile ] + chargeArguments(charges, chargeFile)
     runAlexandria(alexandria, args, workDir)
     with open(jsonFile) as inf:
         result = json.load(inf)["minimize"]
@@ -385,11 +397,17 @@ def potentialEnergy(sim)->float:
     return state.getPotentialEnergy().value_in_unit(openmm.unit.kilojoule_per_mole)
 
 def compare(alexandria:str, ff:str, structure:str, workDir:str, charges:list=None,
-            settings:str="", minimize:bool=True, maxIter:int=0, chargeScale:float=1.0)->dict:
+            settings:str="", minimize:bool=True, maxIter:int=0, chargeScale:float=1.0,
+            chargeFile:str=None)->dict:
     """
     Compute the energy of a structure with ACT and with OpenMM at the same
     coordinates and, if minimize, minimize the energy with both, starting
-    from that structure.
+    from that structure. The charges are given for all particles, or
+    generated from the monomers in the chargeFile, see chargeArguments.
+    Without either ACT generates the charges of each molecule from its
+    structure, whereas OpenMM has one set of charges for each compound,
+    those of its first molecule, see
+    https://github.com/AlexandriaChemistry/ACT/issues/1721
     \return a dictionary with pairs of the value of ACT and that of OpenMM
     - single: the potential energy of the structure,
     - terms: its energy terms, see compareTerms,
@@ -403,8 +421,8 @@ def compare(alexandria:str, ff:str, structure:str, workDir:str, charges:list=Non
     - forces: the energy of each force of OpenMM for the structure,
     - act: the result of actMinimize
     """
-    act     = actMinimize(alexandria, ff, structure, workDir, charges)
-    xmlFile, pdbFile = openmmFiles(alexandria, ff, structure, workDir, charges=charges)
+    act     = actMinimize(alexandria, ff, structure, workDir, charges, chargeFile=chargeFile)
+    xmlFile, pdbFile = openmmFiles(alexandria, ff, structure, workDir, charges=charges, chargeFile=chargeFile)
     sim     = openmmSimulation(xmlFile, pdbFile, workDir, settings)
     try:
         setAtomPositions(sim, act["atomsBefore"])
