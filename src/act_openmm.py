@@ -871,6 +871,122 @@ class ActOpenMMSim:
         x2 = (self.alphaPME*r)**2
         return 1-math.exp(-x2)*(1+x2+0.5*x2*x2)
 
+    def pair_potential(self, force, platformName:str="Reference"):
+        """
+        Returns a function of the parameters of two particles, pa and pb,
+        and their distance r that gives their energy with the potential of
+        the custom nonbonded force, without cut-off, on the OpenMM
+        platform platformName: Reference computes in double precision, the
+        others mostly in single precision.
+        """
+        pair = openmm.CustomNonbondedForce(force.getEnergyFunction())
+        for i in range(force.getNumGlobalParameters()):
+            pair.addGlobalParameter(force.getGlobalParameterName(i), force.getGlobalParameterDefaultValue(i))
+        for i in range(force.getNumPerParticleParameters()):
+            pair.addPerParticleParameter(force.getPerParticleParameterName(i))
+        pair.setNonbondedMethod(openmm.CustomNonbondedForce.NoCutoff)
+        system = openmm.System()
+        for i in range(2):
+            system.addParticle(1.0)
+            pair.addParticle(force.getParticleParameters(0))
+        system.addForce(pair)
+        context = openmm.Context(system, openmm.VerletIntegrator(0.001),
+                                 openmm.Platform.getPlatformByName(platformName))
+        current = []
+
+        def energy(pa, pb, r:float)->float:
+            if current != [ pa, pb ]:
+                pair.setParticleParameters(0, pa)
+                pair.setParticleParameters(1, pb)
+                pair.updateParametersInContext(context)
+                current[:] = [ pa, pb ]
+            context.setPositions([ Vec3(0, 0, 0), Vec3(r, 0, 0) ])
+            return context.getState(getEnergy=True).getPotentialEnergy().value_in_unit(kilojoule_per_mole)
+        return energy
+
+    @staticmethod
+    def particle_kinds(force):
+        """
+        Returns the kinds of particles of a nonbonded force, the different
+        sets of parameters, and the kind of each particle
+        """
+        kinds = []
+        kind  = []
+        for index in range(force.getNumParticles()):
+            params = tuple(force.getParticleParameters(index))
+            if not params in kinds:
+                kinds.append(params)
+            kind.append(kinds.index(params))
+        return kinds, kind
+
+    def tail_integrals(self, potential, npoint:int):
+        """
+        The integrals beyond the cut-off rc of a potential V(r), with
+        u = rc/r and Gauss-Legendre quadrature with npoint points: that of
+        -V*r^6*u^2 from zero to one, which is -rc^3 int_rc^infinity r^2 V dr,
+        a smooth function if the potential decays as 1/r^6, and that of
+        u^2*(1-g(r)) for LJPME, see ljpme_grid_fraction, if there is an
+        Ewald parameter.
+        """
+        cutoff = self.nonbondedCutoff
+        nodes, weights = np.polynomial.legendre.leggauss(npoint)
+        total = 0.0
+        norm  = 0.0
+        for node, weight in zip(nodes, weights):
+            u = 0.5*(node+1)
+            r = cutoff/u
+            total -= 0.5*weight*u*u*potential(r)*r**6
+            if hasattr(self, "alphaPME"):
+                norm += 0.5*weight*u*u*self.ljpme_grid_fraction(r)
+        return total, norm
+
+    def integrable(self, potential):
+        """
+        Returns whether a potential can be integrated beyond the cut-off,
+        that is whether it decays faster than 1/r^3, with the integrals of
+        tail_integrals. The quadrature with 32 and 48 points gives the same
+        to 1e-4 if it does.
+        """
+        total, _ = self.tail_integrals(potential, 32)
+        check, _ = self.tail_integrals(potential, 48)
+        return math.isfinite(total) and math.isfinite(check) and abs(total-check) <= 1e-4*abs(check)+1e-12
+
+    def check_long_range_correction(self, force):
+        """
+        For the long range correction of a custom nonbonded force OpenMM
+        integrates the potential of each pair of kinds of particles beyond
+        the cut-off, see CustomNonbondedForceImpl.cpp of OpenMM. It does so
+        in single precision, at distances up to about 10^5 times the
+        cut-off, and if the integral does not converge it stops the
+        program from a thread, which python cannot catch. Therefore the
+        potential is checked first: it has to be finite at those distances
+        in single precision, which the CPU platform of OpenMM computes in,
+        and it has to decay faster than 1/r^3, see
+        https://github.com/AlexandriaChemistry/ACT/issues/1733
+        """
+        cutoff   = self.nonbondedCutoff
+        kinds, _ = self.particle_kinds(force)
+        double   = self.pair_potential(force, "Reference")
+        try:
+            single = self.pair_potential(force, "CPU")
+        except Exception:
+            single = None
+            self.txt.write("WARNING: no CPU platform in OpenMM, the Van der Waals potential is not checked in single precision for the long range correction.\n")
+        # The distances where OpenMM evaluates the potential, cutoff/x with
+        # x = (i+0.5)/3^k for k up to 10
+        far = [ cutoff*2*3**k for k in range(11) ]
+        for a in range(len(kinds)):
+            for b in range(a, len(kinds)):
+                pair = ( self.vdw, self.vdw_parameter_string(force, kinds[a]), self.vdw_parameter_string(force, kinds[b]) )
+                if single:
+                    for r in far:
+                        if not math.isfinite(single(kinds[a], kinds[b], r)):
+                            sys.exit("The long range correction (useDispersionCorrection) cannot be used: the Van der Waals potential %s of particles with parameters %s and %s is not a number in single precision at %g nm, where OpenMM evaluates it for the correction. Please set useDispersionCorrection = False." %
+                                     ( pair + ( r, ) ))
+                if not self.integrable(lambda r: double(kinds[a], kinds[b], r)):
+                    sys.exit("The long range correction (useDispersionCorrection) cannot be used: the Van der Waals potential %s of particles with parameters %s and %s decays too slowly to integrate it beyond the cut-off. Please set useDispersionCorrection = False." %
+                             pair)
+
     def ljpme_pair_potentials(self, force):
         """
         What LJPME needs to know of the Van der Waals potential V_ab of
@@ -900,61 +1016,24 @@ class ActOpenMMSim:
         - ljpme_at_cutoff: the matrix of the potentials V_ab(rc),
         - ljpme_norm: the second integral times rc^3.
         """
-        cutoff = self.nonbondedCutoff
-        pair   = openmm.CustomNonbondedForce(force.getEnergyFunction())
-        for i in range(force.getNumGlobalParameters()):
-            pair.addGlobalParameter(force.getGlobalParameterName(i), force.getGlobalParameterDefaultValue(i))
-        for i in range(force.getNumPerParticleParameters()):
-            pair.addPerParticleParameter(force.getPerParticleParameterName(i))
-        pair.setNonbondedMethod(openmm.CustomNonbondedForce.NoCutoff)
-        system = openmm.System()
-        for i in range(2):
-            system.addParticle(1.0)
-            pair.addParticle(force.getParticleParameters(0))
-        system.addForce(pair)
-        context = openmm.Context(system, openmm.VerletIntegrator(0.001),
-                                 openmm.Platform.getPlatformByName("Reference"))
-
-        def potential(r:float)->float:
-            context.setPositions([ Vec3(0, 0, 0), Vec3(r, 0, 0) ])
-            return context.getState(getEnergy=True).getPotentialEnergy().value_in_unit(kilojoule_per_mole)
-
-        def integrals(npoint:int):
-            """ The integral of -V*r^6*u^2 and that of u^2*(1-g) """
-            nodes, weights = np.polynomial.legendre.leggauss(npoint)
-            total = 0.0
-            norm  = 0.0
-            for node, weight in zip(nodes, weights):
-                u = 0.5*(node+1)
-                r = cutoff/u
-                total -= 0.5*weight*u*u*potential(r)*r**6
-                norm  += 0.5*weight*u*u*self.ljpme_grid_fraction(r)
-            return total, norm
-
-        self.ljpme_kinds = []
-        self.ljpme_kind  = []
-        for index in range(force.getNumParticles()):
-            params = tuple(force.getParticleParameters(index))
-            if not params in self.ljpme_kinds:
-                self.ljpme_kinds.append(params)
-            self.ljpme_kind.append(self.ljpme_kinds.index(params))
+        cutoff  = self.nonbondedCutoff
+        energy  = self.pair_potential(force, "Reference")
+        self.ljpme_kinds, self.ljpme_kind = self.particle_kinds(force)
         nkind                = len(self.ljpme_kinds)
         self.ljpme_target    = np.zeros(( nkind, nkind ))
         self.ljpme_at_cutoff = np.zeros(( nkind, nkind ))
         self.ljpme_norm      = 1.0/3.0
         for a in range(nkind):
             for b in range(a, nkind):
-                pair.setParticleParameters(0, self.ljpme_kinds[a])
-                pair.setParticleParameters(1, self.ljpme_kinds[b])
-                pair.updateParametersInContext(context)
-                total, norm      = integrals(32)
-                check, checkNorm = integrals(48)
-                if not math.isfinite(total) or abs(total-check) > 1e-4*abs(check)+1e-12:
+                def potential(r:float)->float:
+                    return energy(self.ljpme_kinds[a], self.ljpme_kinds[b], r)
+                if not self.integrable(potential):
                     sys.exit("LJPME cannot be used with this force field: the Van der Waals potential %s of particles with parameters %s and %s decays too slowly to integrate it beyond the cut-off." %
                              ( self.vdw, self.vdw_parameter_string(force, self.ljpme_kinds[a]),
                                self.vdw_parameter_string(force, self.ljpme_kinds[b]) ))
-                self.ljpme_norm           = checkNorm
-                self.ljpme_target[a][b]   = self.ljpme_target[b][a]    = check/checkNorm
+                check, checkNorm           = self.tail_integrals(potential, 48)
+                self.ljpme_norm            = checkNorm
+                self.ljpme_target[a][b]    = self.ljpme_target[b][a]    = check/checkNorm
                 self.ljpme_at_cutoff[a][b] = self.ljpme_at_cutoff[b][a] = potential(cutoff)
 
     def ljpme_pair_weights(self):
@@ -1282,6 +1361,8 @@ class ActOpenMMSim:
         # General settings for the nonbonded forces. Only the Van der
         # Waals force can get a long range correction.
         self.do_force_settings(self.nonbondedforce)
+        if self.useLongRangeCorrection():
+            self.check_long_range_correction(self.custom_vdw)
         for force, longRange in [ ( self.custom_vdw, self.useLongRangeCorrection() ),
                                   ( self.custom_coulomb, False ) ]:
             self.set_nb_method(force)
