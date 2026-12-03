@@ -609,13 +609,16 @@ class VirtualSiteTest(CompareTestBase):
                           charges={ "v4": siteCharge })
         return ff
 
-    def checkDimer(self, label:str, ff:str, atoms:list, resname:str, **kwargs)->dict:
+    def checkDimer(self, label:str, ff:str, atoms:list, resname:str,
+                   place:tuple=( 0.5, 0.2, 3.6 ), **kwargs)->dict:
         """
         Compare ACT and OpenMM for a dimer of the molecule with the atoms,
         tuples of the name and the coordinates in Angstrom with three
         decimals as in a PDB file, the second molecule turned over and
-        moved such that both programs find the same one of the minima, which
-        are related by symmetry. Since all atoms of a small molecule are excluded from its
+        moved: its atom at x, y, z goes to x + dx, y + dy, z0 - z in Angstrom,
+        with place = ( dx, dy, z0 ). The place has to be well inside the
+        basin of one minimum, such that both programs find the same one, also
+        with the rounding of another platform. Since all atoms of a small molecule are excluded from its
         sites, only another molecule sees where they are. ACT generates
         the charges of the two molecules with each other present, hence
         they differ, whereas OpenMM has those of the first molecule for
@@ -628,8 +631,9 @@ class VirtualSiteTest(CompareTestBase):
         os.makedirs(monomerDir)
         charges = oc.actMinimize(alexandria, ff, monomer, monomerDir)["charges"]
         dimer   = os.path.join(self.workDir, label + "_dimer.pdb")
+        dx, dy, z0 = place
         oc.writePdb(dimer, ( [ ( name, 1, x, y, z ) for name, x, y, z in atoms ] +
-                             [ ( name, 2, x + 0.5, y + 0.2, 3.6 - z ) for name, x, y, z in atoms ] ),
+                             [ ( name, 2, x + dx, y + dy, z0 - z ) for name, x, y, z in atoms ] ),
                     resname=resname)
         return self.check(label, ff, dimer, charges=2*charges, **kwargs)
 
@@ -658,8 +662,12 @@ class VirtualSiteTest(CompareTestBase):
                         ( "H1", -0.342,  0.814,  0.470 ), ( "H2", -0.342, -0.814,  0.470 ),
                         ( "H3",  1.836,  0.000, -1.028 ), ( "H4",  1.836,  0.890,  0.514 ),
                         ( "H5",  1.836, -0.890,  0.514 ) ]
+        # From the place of the ammonia test the minimization of OpenMM
+        # ended in another minimum on Linux, it starts on the ridge between
+        # two minima. From this one starts moved by up to 0.001 nm all end
+        # in the minimum of ACT.
         self.checkDimer("VSITE4 VSITE4S", self.amineForceField("vsite4", 0.4), methylamine, "MAM",
-                        forces=[ "DrudeForce" ])
+                        place=( 1.0, -0.4, 3.8 ), forces=[ "DrudeForce" ])
 
     def test_vsite4s3(self):
         """ The VSITE4S3 site of ammonia, with a charge, in a dimer """
