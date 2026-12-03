@@ -574,6 +574,109 @@ class VanDerWaalsCorrectionTest(CompareTestBase):
         for k, delta in enumerate([ 5e-4, 1e-6 ]):
             self.assertAlmostEqual(reference["single"][k], result["single"][k] - bornMayer, delta=delta)
 
+class VirtualSiteTest(CompareTestBase):
+    """
+    The virtual sites that are local coordinate sites in OpenMM, see
+    https://github.com/AlexandriaChemistry/ACT/issues/1724
+    Each site has a charge that interacts with another molecule or with
+    atoms that are not excluded, such that a site at the wrong place
+    changes the energy, and the minimization moves the molecules away
+    from the structure in the file.
+    """
+
+    def amineForceField(self, label:str, siteCharge:float)->str:
+        """
+        ACS-pg-vs3, which has the four particle sites of amines, with bonds,
+        angles and a dihedral for ammonia and methylamine, which it does not
+        have, and a charge on the sites
+        \return the name of the force field file
+        """
+        morse = lambda b0, De: { "D0": ( 0.0, "kJ/mol" ), "De": ( De, "kJ/mol" ), "beta": ( 20.0, "1/nm" ),
+                                 "bondlength": ( b0, "pm" ) }
+        harm  = lambda theta: { "angle": ( theta, "degree" ), "kt": ( 300.0, "kJ/mol/rad2" ) }
+        bonds = oc.interaction("BONDS", "MORSE_BONDS",
+                               { "h_b~o3_b": morse(97.4, 400), "h_b~n3_b": morse(101.5, 420),
+                                 "c3_b~n3_b": morse(146.5, 350), "c3_b~h_b": morse(109.2, 410) })
+        angles = oc.interaction("ANGLES", "HARMONIC_ANGLES",
+                                { "h_b~o3_b~h_b": harm(106.6), "h_b~n3_b~h_b": harm(106.0),
+                                  "c3_b~n3_b~h_b": harm(110.0), "h_b~c3_b~n3_b": harm(110.5),
+                                  "h_b~c3_b~h_b": harm(108.5) })
+        fourier = { "c%d" % k: ( c, "kJ/mol" ) for k, c in enumerate([ 0.3, 0.0, 0.0, -0.3, 0.0, 0.0 ]) }
+        dihedrals = oc.interaction("PROPER_DIHEDRALS", "FOURIER_DIHEDRALS", { "h_b~c3_b~n3_b~h_b": fourier })
+        ff = os.path.join(self.workDir, label + ".xml")
+        oc.editForceField(os.path.join(testData, "forcefields", "ACS-pg-vs3.xml"), ff,
+                          { "BONDS": bonds, "ANGLES": angles, "PROPER_DIHEDRALS": dihedrals },
+                          charges={ "v4": siteCharge })
+        return ff
+
+    def checkDimer(self, label:str, ff:str, atoms:list, resname:str,
+                   place:tuple=( 0.5, 0.2, 3.6 ), **kwargs)->dict:
+        """
+        Compare ACT and OpenMM for a dimer of the molecule with the atoms,
+        tuples of the name and the coordinates in Angstrom with three
+        decimals as in a PDB file, the second molecule turned over and
+        moved: its atom at x, y, z goes to x + dx, y + dy, z0 - z in Angstrom,
+        with place = ( dx, dy, z0 ). The place has to be well inside the
+        basin of one minimum, such that both programs find the same one, also
+        with the rounding of another platform. Since all atoms of a small molecule are excluded from its
+        sites, only another molecule sees where they are. ACT generates
+        the charges of the two molecules with each other present, hence
+        they differ, whereas OpenMM has those of the first molecule for
+        both. Both programs get the charges of all particles of the
+        monomer for both molecules instead.
+        """
+        monomer = os.path.join(self.workDir, label + "_monomer.pdb")
+        oc.writePdb(monomer, [ ( name, 1, x, y, z ) for name, x, y, z in atoms ], resname=resname)
+        monomerDir = os.path.join(self.workDir, label + "_monomer")
+        os.makedirs(monomerDir)
+        charges = oc.actMinimize(alexandria, ff, monomer, monomerDir)["charges"]
+        dimer   = os.path.join(self.workDir, label + "_dimer.pdb")
+        dx, dy, z0 = place
+        oc.writePdb(dimer, ( [ ( name, 1, x, y, z ) for name, x, y, z in atoms ] +
+                             [ ( name, 2, x + dx, y + dy, z0 - z ) for name, x, y, z in atoms ] ),
+                    resname=resname)
+        return self.check(label, ff, dimer, charges=2*charges, **kwargs)
+
+    def test_vsite2fd(self):
+        """ A site at a fixed distance along the bond of hydrogen fluoride, with a charge """
+        self.check("VSITE2FD", os.path.join(testData, "forcefields", "HF-vsite2fd.xml"),
+                   os.path.join(testData, "molecules", "hydrogen-fluoride#hydrogen-fluoride.pdb"))
+
+    def test_vsite3fad(self):
+        """
+        Two sites at a fixed distance and angle on each water of a dimer,
+        with a charge. The charges of the force field depend on the
+        structure, hence they are generated from a monomer, see
+        https://github.com/AlexandriaChemistry/ACT/issues/1721
+        """
+        ff = os.path.join(self.workDir, "vsite3fad.xml")
+        oc.editForceField(os.path.join(testData, "forcefields", "ACS-v3fad.xml"), ff, {},
+                          charges={ "v3Ow": 0.2 })
+        self.check("VSITE3FAD", ff, os.path.join(testData, "molecules", "water_dimer.pdb"),
+                   chargeFile=os.path.join(testData, "molprop", "water-forces.xml"))
+
+    def test_vsite4_vsite4s(self):
+        """ The VSITE4 and VSITE4S sites of the amine of methylamine, with a charge, in a dimer """
+        # methylamine.sdf of the test data
+        methylamine = [ ( "N",   0.000,  0.000,  0.000 ), ( "C",   1.470,  0.000,  0.000 ),
+                        ( "H1", -0.342,  0.814,  0.470 ), ( "H2", -0.342, -0.814,  0.470 ),
+                        ( "H3",  1.836,  0.000, -1.028 ), ( "H4",  1.836,  0.890,  0.514 ),
+                        ( "H5",  1.836, -0.890,  0.514 ) ]
+        # From the place of the ammonia test the minimization of OpenMM
+        # ended in another minimum on Linux, it starts on the ridge between
+        # two minima. From this one starts moved by up to 0.001 nm all end
+        # in the minimum of ACT.
+        self.checkDimer("VSITE4 VSITE4S", self.amineForceField("vsite4", 0.4), methylamine, "MAM",
+                        place=( 1.0, -0.4, 3.8 ), forces=[ "DrudeForce" ])
+
+    def test_vsite4s3(self):
+        """ The VSITE4S3 site of ammonia, with a charge, in a dimer """
+        # ammonia.sdf of the test data, rounded
+        ammonia = [ ( "H1", -0.217,  0.916, -0.262 ), ( "N",   0.000,  0.000,  0.112 ),
+                    ( "H2", -0.686, -0.646, -0.262 ), ( "H3",  0.902, -0.271, -0.262 ) ]
+        self.checkDimer("VSITE4S3", self.amineForceField("vsite4s3", 0.4), ammonia, "NH3",
+                        forces=[ "DrudeForce" ])
+
 class BondedTest(CompareTestBase):
     """ The bond and angle potentials, on water """
 
