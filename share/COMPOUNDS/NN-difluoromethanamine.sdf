@@ -1,0 +1,28 @@
+OPT/NN-difluoromethanamine/NN-difluoromethanamine3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  7  6  0  0  0  0  0  0  0  0999 V2000
+    0.0362   -0.0000   -0.4880 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.2998   -0.0000    0.1041 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.8030   -0.8901   -0.2656 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.2497   -0.0001    1.1922 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.8030    0.8902   -0.2654 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6889    1.0960    0.1184 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6890   -1.0960    0.1184 F   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  6  1  0  0  0  0
+  1  7  1  0  0  0  0
+  2  4  1  0  0  0  0
+  3  2  1  0  0  0  0
+  5  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

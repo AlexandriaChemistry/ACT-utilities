@@ -1,0 +1,30 @@
+OPT/1-bromo-2-chloroethane-trans/1-bromo-2-chloroethane-trans3-opt.log.gz
+ OpenBabel07261715143D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
+  8  7  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.6451    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2385   -0.2132    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.7040    0.8623    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5961   -0.5173    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0740    1.2596    0.8900 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0740    1.2596   -0.8900 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3055   -0.8320   -0.8881 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3055   -0.8320    0.8881 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  4  1  0  0  0  0
+  1  5  1  0  0  0  0
+  2  3  1  0  0  0  0
+  2  8  1  0  0  0  0
+  6  1  1  0  0  0  0
+  7  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

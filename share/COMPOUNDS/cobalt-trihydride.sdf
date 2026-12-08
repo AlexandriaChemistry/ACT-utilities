@@ -1,0 +1,22 @@
+OPT/cobalt-trihydride/cobalt-trihydride3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian lap/gaussian/09.c.01/g09/g09 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=6
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -1.0413    0.5874    0.7232 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0000    0.0001   -0.0803 Co  0  0  0  0  0  0  0  0  0  0  0  0
+    1.0302    0.6067    0.7231 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0112   -1.1963    0.7216 H   0  0  0  0  0  0  0  0  0  0  0  0
+  2  4  1  0  0  0  0
+  2  3  1  0  0  0  0
+  2  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision C.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

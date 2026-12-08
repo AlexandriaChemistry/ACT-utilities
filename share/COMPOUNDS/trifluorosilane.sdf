@@ -1,0 +1,24 @@
+OPT/trifluorosilane/trifluorosilane3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  5  4  0  0  0  0  0  0  0  0999 V2000
+   -1.1049   -0.9913   -0.2358 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0001    0.0001    0.3272 Si  0  0  0  0  0  0  0  0  0  0  0  0
+    1.4109   -0.4612   -0.2358 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.3061    1.4524   -0.2358 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0001   -0.0000    1.7854 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  5  1  0  0  0  0
+  3  2  1  0  0  0  0
+  4  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

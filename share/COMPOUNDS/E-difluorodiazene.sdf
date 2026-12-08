@@ -1,0 +1,13 @@
+OPT/E-difluorodiazene/E-difluorodiazene3-opt.log.gz
+ OpenBabel07261715143D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    1.3350   -0.9825    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3349    0.9826    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0001   -0.6074    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.6073    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+  3  1  1  0
+  4  3  2  0
+  4  2  1  0
+M  END
+$$$$

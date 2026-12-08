@@ -1,0 +1,26 @@
+OPT/trans-12-dichloroethene/trans-12-dichloroethene3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  6  5  0  0  0  0  0  0  0  0999 V2000
+    0.5628    2.0843    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.5628    0.3457    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5458   -0.0973    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5628   -0.3457    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5458    0.0973    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5628   -2.0843    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  1  0  0  0  0
+  2  4  2  0  0  0  0
+  4  5  1  0  0  0  0
+  4  6  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

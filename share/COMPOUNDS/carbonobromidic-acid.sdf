@@ -1,0 +1,24 @@
+OPT/carbonobromidic-acid/carbonobromidic-acid3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  5  4  0  0  0  0  0  0  0  0999 V2000
+    0.1229   -0.9868    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.1113   -1.4986    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.1468   -1.5840    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.9442    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0217   -2.4657    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  3  2  0  0  0  0
+  1  4  1  0  0  0  0
+  2  5  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

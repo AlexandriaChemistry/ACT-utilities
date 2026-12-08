@@ -1,0 +1,22 @@
+OPT/fluorophosphine/fluorophosphine3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -0.8219   -1.0246    0.8226 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5392   -0.0000   -0.1288 P   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.8218    1.0247    0.8225 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0813   -0.0000    0.0319 F   0  0  0  0  0  0  0  0  0  0  0  0
+  2  4  1  0  0  0  0
+  2  3  1  0  0  0  0
+  2  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

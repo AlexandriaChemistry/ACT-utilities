@@ -1,0 +1,18 @@
+OPT/magnesium-sulfide/magnesium-sulfide3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=10 SCF(Tight,Save,MaxCycle=
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000   -1.2303 Mg  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.9227 S   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  2  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision C.02
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

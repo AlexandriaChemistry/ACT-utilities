@@ -1,0 +1,22 @@
+OPT/calcium-iodide-hydroxide/calcium-iodide-hydroxide0-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P HF/gen maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -1.6799    0.0095    0.0000 Ca  0  0  0  0  0  0  0  0  0  0  0  0
+    1.2773   -0.0015    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.6851   -0.0122   -0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -4.6199   -0.0125    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  3  1  1  0  0  0  0
+  3  4  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+HF
+
+$$$$

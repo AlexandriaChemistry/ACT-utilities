@@ -1,0 +1,24 @@
+OPT/carbon-tetrachloride/carbon-tetrachloride3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  5  4  0  0  0  0  0  0  0  0999 V2000
+    1.7850    0.0002    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0002    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5950   -1.6828    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5950    0.8413    1.4579 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5950    0.8413   -1.4579 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  1  0  0  0  0
+  2  4  1  0  0  0  0
+  5  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

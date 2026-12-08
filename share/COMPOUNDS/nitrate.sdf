@@ -1,0 +1,23 @@
+OPT/nitrate/nitrate3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0001 N   0  3  0  0  0  0  0  0  0  0  0  0
+    0.0000    1.2580   -0.0000 O   0  5  0  0  0  0  0  0  0  0  0  0
+   -1.0895   -0.6290   -0.0000 O   0  5  0  0  0  0  0  0  0  0  0  0
+    1.0895   -0.6290   -0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  3  1  1  0  0  0  0
+  4  1  2  0  0  0  0
+M  CHG  3   1  1   2  -1   3  -1
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

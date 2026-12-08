@@ -1,0 +1,20 @@
+OPT/sodium-lithium-oxide/sodium-lithium-oxide3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  3  2  0  0  0  0  0  0  0  0999 V2000
+    0.1667    2.3717    0.0000 Li  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.7817    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0455   -1.2153    0.0000 Na  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

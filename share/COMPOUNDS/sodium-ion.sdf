@@ -1,0 +1,47 @@
+sodium-ion-w1u.log.gz
+ OpenBabel05311714073D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P W1U Int=UltraFine SCF(MaxCycle=1000) ma
+  1  0  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 Na  0  0  0  0  0 15  0  0  0  0  0  0
+M  CHG  1   1   1
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+MTSmall (5D, 7F)
+
+>  <method>
+W1U
+
+>  <DeltaHform(0K)>
+144.022366
+
+>  <DeltaHform(298.15K)>
+143.962418
+
+>  <DeltaSform(298.15K)>
+23.037383
+
+>  <DeltaGform(298.15K)>
+137.093822
+
+>  <S0(298.15K)>
+35.335423
+
+>  <cv>
+2.981000
+
+>  <cp>
+4.968204
+
+>  <Strans>
+35.336000
+
+>  <Srot>
+0.000000
+
+>  <Svib>
+0.000000
+
+$$$$

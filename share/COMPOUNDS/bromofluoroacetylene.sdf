@@ -1,0 +1,22 @@
+OPT/bromofluoroacetylene/bromofluoroacetylene3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -3.0719   -0.0012   -0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7921    0.0011    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5995    0.0023   -0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.1999   -0.0003    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  3  4  1  0  0  0  0
+  3  2  3  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

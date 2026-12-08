@@ -1,0 +1,30 @@
+OPT/1112-tetrachlorodifluoroethane/1112-tetrachlorodifluoroethane3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  8  7  0  0  0  0  0  0  0  0999 V2000
+    2.1574   -0.0440    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0121   -1.3340    1.4622 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0121   -1.3340   -1.4622 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -2.1351    0.7552    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0121    1.6646   -1.0831 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0121    1.6646    1.0831 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4066   -0.4089    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.3654    0.9595    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+  1  7  1  0  0  0  0
+  3  7  1  0  0  0  0
+  4  8  1  0  0  0  0
+  5  8  1  0  0  0  0
+  7  8  1  0  0  0  0
+  7  2  1  0  0  0  0
+  8  6  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

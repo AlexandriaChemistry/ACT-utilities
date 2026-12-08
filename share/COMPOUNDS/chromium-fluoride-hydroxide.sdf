@@ -1,0 +1,22 @@
+chromium-fluoride-hydroxide3-opt.log.gz
+ OpenBabel09051418503D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    0.0164   -0.2157    0.0002 Cr  0  0  0  0  0  0  0  0  0  0  0  0
+    1.6882    0.3072   -0.0001 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.6520    0.1974   -0.0006 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.3714    0.8327    0.0027 H   0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  3  1  1  0  0  0  0
+  3  4  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

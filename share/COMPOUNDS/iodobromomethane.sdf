@@ -1,0 +1,24 @@
+OPT/iodobromomethane/iodobromomethane3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  5  4  0  0  0  0  0  0  0  0999 V2000
+   -0.4560    0.9864    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4803    1.5877    0.8971 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4803    1.5877   -0.8971 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.4169   -0.0782    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.0399   -0.1414    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
+  1  4  1  0  0  0  0
+  1  5  1  0  0  0  0
+  1  2  1  0  0  0  0
+  3  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

@@ -1,0 +1,16 @@
+OPT/iminoazanium/iminoazanium3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  5  4  0  0  0  0  0  0  0  0999 V2000
+    0.0527    0.6860    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0527   -0.5338    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7942   -1.1221    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.9645   -1.0092    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9085    1.0656    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  2  0
+  3  2  1  0
+  4  2  1  0
+  5  1  1  0
+M  CHG  1   2   1
+M  END
+$$$$

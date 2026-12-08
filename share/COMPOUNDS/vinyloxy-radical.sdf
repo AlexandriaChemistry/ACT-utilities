@@ -1,0 +1,27 @@
+OPT/vinyloxy-radical/vinyloxy-radical3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  6  5  0  0  0  0  0  0  0  0999 V2000
+   -0.1314    0.4059    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.1654   -0.1715   -0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.1670   -0.2642   -0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1881    1.5076    0.0001 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0516    0.4477   -0.0001 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2684   -1.2478    0.0001 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  4  1  0  0  0  0
+  2  1  1  0  0  0  0
+  2  6  1  0  0  0  0
+  3  1  2  0  0  0  0
+  5  2  1  0  0  0  0
+M  RAD  1   2   2
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

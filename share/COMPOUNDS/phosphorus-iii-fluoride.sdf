@@ -1,0 +1,22 @@
+OPT/phosphorus-iii-fluoride/phosphorus-iii-fluoride3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0003    0.5079 P   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3810   -0.0101   -0.2821 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6991   -1.1908   -0.2820 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6819    1.2004   -0.2823 F   0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  3  1  1  0  0  0  0
+  4  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

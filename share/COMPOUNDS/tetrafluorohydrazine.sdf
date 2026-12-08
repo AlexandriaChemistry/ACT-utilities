@@ -1,0 +1,26 @@
+OPT/tetrafluorohydrazine/tetrafluorohydrazine3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  6  5  0  0  0  0  0  0  0  0999 V2000
+    1.5784   -0.5909   -0.4171 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6196    0.3992   -0.4632 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6196   -0.3993   -0.4632 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7362   -1.0054    0.7774 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5783    0.5908   -0.4171 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7361    1.0055    0.7774 F   0  0  0  0  0  0  0  0  0  0  0  0
+  2  3  1  0  0  0  0
+  2  1  1  0  0  0  0
+  2  6  1  0  0  0  0
+  3  5  1  0  0  0  0
+  3  4  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

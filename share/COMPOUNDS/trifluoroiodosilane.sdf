@@ -1,0 +1,24 @@
+OPT/trifluoroiodosilane/trifluoroiodosilane3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  5  4  0  0  0  0  0  0  0  0999 V2000
+   -1.7630   -0.2431   -1.4593 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.1950    0.0000   -0.0000 Si  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7624    1.3855    0.5192 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7624   -1.1424    0.9403 F   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2136   -0.0000   -0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  1  0  0  0  0
+  2  4  1  0  0  0  0
+  5  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

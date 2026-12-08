@@ -1,0 +1,22 @@
+OPT/boron-trichloride/boron-trichloride3-opt.log.gz
+ OpenBabel07261715143D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0003 B   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    1.5148   -0.8746 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    1.7492 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000   -1.5148   -0.8746 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  1  3  1  0  0  0  0
+  2  1  1  0  0  0  0
+  4  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

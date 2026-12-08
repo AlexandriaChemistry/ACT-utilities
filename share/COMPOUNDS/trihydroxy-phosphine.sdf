@@ -1,0 +1,28 @@
+OPT/trihydroxy-phosphine/trihydroxy-phosphine3-opt.log.gz
+ OpenBabel07261715173D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  7  6  0  0  0  0  0  0  0  0999 V2000
+    0.0070   -0.0388   -0.5179 P   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3599   -0.4147    0.3768 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.9288   -1.0329   -0.0948 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.1614   -0.9241    0.1884 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.2623   -0.7538    1.1363 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.3346    1.3768    0.2640 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.3180    2.0645    0.0935 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  4  1  0  0  0  0
+  1  6  1  0  0  0  0
+  1  2  1  0  0  0  0
+  3  2  1  0  0  0  0
+  4  5  1  0  0  0  0
+  7  6  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

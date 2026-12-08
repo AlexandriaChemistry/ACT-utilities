@@ -1,0 +1,28 @@
+OPT/ethylidynegermane/ethylidynegermane3-opt.log.gz
+ OpenBabel07261715203D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  7  6  0  0  0  0  0  0  0  0999 V2000
+   -0.8648    0.0006   -0.0010 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7826    0.0000   -0.0001 Ge  0  0  0  0  0  0  0  0  0  0  0  0
+   -2.3248   -0.0002    0.0004 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.2636   -0.0014    0.0044 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.7243    0.9614   -0.3341 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.7205   -0.1912    1.0019 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.7233   -0.7719   -0.6642 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  3  0  0  0  0
+  1  3  1  0  0  0  0
+  2  4  1  0  0  0  0
+  3  6  1  0  0  0  0
+  5  3  1  0  0  0  0
+  7  3  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

@@ -1,0 +1,28 @@
+OPT/3-chloropropyne/3-chloropropyne3-opt.log.gz
+ OpenBabel07261715143D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
+  7  6  0  0  0  0  0  0  0  0999 V2000
+   -0.0191    0.8354    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2522    0.1512   -0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.3150   -0.4026    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4273   -0.3244    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1406    1.4523    0.8864 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1406    1.4523   -0.8863 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.2559   -0.8941   -0.0001 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  5  1  0  0  0  0
+  2  1  1  0  0  0  0
+  2  3  3  0  0  0  0
+  4  1  1  0  0  0  0
+  6  1  1  0  0  0  0
+  7  3  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

@@ -1,0 +1,28 @@
+OPT/trichloroacetyl-chloride/trichloroacetyl-chloride3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  7  6  0  0  0  0  0  0  0  0999 V2000
+   -0.4355    1.0719    1.4733 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.9291   -0.9463   -0.0035 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4334    1.0795   -1.4681 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    2.3265    0.0366   -0.0001 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.7558   -2.0376   -0.0020 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4661    0.0592   -0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7945   -0.8606   -0.0014 C   0  0  0  0  0  0  0  0  0  0  0  0
+  2  6  1  0  0  0  0
+  3  6  1  0  0  0  0
+  5  7  2  0  0  0  0
+  6  1  1  0  0  0  0
+  7  4  1  0  0  0  0
+  7  6  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

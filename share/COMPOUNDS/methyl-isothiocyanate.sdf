@@ -1,0 +1,28 @@
+OPT/methyl-isothiocyanate/methyl-isothiocyanate3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  7  6  0  0  0  0  0  0  0  0999 V2000
+    1.0086   -2.1248    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7323   -0.7283    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.2003    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9018    1.5077    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0845   -2.2884    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.5832   -2.5947    0.8881 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.5832   -2.5947   -0.8881 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  5  1  0  0  0  0
+  1  6  1  0  0  0  0
+  2  3  2  0  0  0  0
+  3  4  2  0  0  0  0
+  7  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

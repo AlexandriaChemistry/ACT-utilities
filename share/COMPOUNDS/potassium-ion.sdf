@@ -1,0 +1,50 @@
+potassium-ion-g4.log.gz
+ OpenBabel09091611043D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P G4 Int=UltraFine SCF(MaxCycle=1000) max
+  1  0  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.0000 K   0  0  0  0  0 15  0  0  0  0  0  0
+M  CHG  1   1   1
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+GFHFB2 (5D, 7F)
+
+>  <method>
+G4
+
+>  <DeltaHform(0K)>
+121.036780
+
+>  <DeltaHform(298.15K)>
+120.825064
+
+>  <DeltaSform(298.15K)>
+21.451116
+
+>  <DeltaGform(298.15K)>
+114.429414
+
+>  <S0(298.15K)>
+36.907617
+
+>  <zpe>
+0.000000
+
+>  <cv>
+2.981000
+
+>  <cp>
+4.968204
+
+>  <Strans>
+36.909000
+
+>  <Srot>
+0.000000
+
+>  <Svib>
+0.000000
+
+$$$$

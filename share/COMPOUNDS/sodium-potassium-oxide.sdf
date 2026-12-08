@@ -1,0 +1,20 @@
+OPT/sodium-potassium-oxide/sodium-potassium-oxide0-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P HF/gen maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+  3  2  0  0  0  0  0  0  0  0999 V2000
+   -0.1040   -1.6719    0.0000 K   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.5423    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.1796    2.4935    0.0000 Na  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+HF
+
+$$$$

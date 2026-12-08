@@ -1,0 +1,20 @@
+OPT/scandium-sulfide-bromide/scandium-sulfide-bromide3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  3  2  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.9950    0.0000 Sc  0  0  0  0  0  0  0  0  0  0  0  0
+    2.0812    1.5464    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9514   -1.3039    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  2  0  0  0  0
+  1  3  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

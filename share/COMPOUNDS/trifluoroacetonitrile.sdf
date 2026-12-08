@@ -1,0 +1,26 @@
+OPT/trifluoroacetonitrile/trifluoroacetonitrile3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  6  5  0  0  0  0  0  0  0  0999 V2000
+    0.3202   -0.0001   -0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.1615   -0.0005    0.0019 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.3081   -0.0000    0.0003 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7842    1.0983   -0.6038 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7871   -0.0264    1.2520 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7848   -1.0715   -0.6497 F   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  5  1  0  0  0  0
+  3  2  3  0  0  0  0
+  4  1  1  0  0  0  0
+  6  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

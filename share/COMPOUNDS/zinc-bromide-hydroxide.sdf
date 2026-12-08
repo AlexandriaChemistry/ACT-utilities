@@ -1,0 +1,22 @@
+OPT/zinc-bromide-hydroxide/zinc-bromide-hydroxide3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -0.8326    0.0082   -0.0002 Zn  0  0  0  0  0  0  0  0  0  0  0  0
+   -2.6094   -0.1172    0.0003 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.0885    0.7155    0.0004 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3983   -0.0007    0.0001 Br  0  0  0  0  0  0  0  0  0  0  0  0
+  1  4  1  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

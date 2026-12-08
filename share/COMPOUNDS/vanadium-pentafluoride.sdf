@@ -1,0 +1,26 @@
+OPT/vanadium-pentafluoride/vanadium-pentafluoride3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 09 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
+  6  5  0  0  0  0  0  0  0  0999 V2000
+   -0.0001    0.0006    0.0000 V   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0003   -1.7123    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+    1.4854    0.8538    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4843    0.8558    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0003    0.0006    1.7492 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0003    0.0006   -1.7492 F   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  3  1  0  0  0  0
+  1  4  1  0  0  0  0
+  1  5  1  0  0  0  0
+  6  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision C.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

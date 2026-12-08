@@ -1,0 +1,21 @@
+OPT/carbon-diselenide/carbon-diselenide3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian 09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafine) maxdisk=100GB SCF(Tight
+  3  2  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    1.6987 Se  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.6987 Se  0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  3  2  1  0  0  0  0
+M  RAD  3   1   2   2   3   3   2
+M  END
+>  <program>
+Gaussian 09, Revision A.02
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

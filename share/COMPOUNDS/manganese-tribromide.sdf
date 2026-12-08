@@ -1,0 +1,22 @@
+manganese-tribromide3-opt.log.gz
+ OpenBabel09051418543D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    1.1436    1.9138   -0.0507 Br  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0249    0.0000    0.2157 Mn  0  0  0  0  0  0  0  0  0  0  0  0
+   -2.2686    0.0004   -0.0528 Br  0  0  0  0  0  0  0  0  0  0  0  0
+    1.1429   -1.9142   -0.0507 Br  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  3  2  1  0  0  0  0
+  4  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

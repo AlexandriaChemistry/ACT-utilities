@@ -1,0 +1,24 @@
+OPT/arsenic-trinitrogen/arsenic-trinitrogen3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  4  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.7209    0.0000 As  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0805   -1.0672    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0083   -1.6602    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0888   -0.6711    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  4  1  0  0  0  0
+  2  3  1  0  0  0  0
+  3  4  1  0  0  0  0
+M  RAD  4   1   2   2   2   3   2   4   2
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

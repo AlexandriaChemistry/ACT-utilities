@@ -1,0 +1,24 @@
+OPT/titanium-dichloride-difluoride/titanium-dichloride-difluoride3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  5  4  0  0  0  0  0  0  0  0999 V2000
+   -1.7987   -0.9239   -0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0001    0.3284    0.0000 Ti  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0006    1.3447    1.4237 F   0  0  0  0  0  0  0  0  0  0  0  0
+    1.7979   -0.9248   -0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0006    1.3447   -1.4237 F   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  1  0  0  0  0
+  4  2  1  0  0  0  0
+  5  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

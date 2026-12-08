@@ -1,0 +1,28 @@
+OPT/ethynylsilane/ethynylsilane3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
+  7  6  0  0  0  0  0  0  0  0999 V2000
+    1.0613    0.0003   -0.0001 Si  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7706   -0.0023    0.0009 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.9757    0.0007   -0.0002 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5547   -0.4047    1.3361 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5537   -0.9537   -1.0202 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5503    1.3616   -0.3174 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.0385    0.0023   -0.0011 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  4  1  0  0  0  0
+  3  2  3  0  0  0  0
+  5  1  1  0  0  0  0
+  6  1  1  0  0  0  0
+  7  3  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$
