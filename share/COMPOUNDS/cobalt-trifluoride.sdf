@@ -1,0 +1,22 @@
+OPT/cobalt-trifluoride/cobalt-trifluoride3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian lap/gaussian/09.c.01/g09/g09 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=6
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -0.8243   -1.3810    0.2596 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0001   -0.0001   -0.2597 Co  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7844    1.4042    0.2596 F   0  0  0  0  0  0  0  0  0  0  0  0
+    1.6083   -0.0230    0.2597 F   0  0  0  0  0  0  0  0  0  0  0  0
+  2  3  1  0  0  0  0
+  2  1  1  0  0  0  0
+  2  4  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision C.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

@@ -1,0 +1,21 @@
+OPT/hydrogen-isocyanide/hydrogen-isocyanide3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  3  2  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000   -0.7365 C   0  5  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.4278 N   0  3  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    1.4247 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  3  0  0  0  0
+  2  3  1  0  0  0  0
+M  CHG  2   1  -1   2   1
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

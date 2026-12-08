@@ -1,0 +1,25 @@
+OPT/thiazyl-trifluoride/thiazyl-trifluoride3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  5  4  0  0  0  0  0  0  0  0999 V2000
+   -0.2672   -0.0001    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
+    0.5967    0.0001    1.3345 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.5969   -1.1557   -0.6673 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.5965    1.1559   -0.6673 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.6907   -0.0002   -0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  3  1  1  0  0  0  0
+  4  1  1  0  0  0  0
+  5  1  1  0  0  0  0
+M  RAD  1   5   3
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

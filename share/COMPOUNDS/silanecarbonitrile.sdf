@@ -1,0 +1,26 @@
+OPT/silanecarbonitrile/silanecarbonitrile3-opt.log.gz
+ OpenBabel07261715203D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  6  5  0  0  0  0  0  0  0  0999 V2000
+    1.0294   -0.0000   -0.0001 Si  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.8284    0.0001    0.0004 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.9805   -0.0001   -0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    1.4732    1.2344   -0.6782 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.4739   -1.2049   -0.7290 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.4760   -0.0293    1.4071 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  6  1  0  0  0  0
+  3  2  3  0  0  0  0
+  4  1  1  0  0  0  0
+  5  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

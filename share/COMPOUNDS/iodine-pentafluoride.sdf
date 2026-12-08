@@ -1,0 +1,26 @@
+OPT/iodine-pentafluoride/iodine-pentafluoride3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  6  5  0  0  0  0  0  0  0  0999 V2000
+   -0.2545   -0.0001    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5986    0.0012    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0242   -1.9010    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0270    1.9011    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0242   -0.0002    1.9008 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0242   -0.0002   -1.9008 F   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  3  1  0  0  0  0
+  1  4  1  0  0  0  0
+  1  5  1  0  0  0  0
+  1  6  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

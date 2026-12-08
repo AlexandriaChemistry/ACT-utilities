@@ -1,0 +1,28 @@
+OPT/methyldifluorophosphine/methyldifluorophosphine3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  7  6  0  0  0  0  0  0  0  0999 V2000
+    0.4118    0.3647    0.0000 P   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3904    0.7656    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5239    1.8470    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4118   -0.7003    1.2150 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4118   -0.7003   -1.2150 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.8614    0.3475   -0.8891 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.8614    0.3475    0.8891 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  4  1  0  0  0  0
+  2  3  1  0  0  0  0
+  2  7  1  0  0  0  0
+  5  1  1  0  0  0  0
+  6  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

@@ -16,3 +16,7 @@ install(FILES
         vsite3_water_lone_pairs.json
         vsite4_amine.json
         DESTINATION share/act)
+# The structure files of the compounds in alexandria.json
+install(DIRECTORY COMPOUNDS
+        DESTINATION share/act
+        FILES_MATCHING PATTERN "*.sdf")

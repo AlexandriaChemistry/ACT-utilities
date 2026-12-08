@@ -1,0 +1,25 @@
+OPT/hydrazyl-radical/hydrazyl-radical3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  5  4  0  0  0  0  0  0  0  0999 V2000
+    0.0539    0.7531    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0539   -0.5876    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7779   -1.1557    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.9477   -1.0443    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9250    1.0415    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  5  1  0  0  0  0
+  2  3  1  0  0  0  0
+  2  4  1  0  0  0  0
+M  RAD  1   1   2
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

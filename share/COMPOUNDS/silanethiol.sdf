@@ -1,0 +1,26 @@
+OPT/silanethiol/silanethiol3-opt.log.gz
+ OpenBabel07261715203D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  6  5  0  0  0  0  0  0  0  0999 V2000
+   -1.0424    0.0054   -0.0000 Si  0  0  0  0  0  0  0  0  0  0  0  0
+    1.1178   -0.0819    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4776   -1.4088   -0.0027 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5575    0.6935    1.2077 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3015    1.2517    0.0001 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5570    0.6982   -1.2052 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  4  1  0  0  0  0
+  2  5  1  0  0  0  0
+  3  1  1  0  0  0  0
+  6  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

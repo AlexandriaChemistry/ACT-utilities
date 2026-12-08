@@ -1,0 +1,26 @@
+OPT/chloroacetonitrile/chloroacetonitrile3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  6  5  0  0  0  0  0  0  0  0999 V2000
+    0.0266    0.8189    0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2797    0.0855   -0.0008 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.2825   -0.4758    0.0003 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3955   -0.2929    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0457    1.4407    0.8888 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0468    1.4420   -0.8872 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  5  1  0  0  0  0
+  2  1  1  0  0  0  0
+  2  3  3  0  0  0  0
+  4  1  1  0  0  0  0
+  6  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

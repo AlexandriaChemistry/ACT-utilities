@@ -1,0 +1,21 @@
+OPT/carbon-oxide-selenide/carbon-oxide-selenide3-opt.log.gz
+ OpenBabel07261715173D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  3  2  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.6931 Se  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.0243 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -2.1773 O   0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  3  2  1  0  0  0  0
+M  RAD  3   1   2   2   3   3   2
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

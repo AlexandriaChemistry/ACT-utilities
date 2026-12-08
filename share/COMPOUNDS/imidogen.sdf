@@ -1,0 +1,19 @@
+OPT/imidogen/imidogen3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=10 SCF(Tight,Save,MaxCycle=
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000   -0.9101 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.1300 N   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+M  RAD  1   2   3
+M  END
+>  <program>
+Gaussian 03, Revision C.02
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

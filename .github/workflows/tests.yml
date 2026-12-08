@@ -46,6 +46,7 @@ jobs:
           ${prefix}/bin/coords2molprop -h > /dev/null
           test -f ${prefix}/share/act/atom_bond.xml
           test -f ${prefix}/share/act/vsite4_amine.json
+          test -f ${prefix}/share/act/COMPOUNDS/water.sdf
           # The installed modules find the installed data files
           PYTHONPATH=${prefix}/lib/python${pyver}/site-packages/act_utilities \
               python -c "import actutils; d = actutils.actdata(); print(d); assert d.startswith('${prefix}')"

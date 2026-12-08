@@ -1,0 +1,19 @@
+OPT/calcium-monochloride/calcium-monochloride0-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P HF/gen maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    1.0979 Ca  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.2916 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+M  CHG  1   1   1
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+HF
+
+$$$$

@@ -1,0 +1,26 @@
+bromo-chloro-cobalt-amine3-opt.log.gz
+ OpenBabel09051418483D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  6  5  0  0  0  0  0  0  0  0999 V2000
+   -0.5647   -0.4077   -0.3337 Co  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4752   -2.0058    0.3251 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.9464    1.0432    0.1987 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3168   -2.5752    0.2637 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0248   -2.2034    1.1851 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5130    0.3455    0.0545 Br  0  0  0  0  0  0  0  0  0  0  0  0
+  1  6  1  0  0  0  0
+  1  3  1  0  0  0  0
+  1  2  1  0  0  0  0
+  2  5  1  0  0  0  0
+  4  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

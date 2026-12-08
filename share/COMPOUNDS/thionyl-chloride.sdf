@@ -1,0 +1,22 @@
+OPT/thionyl-chloride/thionyl-chloride3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    0.0006    1.7188   -0.4760 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0007    0.5987    0.4455 S   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.6089   -0.6857   -0.0976 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    1.6080   -0.6866   -0.0977 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  2  0  0  0  0
+  3  2  1  0  0  0  0
+  4  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

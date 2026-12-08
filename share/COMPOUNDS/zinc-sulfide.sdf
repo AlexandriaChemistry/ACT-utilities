@@ -1,0 +1,19 @@
+OPT/zinc-sulfide/zinc-sulfide3-opt.log.gz
+ OpenBabel07261715213D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.7214 Zn  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.3526 S   0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+M  RAD  1   2   2
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

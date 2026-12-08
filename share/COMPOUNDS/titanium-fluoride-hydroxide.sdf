@@ -1,0 +1,22 @@
+titanium-fluoride-hydroxide3-opt.log.gz
+ OpenBabel09051418573D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    0.0363   -0.4345    0.0002 Ti  0  0  0  0  0  0  0  0  0  0  0  0
+    1.4986    0.5723   -0.0002 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5283    0.4013   -0.0012 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.0591    1.1979    0.0060 H   0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  3  1  1  0  0  0  0
+  3  4  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

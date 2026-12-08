@@ -1,0 +1,23 @@
+OPT/hydroxyazaniumylidynemethane/hydroxyazaniumylidynemethane3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -0.2219    1.3896    0.0000 C   0  5  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.2412    0.0000 N   0  3  0  0  0  0  0  0  0  0  0  0
+    0.0433   -1.0882    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.9849   -1.3208    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  3  0  0  0  0
+  2  3  1  0  0  0  0
+  3  4  1  0  0  0  0
+M  CHG  2   1  -1   2   1
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

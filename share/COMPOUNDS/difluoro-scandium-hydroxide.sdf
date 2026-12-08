@@ -1,0 +1,24 @@
+OPT/difluoro-scandium-hydroxide/difluoro-scandium-hydroxide3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  5  4  0  0  0  0  0  0  0  0999 V2000
+   -0.0155   -0.0000   -0.0001 Sc  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9593   -1.6018    0.0001 F   0  0  0  0  0  0  0  0  0  0  0  0
+    1.8486   -0.0000   -0.0002 O   0  0  0  0  0  0  0  0  0  0  0  0
+    2.8030   -0.0001    0.0013 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9592    1.6019    0.0001 F   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  5  1  0  0  0  0
+  3  1  1  0  0  0  0
+  3  4  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

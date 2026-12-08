@@ -1,0 +1,28 @@
+OPT/dihydrogen-sulfate/dihydrogen-sulfate3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  7  6  0  0  0  0  0  0  0  0999 V2000
+   -1.1591   -0.9611    0.0033 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0000    0.1506    0.0001 S   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0009    0.8714   -1.2468 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0008    0.8767    1.2437 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.1592   -0.9609    0.0019 O   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0160   -0.5092   -0.0101 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.0159   -0.5094   -0.0087 H   0  0  0  0  0  0  0  0  0  0  0  0
+  2  5  1  0  0  0  0
+  2  1  1  0  0  0  0
+  2  4  2  0  0  0  0
+  3  2  2  0  0  0  0
+  6  5  1  0  0  0  0
+  7  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

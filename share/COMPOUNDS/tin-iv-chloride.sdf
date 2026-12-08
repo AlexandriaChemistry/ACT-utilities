@@ -1,0 +1,24 @@
+OPT/tin-iv-chloride/tin-iv-chloride4-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/LanL2DZ maxdisk=60GB SCF(Tight,Sa
+  5  4  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0002    0.0000 Sn  0  0  0  0  0  0  0  0  0  0  0  0
+    1.7107    1.7131    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7113   -1.7134    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    1.7127   -1.7120    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7121    1.7117    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  3  1  0  0  0  0
+  1  4  1  0  0  0  0
+  1  5  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+LANL2DZ (5D, 7F)
+
+>  <method>
+B3LYP
+
+$$$$

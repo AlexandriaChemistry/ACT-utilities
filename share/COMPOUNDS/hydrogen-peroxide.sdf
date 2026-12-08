@@ -1,0 +1,22 @@
+OPT/hydrogen-peroxide/hydrogen-peroxide3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.7257   -0.0580 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000   -0.7257   -0.0580 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7932    0.9060    0.4642 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7932   -0.9060    0.4642 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  3  1  0  0  0  0
+  2  4  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

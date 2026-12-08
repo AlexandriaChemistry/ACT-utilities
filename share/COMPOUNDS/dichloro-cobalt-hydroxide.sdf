@@ -1,0 +1,24 @@
+OPT/dichloro-cobalt-oxide/dichloro-cobalt-oxide3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=6
+  5  4  0  0  0  0  0  0  0  0999 V2000
+    0.0006    0.3067    0.2962 Co  0  0  0  0  0  0  0  0  0  0  0  0
+    1.7132   -0.7548   -0.1376 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0020    1.8549   -0.4493 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0018    2.5045    0.2751 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7153   -0.7526   -0.1375 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  3  4  1  0  0  0  0
+  3  1  1  0  0  0  0
+  5  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

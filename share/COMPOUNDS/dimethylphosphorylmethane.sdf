@@ -1,0 +1,118 @@
+69609
+  -OEChem-04282111243D
+
+ 14 13  0     0  0  0  0  0  0999 V2000
+    0.0000   -0.0001   -0.1169 P   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0001   -0.0003   -1.6181 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5862   -0.4143    0.5785 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.1521   -1.1664    0.5784 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4342    1.5810    0.5781 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5479   -0.4043    1.6714 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.8973   -1.4120    0.2564 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.3455    0.3037    0.2562 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.1244   -1.1381    1.6714 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.1716   -0.9369    0.2562 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9100   -2.1830    0.2564 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.2743    2.3491    0.2559 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4356    1.8796    0.2557 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4239    1.5431    1.6710 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  2  0  0  0  0
+  1  3  1  0  0  0  0
+  1  4  1  0  0  0  0
+  1  5  1  0  0  0  0
+  3  6  1  0  0  0  0
+  3  7  1  0  0  0  0
+  3  8  1  0  0  0  0
+  4  9  1  0  0  0  0
+  4 10  1  0  0  0  0
+  4 11  1  0  0  0  0
+  5 12  1  0  0  0  0
+  5 13  1  0  0  0  0
+  5 14  1  0  0  0  0
+M  END
+> <PUBCHEM_COMPOUND_CID>
+69609
+
+> <PUBCHEM_CONFORMER_RMSD>
+0.4
+
+> <PUBCHEM_CONFORMER_DIVERSEORDER>
+1
+
+> <PUBCHEM_MMFF94_PARTIAL_CHARGES>
+2
+1 0.7
+2 -0.7
+
+> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>
+0
+
+> <PUBCHEM_PHARMACOPHORE_FEATURES>
+1
+1 2 acceptor
+
+> <PUBCHEM_HEAVY_ATOM_COUNT>
+5
+
+> <PUBCHEM_ATOM_DEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_BOND_DEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_BOND_UDEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_ISOTOPIC_ATOM_COUNT>
+0
+
+> <PUBCHEM_COMPONENT_COUNT>
+1
+
+> <PUBCHEM_CACTVS_TAUTO_COUNT>
+1
+
+> <PUBCHEM_CONFORMER_ID>
+00010FE900000001
+
+> <PUBCHEM_MMFF94_ENERGY>
+4.9991
+
+> <PUBCHEM_FEATURE_SELFOVERLAP>
+5.074
+
+> <PUBCHEM_SHAPE_FINGERPRINT>
+21015797 1 16912557759606644361
+5943 1 8352574976733216795
+
+> <PUBCHEM_SHAPE_MULTIPOLES>
+100.88
+1.44
+1.44
+1.2
+0.47
+0.48
+0.58
+-0.48
+-0.43
+-0.47
+-0.43
+0
+0
+0
+
+> <PUBCHEM_SHAPE_SELFOVERLAP>
+155.918
+
+> <PUBCHEM_SHAPE_VOLUME>
+74.5
+
+> <PUBCHEM_COORDINATE_TYPE>
+2
+5
+10
+
+$$$$

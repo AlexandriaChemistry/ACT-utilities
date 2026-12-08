@@ -1,0 +1,52 @@
+G4/thiothionyl-dichloride/thiothionyl-dichloride-g4.log.gz
+ OpenBabel12251722133D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P G4 Int=UltraFine SCF(MaxCycle=1000) max
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -0.1748    0.0000    0.5903 S   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.8729   -0.0001   -0.2515 S   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0239   -1.6193   -0.1694 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    1.0238    1.6194   -0.1694 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  2  0  0  0  0
+  3  1  1  0  0  0  0
+  4  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+GFHFB2 (5D, 7F)
+
+>  <method>
+G4
+
+>  <DeltaHform(0K)>
+7.293253
+
+>  <DeltaHform(298.15K)>
+6.904986
+
+>  <DeltaSform(298.15K)>
+8.878931
+
+>  <DeltaGform(298.15K)>
+4.257733
+
+>  <S0(298.15K)>
+77.519466
+
+>  <cv>
+15.312000
+
+>  <cp>
+17.299204
+
+>  <Strans>
+40.588000
+
+>  <Srot>
+28.000000
+
+>  <Svib>
+8.933000
+
+$$$$

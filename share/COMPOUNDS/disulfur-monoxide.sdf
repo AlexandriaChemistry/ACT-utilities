@@ -1,0 +1,20 @@
+OPT/disulfur-monoxide/disulfur-monoxide3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  3  2  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.6805    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7345   -1.0819    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
+    1.4690    0.8029    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  2  0  0  0  0
+  1  3  2  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

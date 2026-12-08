@@ -1,0 +1,21 @@
+OPT/methylidynearsine/methylidynearsine3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  3  2  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000   -1.3338 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -2.4069 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.3155 As  0  0  0  0  0  0  0  0  0  0  0  0
+  1  3  3  0  0  0  0
+  2  1  1  0  0  0  0
+M  RAD  1   3   3
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

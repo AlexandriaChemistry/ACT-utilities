@@ -1,0 +1,19 @@
+cyanide3-opt.log.gz
+ OpenBabel02171613473D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.5407 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -0.6308 C   0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  3  0  0  0  0
+M  CHG  1   2  -1
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

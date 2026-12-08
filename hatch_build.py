@@ -15,7 +15,8 @@ share/CMakeLists.txt):
   act_utilities.pth that puts this directory on the path of Python;
 - the scripts in the bin directory of the environment;
 - the data files in share/act of the environment, where actutils.actdata()
-  and alexandria find them.
+  and alexandria find them, with the structure files of the compounds in
+  share/act/COMPOUNDS.
 
 CMake writes the directory of the modules into a few scripts. The wheel does
 not know where it will be installed, and does not need to: the file
@@ -60,6 +61,10 @@ DATA = [
     "vsite3_water_bisector.json", "vsite3_water_lone_pairs.json",
     "vsite4_amine.json",
 ]
+
+## The directories of data files in share, with the pattern of the files
+## that are installed
+DATA_DIRS = {"COMPOUNDS": "*.sdf"}
 
 ## What CMake replaces in the scripts and modules, and what replaces it here
 PATH_LINE = 'sys.path.insert(1, "@ACT_PYTHON_LIB_PATH@")'
@@ -113,6 +118,9 @@ class CustomBuildHook(BuildHookInterface):
             build_data["shared_scripts"][str(copy)] = installed
         for name in DATA:
             build_data["shared_data"][os.fspath(root / "share" / name)] = "share/act/" + name
+        for directory, pattern in DATA_DIRS.items():
+            for path in sorted((root / "share" / directory).glob(pattern)):
+                build_data["shared_data"][os.fspath(path)] = "share/act/%s/%s" % (directory, path.name)
 
     def finalize(self, version, build_data, artifact_path):
         """Remove the copies once the wheel is written.

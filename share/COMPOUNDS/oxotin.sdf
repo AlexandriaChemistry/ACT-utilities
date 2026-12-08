@@ -1,0 +1,18 @@
+OPT/oxotin/oxotin4-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/LanL2DZ maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000   -1.5701 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.2512 Sn  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  2  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+LANL2DZ (5D, 7F)
+
+>  <method>
+B3LYP
+
+$$$$

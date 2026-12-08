@@ -1,0 +1,24 @@
+OPT/bromodifluoromethane/bromodifluoromethane3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  5  4  0  0  0  0  0  0  0  0999 V2000
+   -0.9732    0.0000   -0.0222 Br  0  0  0  0  0  0  0  0  0  0  0  0
+    1.5181    1.0885   -0.1622 F   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5181   -1.0885   -0.1622 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.9445    0.0000    0.3740 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0702    0.0000    1.4528 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  4  1  0  0  0  0
+  2  4  1  0  0  0  0
+  3  4  1  0  0  0  0
+  4  5  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

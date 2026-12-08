@@ -1,0 +1,22 @@
+OPT/manganese-trifluoride/manganese-trifluoride3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 09 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    1.7593   -0.0053   -0.0004 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0498   -0.0006    0.0004 Mn  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9429    1.3807   -0.0003 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9547   -1.3735   -0.0003 F   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  3  2  1  0  0  0  0
+  4  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision C.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

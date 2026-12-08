@@ -1,0 +1,22 @@
+OPT/vanadium-trichloride/vanadium-trichloride3-opt.log.gz
+ OpenBabel07261715213D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    2.0894    0.4734    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0001   -0.0000   -0.0000 V   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4546    1.5725    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6345   -2.0459    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  2  3  1  0  0  0  0
+  2  4  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

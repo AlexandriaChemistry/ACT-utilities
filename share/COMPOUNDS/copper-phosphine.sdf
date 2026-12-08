@@ -1,0 +1,22 @@
+OPT/copper-phosphine/copper-phosphine3-opt.log.gz
+ OpenBabel07261715203D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -0.0425   -0.8218    0.0000 Cu  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0425    1.3894    0.0000 P   0  0  0  0  0  0  0  0  0  0  0  0
+    0.9353    1.4952    1.0334 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.9353    1.4952   -1.0334 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  1  0  0  0  0
+  4  2  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

@@ -1,0 +1,27 @@
+OPT/propa-12-diene/propa-12-diene3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  6  5  0  0  0  0  0  0  0  0999 V2000
+    0.0004   -1.2489    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.1152    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0005    1.3353    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0008    2.3964    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9272   -1.8034    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.9284   -1.8027    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  5  1  0  0  0  0
+  1  6  1  0  0  0  0
+  2  3  3  0  0  0  0
+  3  4  1  0  0  0  0
+M  RAD  1   1   2
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

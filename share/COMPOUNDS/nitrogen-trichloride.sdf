@@ -1,0 +1,22 @@
+OPT/nitrogen-trichloride/nitrogen-trichloride3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -0.0003   -0.0005    0.5645 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5229   -0.6655   -0.0775 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    1.3379   -0.9860   -0.0775 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.1851    1.6517   -0.0774 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  3  1  1  0  0  0  0
+  4  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

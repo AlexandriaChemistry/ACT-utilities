@@ -1,0 +1,137 @@
+15559064
+  -OEChem-04032316473D
+
+ 17 17  0     0  0  0  0  0  0999 V2000
+    1.0659    0.9917    0.4174 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5334   -0.4466   -0.1762 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7075   -1.3516   -0.3792 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.6692   -0.2226   -0.0086 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5944   -1.3464    0.4089 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0009    1.4516   -0.4060 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3156    0.9240    0.1437 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4755   -1.2757   -1.4490 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2296   -2.3052   -0.2382 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.3055   -0.5551    0.8192 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.3398   -0.0098   -0.8493 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0458   -2.3420    0.3406 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4463   -1.1291    1.4729 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.1615    1.1778   -1.4547 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0004    2.5441   -0.3359 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3757    1.0505    1.2309 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.1422    1.4833   -0.3060 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  4  1  0  0  0  0
+  1  6  1  0  0  0  0
+  2  5  1  0  0  0  0
+  2  7  1  0  0  0  0
+  3  4  1  0  0  0  0
+  3  5  1  0  0  0  0
+  3  8  1  0  0  0  0
+  3  9  1  0  0  0  0
+  4 10  1  0  0  0  0
+  4 11  1  0  0  0  0
+  5 12  1  0  0  0  0
+  5 13  1  0  0  0  0
+  6  7  1  0  0  0  0
+  6 14  1  0  0  0  0
+  6 15  1  0  0  0  0
+  7 16  1  0  0  0  0
+  7 17  1  0  0  0  0
+M  END
+> <PUBCHEM_COMPOUND_CID>
+15559064
+
+> <PUBCHEM_CONFORMER_RMSD>
+0.4
+
+> <PUBCHEM_CONFORMER_DIVERSEORDER>
+1
+2
+4
+3
+5
+
+> <PUBCHEM_MMFF94_PARTIAL_CHARGES>
+6
+1 -0.56
+2 -0.56
+4 0.28
+5 0.28
+6 0.28
+7 0.28
+
+> <PUBCHEM_EFFECTIVE_ROTOR_COUNT>
+1.4
+
+> <PUBCHEM_PHARMACOPHORE_FEATURES>
+3
+1 1 acceptor
+1 2 acceptor
+7 1 2 3 4 5 6 7 rings
+
+> <PUBCHEM_HEAVY_ATOM_COUNT>
+7
+
+> <PUBCHEM_ATOM_DEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_ATOM_UDEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_BOND_DEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_BOND_UDEF_STEREO_COUNT>
+0
+
+> <PUBCHEM_ISOTOPIC_ATOM_COUNT>
+0
+
+> <PUBCHEM_COMPONENT_COUNT>
+1
+
+> <PUBCHEM_CACTVS_TAUTO_COUNT>
+1
+
+> <PUBCHEM_CONFORMER_ID>
+00ED699800000001
+
+> <PUBCHEM_MMFF94_ENERGY>
+19.614
+
+> <PUBCHEM_FEATURE_SELFOVERLAP>
+15.224
+
+> <PUBCHEM_SHAPE_FINGERPRINT>
+16714656 1 18409176510515700892
+18185500 45 15383025433426755853
+20096714 4 17834396717996137319
+21040471 1 18121501254296715060
+
+> <PUBCHEM_SHAPE_MULTIPOLES>
+132.32
+1.86
+1.7
+0.69
+0.02
+0.07
+-0.01
+-0.07
+-0.09
+-0.02
+0.08
+-0.02
+-0.01
+0.09
+
+> <PUBCHEM_SHAPE_SELFOVERLAP>
+249.645
+
+> <PUBCHEM_SHAPE_VOLUME>
+80.4
+
+> <PUBCHEM_COORDINATE_TYPE>
+2
+5
+10
+
+$$$$

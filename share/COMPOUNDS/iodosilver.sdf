@@ -1,0 +1,18 @@
+OPT/iodosilver/iodosilver4-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/LanL2DZ maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    1.2495 I   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.4090 Ag  0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+LANL2DZ (5D, 7F)
+
+>  <method>
+B3LYP
+
+$$$$

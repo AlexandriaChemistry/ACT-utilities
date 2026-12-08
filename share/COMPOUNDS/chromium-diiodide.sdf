@@ -1,0 +1,11 @@
+chromium-diioide4-opt.log.gz
+ OpenBabel03201511143D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/LanL2DZ maxdisk=60GB SCF(Tight,Sa
+  3  2  0  0  0  0  0  0  0  0999 V2000
+    2.4417   -0.1126    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.4971    0.0000 Cr  0  0  0  0  0  0  0  0  0  0  0  0
+   -2.4417   -0.1126    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  2  3  1  0  0  0  0
+M  END
+$$$$

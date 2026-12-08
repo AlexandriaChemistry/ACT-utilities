@@ -1,0 +1,26 @@
+OPT/chloro-fluoro-scandium-amine/chloro-fluoro-scandium-amine3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  6  5  0  0  0  0  0  0  0  0999 V2000
+   -0.3689   -0.0739    0.0000 Sc  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4255    1.5859   -0.0001 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3493   -1.6405   -0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.4364    1.6556    0.0001 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0521    2.5283    0.0001 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.9622    0.0607   -0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  2  5  1  0  0  0  0
+  2  4  1  0  0  0  0
+  3  1  1  0  0  0  0
+  6  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

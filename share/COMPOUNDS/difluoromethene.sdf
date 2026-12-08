@@ -1,0 +1,21 @@
+OPT/difluoromethene/difluoromethene3-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  3  2  0  0  0  0  0  0  0  0999 V2000
+    0.0000    1.0329   -0.1990 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.5970 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000   -1.0329   -0.1990 F   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  3  2  1  0  0  0  0
+M  RAD  1   2   3
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

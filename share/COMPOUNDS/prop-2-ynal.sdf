@@ -1,0 +1,26 @@
+OPT/prop-2-ynal/prop-2-ynal3-opt.log.gz
+ OpenBabel07261715143D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  6  5  0  0  0  0  0  0  0  0999 V2000
+   -0.2115   -1.6478    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4969   -0.6692    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.6872    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.3638    1.8319    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5969   -0.7550    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7040    2.8383    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  2  0  0  0  0
+  2  3  1  0  0  0  0
+  2  5  1  0  0  0  0
+  3  4  3  0  0  0  0
+  4  6  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

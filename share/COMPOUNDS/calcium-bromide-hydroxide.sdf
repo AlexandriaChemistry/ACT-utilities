@@ -1,0 +1,22 @@
+OPT/calcium-bromide-hydroxide/calcium-bromide-hydroxide0-opt.log.gz
+ OpenBabel07261715153D
+Gaussian 03 #P HF/gen maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000   -1.1855 Ca  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    1.5260 Br  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -3.1961 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -4.1309 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  3  1  1  0  0  0  0
+  4  3  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+HF
+
+$$$$

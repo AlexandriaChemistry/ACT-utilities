@@ -1,0 +1,22 @@
+OPT/nickel-bromide-hydroxide/nickel-bromide-hydroxide3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+    0.8764   -0.4236    0.0145 Ni  0  0  0  0  0  0  0  0  0  0  0  0
+    2.1055    0.7631   -0.1108 O   0  0  0  0  0  0  0  0  0  0  0  0
+    2.1363    1.3894    0.6237 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.2434    0.1247   -0.0041 Br  0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  2  3  1  0  0  0  0
+  4  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

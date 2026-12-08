@@ -1,0 +1,22 @@
+OPT/zinc-fluoride-hydroxide/zinc-fluoride-hydroxide3-opt.log.gz
+ OpenBabel07261715183D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -0.0139    0.0075   -0.0028 Zn  0  0  0  0  0  0  0  0  0  0  0  0
+    1.7527   -0.1164    0.0043 O   0  0  0  0  0  0  0  0  0  0  0  0
+    2.2199    0.7235    0.0065 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7582   -0.0018    0.0048 F   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1  4  1  0  0  0  0
+  2  3  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

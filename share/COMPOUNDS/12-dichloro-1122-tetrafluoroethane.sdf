@@ -1,0 +1,30 @@
+OPT/12-dichloro-1122-tetrafluoroethane/12-dichloro-1122-tetrafluoroethane3-opt.log.gz
+ OpenBabel07261715143D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
+  8  7  0  0  0  0  0  0  0  0999 V2000
+   -0.7398    0.3278    0.2538 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3190    1.4588   -0.1775 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7398    0.3279   -0.2538 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.7466    0.3405   -1.5917 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.6568   -1.0683   -0.3450 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7466    0.3405    1.5918 F   0  0  0  0  0  0  0  0  0  0  0  0
+    1.6568   -1.0683    0.3449 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    1.3190    1.4589    0.1775 F   0  0  0  0  0  0  0  0  0  0  0  0
+  1  6  1  0  0  0  0
+  2  1  1  0  0  0  0
+  3  8  1  0  0  0  0
+  3  1  1  0  0  0  0
+  3  7  1  0  0  0  0
+  4  3  1  0  0  0  0
+  5  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

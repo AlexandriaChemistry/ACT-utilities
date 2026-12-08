@@ -1,0 +1,19 @@
+sulfanylidenestannane3-opt.log.gz
+ OpenBabel01181611193D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  2  1  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000   -0.1423 Sn  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.4446 S   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  3  0  0  0  0
+M  RAD  1   2   2
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

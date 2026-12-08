@@ -1,0 +1,30 @@
+OPT/methylgermanium-trichloride/methylgermanium-trichloride3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  8  7  0  0  0  0  0  0  0  0999 V2000
+    0.0000    0.0000    0.2354 Ge  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.6161    1.2000   -0.5527 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    1.8473    0.7996   -0.5527 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.2312   -1.9996   -0.5527 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    2.1783 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.1182    1.0227    2.5287 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.8265   -0.6137    2.5287 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9448   -0.4089    2.5287 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  5  1  0  0  0  0
+  2  1  1  0  0  0  0
+  3  1  1  0  0  0  0
+  4  1  1  0  0  0  0
+  5  6  1  0  0  0  0
+  5  7  1  0  0  0  0
+  5  8  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

@@ -1,0 +1,27 @@
+OPT/silylidenesilane/silylidenesilane3-opt.log.gz
+ OpenBabel07261715223D
+Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+  6  5  0  0  0  0  0  0  0  0999 V2000
+   -1.0811    0.0000    0.0675 Si  0  0  0  0  0  0  0  0  0  0  0  0
+    1.0810    0.0000   -0.0673 Si  0  0  0  0  0  0  0  0  0  0  0  0
+    1.8293    1.2305    0.2775 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.8284    1.2306   -0.2788 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.8285   -1.2307    0.2789 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.8280   -1.2307   -0.2801 H   0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  1  0  0  0  0
+  2  3  1  0  0  0  0
+  2  5  1  0  0  0  0
+  4  1  1  0  0  0  0
+  6  1  1  0  0  0  0
+M  RAD  2   1   2   2   2
+M  END
+>  <program>
+Gaussian 09, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$

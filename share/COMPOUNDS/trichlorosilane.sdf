@@ -1,0 +1,24 @@
+OPT/trichlorosilane/trichlorosilane3-opt.log.gz
+ OpenBabel07261715163D
+Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+  5  4  0  0  0  0  0  0  0  0999 V2000
+    0.0002    0.0000    0.5045 Si  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0002    0.0000    1.9710 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.1419    1.9310   -0.1773 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7434   -0.8426   -0.1767 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    1.6014   -1.0884   -0.1773 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  3  1  1  0  0  0  0
+  4  1  1  0  0  0  0
+  5  1  1  0  0  0  0
+M  END
+>  <program>
+Gaussian 03, Revision D.01
+
+>  <basis>
+gen
+
+>  <method>
+B3LYP
+
+$$$$
