@@ -19,6 +19,15 @@ def method_basis(ww: str):
     else:
         return ww, ww, ww
 
+def gaussian_to_buckingham(value:str)->str:
+    '''Convert a component of the "Traceless Quadrupole moment" of a
+    Gaussian log file, which is Q - Tr(Q)/3 with Q = sum q r r, to the
+    traceless quadrupole in the definition of Buckingham,
+    1/2 sum q (3 r r - r^2 I), which is 3/2 times that. ACT computes the
+    latter and compares it to the value in the molprop file. Gaussian
+    prints four decimals, the result has five at most.'''
+    return "%.5f" % ( 1.5*float(value) )
+
 def matrix_op(matrix: list, vector: list)->list:
     result = [ 0.0, 0.0, 0.0 ]
     for m in range(3):
@@ -264,13 +273,16 @@ class GaussianReader:
         return 2
 
     def get_quadrupole(self, content, content_index:int) -> int:
+        '''Read the "Traceless Quadrupole moment" and store it in the
+        definition of Buckingham that ACT uses, see gaussian_to_buckingham.'''
         words = []
         for m in range(2):
             words += content[content_index+1+m].strip().split()
+        quad = [ gaussian_to_buckingham(words[i]) for i in [ 1, 3, 5, 7, 9, 11 ] ]
         self.exper.quadrupole.clear()
         self.exper.add_quadrupole(self.qmtype, "B", self.tcmap["Temp"],
-                                  words[1], words[3], words[5],
-                                  words[7], words[9], words[11])
+                                  quad[0], quad[1], quad[2],
+                                  quad[3], quad[4], quad[5])
         return 3
         
     def get_octupole(self, content, content_index:int) -> int:

@@ -113,4 +113,7 @@ if(BUILD_TESTING)
     add_test(NAME Coords2MolpropTest
              COMMAND ${Python3_EXECUTABLE} -m unittest -v test_coords2molprop
              WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+    add_test(NAME ReadGaussianLogTest
+             COMMAND ${Python3_EXECUTABLE} -m unittest -v test_read_gaussian_log
+             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
 endif()
