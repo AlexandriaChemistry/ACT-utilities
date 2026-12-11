@@ -11,7 +11,8 @@
 # holds the Python package act of ACT, and the modules are in
 # site-packages/act_utilities. This script removes what the earlier versions
 # installed, file by file, and nothing else: files of the package act, or of
-# anybody else, stay where they are.
+# anybody else, stay where they are. It also removes the modules that are no
+# longer part of ACT-utilities from site-packages/act_utilities.
 #
 set(_site "$ENV{DESTDIR}@ACT_PYTHON_SITE_PATH@")
 set(_old  "${_site}/act")
@@ -41,6 +42,20 @@ foreach(_module @ACT_OLD_MODULES@)
 endforeach()
 
 # The directories, if nothing is left in them
+# Modules that are no longer part of ACT-utilities
+set(_new "${_site}/act_utilities")
+foreach(_module @ACT_REMOVED_MODULES@)
+    if(EXISTS "${_new}/${_module}")
+        file(REMOVE "${_new}/${_module}")
+        message(STATUS "Removed ${_new}/${_module}, which is no longer part of ACT-utilities")
+    endif()
+    string(REGEX REPLACE "\\.py$" "" _name "${_module}")
+    file(GLOB _compiled "${_new}/__pycache__/${_name}.cpython-*.pyc")
+    if(_compiled)
+        file(REMOVE ${_compiled})
+    endif()
+endforeach()
+
 foreach(_dir "${_old}/__pycache__" "${_old}")
     if(IS_DIRECTORY "${_dir}")
         file(GLOB _left "${_dir}/*")

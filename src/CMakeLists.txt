@@ -47,12 +47,15 @@ set(ACT_OLD_MODULES
     dofit.py elements.py gaff_to_alexandria.py get_csv_rows.py get_mol_dict.py jacobi.py
     mol_csv_api.py mol_json.py molprops.py molutils.py
     ncia_reader_from_xyz.py read_gaussian_log.py)
+# Modules that are no longer part of ACT-utilities, removed from the
+# directory of the modules: act_legacy.py had the class ACT of the earlier
+# act.py, which wrote command lines with options that alexandria no longer
+# has. The Python package act of ACT replaces it.
+set(ACT_REMOVED_MODULES act_legacy.py)
 configure_file(remove_old_layout.cmake.in remove_old_layout.cmake @ONLY)
 install(SCRIPT ${CMAKE_CURRENT_BINARY_DIR}/remove_old_layout.cmake)
 
-# Library scripts. The class ACT was in act.py, the name of the package of
-# ACT; that package offers it as act.legacy.ACT.
-install(FILES act_legacy.py DESTINATION ${ACT_PYTHON_LIB_PATH})
+# Library scripts
 install(FILES act_gct.py DESTINATION ${ACT_PYTHON_LIB_PATH})
 install(FILES act_openmm.py DESTINATION ${ACT_PYTHON_LIB_PATH})
 install(FILES actutils.py DESTINATION ${ACT_PYTHON_LIB_PATH})

@@ -68,7 +68,7 @@ jobs:
           venv="${RUNNER_TEMP}/venv"
           "${venv}/bin/pip" install dist/*.whl
           cd "${RUNNER_TEMP}"
-          "${venv}/bin/python" -c "import actutils, molprops, mol_json, molutils, elements, act_legacy, mol_csv_api"
+          "${venv}/bin/python" -c "import actutils, molprops, mol_json, molutils, elements, mol_csv_api"
           # The modules find the data files in share/act of the environment
           "${venv}/bin/python" -c "import actutils; d = actutils.actdata(); print(d); assert d == '${venv}/share/act'"
           test -f "${venv}/share/act/COMPOUNDS/water.sdf"

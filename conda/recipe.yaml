@@ -50,7 +50,6 @@ tests:
         - actutils
         - molprops
         - mol_json
-        - act_legacy
       pip_check: false
   - script:
       - coords2molprop -h
