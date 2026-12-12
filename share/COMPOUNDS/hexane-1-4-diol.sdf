@@ -203,4 +203,19 @@ M  END
 5
 10
 
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-386.93296011
+
+>  <energy_unit>
+Hartree
+
 $$$$

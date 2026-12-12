@@ -15,4 +15,10 @@ aug-cc-pvtz
 >  <method>
 MP2
 
+>  <energy>
+-456.87209053
+
+>  <energy_unit>
+Hartree
+
 $$$$
