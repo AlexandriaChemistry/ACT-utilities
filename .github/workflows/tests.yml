@@ -39,7 +39,9 @@ jobs:
           prefix=${RUNNER_TEMP}/act-utilities
           pyver=$(python -c 'import sys; print("%d.%d" % sys.version_info[:2])')
           PYTHONPATH=${prefix}/lib/python${pyver}/site-packages/act_utilities \
-              python -c "import actutils, molprops, mol_json, molutils, elements, act_legacy"
+              python -c "import actutils, molprops, mol_json, molutils, elements"
+          # The module with the class ACT of the earlier act.py is gone
+          test ! -e ${prefix}/lib/python${pyver}/site-packages/act_utilities/act_legacy.py
           # The directory site-packages/act is that of the package act of ACT
           test ! -e ${prefix}/lib/python${pyver}/site-packages/act
           test ! -e ${prefix}/lib/python${pyver}/site-packages/act.pth

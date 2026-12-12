@@ -48,9 +48,10 @@ finds the modules through the file `act_utilities.pth`; otherwise
 Until version 1.9b the modules were in `site-packages/act`. That directory
 is now the Python package `act` of ACT, the interface to the `alexandria`
 program. Installing this version removes the files of the earlier layout
-from the same prefix. The module `act.py` with the class `ACT` has the name
-`act_legacy.py` now; use `from act.legacy import ACT` with ACT installed, or
-`from act_legacy import ACT`.
+from the same prefix. The class `ACT` of the module `act.py`, later
+`act_legacy.py`, which wrote command lines for `alexandria`, has been removed,
+and installing removes that module as well: use the Python package `act` of
+ACT to run the program.
 
 ## Tests
 
