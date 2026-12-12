@@ -1,18 +1,18 @@
 OPT/potassium-iodide/potassium-iodide0-opt.log.gz
  OpenBabel07261715163D
-Gaussian 03 #P HF/gen maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+Psi4 MP2/aug-cc-pvtz optimization, energy -894.32381493 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    0.8350 I   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -2.3293 K   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.7262 I   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -2.3653 K   0  0  0  0  0  0  0  0  0  0  0  0
   2  1  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-HF
+MP2
 
 $$$$

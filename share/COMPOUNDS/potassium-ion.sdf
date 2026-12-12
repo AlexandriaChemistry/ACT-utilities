@@ -1,18 +1,18 @@
 potassium-ion-g4.log.gz
  OpenBabel09091611043D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P G4 Int=UltraFine SCF(MaxCycle=1000) max
+Psi4 MP2/aug-cc-pvtz optimization, energy -599.16236100 Hartree
   1  0  0  0  0  0  0  0  0  0999 V2000
     0.0000    0.0000    0.0000 K   0  0  0  0  0 15  0  0  0  0  0  0
 M  CHG  1   1   1
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-GFHFB2 (5D, 7F)
+aug-cc-pvtz
 
 >  <method>
-G4
+MP2
 
 >  <DeltaHform(0K)>
 121.036780

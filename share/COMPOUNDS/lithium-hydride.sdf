@@ -1,18 +1,18 @@
 OPT/lithium-hydride/lithium-hydride3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -8.02821027 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000   -1.1925 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    0.3975 Li  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.3903 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.1997 Li  0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$

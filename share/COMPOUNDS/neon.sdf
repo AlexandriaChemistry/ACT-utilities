@@ -1,13 +1,13 @@
 neon-w1u.log.gz
  OpenBabel05311714053D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P W1U Int=UltraFine SCF(MaxCycle=1000) ma
+Psi4 MP2/aug-cc-pvtz optimization, energy -128.81909122 Hartree
   1  0  0  0  0  0  0  0  0  0999 V2000
     0.0000    0.0000    0.0000 Ne  0  0  0  0  0  0  0  0  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-MTSmall (5D, 7F)
+aug-cc-pvtz
 
 $$$$

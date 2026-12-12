@@ -1,12 +1,12 @@
 OPT/ammonium/ammonium3-opt.log.gz
  OpenBabel07261715143D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -56.81402257 Hartree
   5  4  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000   -1.0240 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    1.0202    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.9654    0.3413 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.8361   -0.4827    0.3413 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.8361   -0.4827    0.3413 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9618   -0.3401    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4810   -0.3401   -0.8330 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4810   -0.3401    0.8330 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   2  3  1  0  0  0  0
   2  4  1  0  0  0  0
@@ -14,12 +14,12 @@ Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
 M  CHG  1   2   1
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$

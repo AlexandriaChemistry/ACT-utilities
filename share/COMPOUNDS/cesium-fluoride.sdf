@@ -1,18 +1,18 @@
 OPT/cesium-fluoride/cesium-fluoride4-opt.log.gz
  OpenBabel07261715183D
-Gaussian 03 #P B3LYP/LanL2DZ maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+Psi4 MP2/aug-cc-pvtz optimization, energy -119.82293477 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000   -2.2448 F   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    0.3673 Cs  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -2.0819 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.2976 Cs  0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-LANL2DZ (5D, 7F)
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$

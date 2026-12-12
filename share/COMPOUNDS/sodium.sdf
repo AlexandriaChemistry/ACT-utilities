@@ -1,18 +1,18 @@
 sodium-ion-w1u.log.gz
  OpenBabel05311714073D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P W1U Int=UltraFine SCF(MaxCycle=1000) ma
+Psi4 MP2/aug-cc-pvtz optimization, energy -161.68570875 Hartree
   1  0  0  0  0  0  0  0  0  0999 V2000
     0.0000    0.0000    0.0000 Na  0  0  0  0  0 15  0  0  0  0  0  0
 M  CHG  1   1   1
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-MTSmall (5D, 7F)
+aug-cc-pvtz
 
 >  <method>
-W1U
+MP2
 
 >  <DeltaHform(0K)>
 144.022366

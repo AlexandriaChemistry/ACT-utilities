@@ -1,24 +1,24 @@
 OPT/formic-acid/formic-acid3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -189.53422679 Hartree
   5  4  0  0  0  0  0  0  0  0999 V2000
-   -0.3830    1.4484    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.4209    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    1.1588    0.1173    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.0284   -0.4461    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.6600   -1.3436    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4052    1.4415    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0241    0.4223    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.1374    0.1166    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0517   -0.4404    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6686   -1.3296    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   2  3  2  0  0  0  0
   2  4  1  0  0  0  0
   4  5  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$

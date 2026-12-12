@@ -1,18 +1,18 @@
 OPT/rubidium-iodide/rubidium-iodide4-opt.log.gz
  OpenBabel07261715183D
-Gaussian 03 #P B3LYP/LanL2DZ maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+Psi4 MP2/aug-cc-pvtz optimization, energy -318.90285073 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    1.3947 I   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.9978 Rb  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    1.2976 I   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.9394 Rb  0  0  0  0  0  0  0  0  0  0  0  0
   2  1  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-LANL2DZ (5D, 7F)
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$

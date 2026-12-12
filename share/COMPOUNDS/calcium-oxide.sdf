@@ -1,18 +1,18 @@
 OPT/calcium-oxide/calcium-oxide0-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P HF/gen maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+Psi4 MP2/aug-cc-pvtz optimization, energy -752.09765661 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    0.5222 Ca  0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.3056 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.5321 Ca  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.3293 O   0  0  0  0  0  0  0  0  0  0  0  0
   2  1  2  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-HF
+MP2
 
 $$$$
