@@ -289,6 +289,11 @@ class CombinationRuleTest(CompareTestBase):
         ( "LJ12_6", { "sigma": ( "GeneralizedMean", 3.0 ) } ),
         ( "LJ12_6", { "sigma": ( "GeneralizedMean", -2.0 ) } ),
         ( "LJ12_6", { "sigma": ( "GeneralizedMean", 0.05 ) } ),
+        # A small exponent, for which ACT writes a series without the power
+        # 1/p, and zero, the geometric mean
+        ( "LJ12_6", { "sigma": ( "GeneralizedMean", 0.005 ) } ),
+        ( "LJ12_6", { "sigma": ( "GeneralizedMean", -0.005 ) } ),
+        ( "LJ12_6", { "sigma": ( "GeneralizedMean", 0.0 ) } ),
         ( "LJ12_6", { "epsilon": "Arithmetic" } ),
         ( "LJ12_6", { "epsilon": "HogervorstEpsilon" } ),
         ( "LJ12_6", { "epsilon": "HalgrenEpsilon" } ),
@@ -296,6 +301,8 @@ class CombinationRuleTest(CompareTestBase):
         ( "LJ12_6", { "epsilon": "WaldmanEpsilon", "sigma": "WaldmanSigma" } ),
         ( "LJ12_6", { "epsilon": "QiEpsilon", "sigma": "QiSigma" } ),
         ( "LJ12_6", { "epsilon": ( "GeneralizedMean", -1.0 ) } ),
+        ( "LJ12_6", { "epsilon": ( "GeneralizedMean", 0.005 ) } ),
+        ( "LJ12_6", { "epsilon": ( "GeneralizedMean", -0.3 ) } ),
         ( "LJ14_7", { "sigma": "Arithmetic", "epsilon": "HalgrenEpsilon" } ),
         ( "LJ14_7", { "epsilon": "WaldmanEpsilon", "sigma": "WaldmanSigma" } ),
         ( "WANG_BUCKINGHAM", { "sigma": "HogervorstSigma", "epsilon": "HogervorstEpsilon", "gamma": "Arithmetic" } ),
