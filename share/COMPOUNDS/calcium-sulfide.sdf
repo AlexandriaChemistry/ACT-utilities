@@ -1,18 +1,18 @@
 OPT/calcium-sulfide/calcium-sulfide0-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P HF/gen maxdisk=40GB SCF(Save,MaxCycle=100) Density Opt
+Psi4 MP2/aug-cc-pvtz optimization, energy -1074.74663941 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    1.0503 Ca  0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.3128 S   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    1.0489 Ca  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.3111 S   0  0  0  0  0  0  0  0  0  0  0  0
   2  1  2  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-HF
+MP2
 
 $$$$

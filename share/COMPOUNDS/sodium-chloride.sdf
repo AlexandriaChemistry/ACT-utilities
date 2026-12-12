@@ -1,18 +1,18 @@
 OPT/sodium-chloride/sodium-chloride3-opt.log.gz
  OpenBabel12222311563D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -621.70934708 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000   -1.4450 Na  0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    0.9350 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.4300 Na  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.9401 Cl  0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$

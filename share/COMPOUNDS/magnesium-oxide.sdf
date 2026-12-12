@@ -1,18 +1,18 @@
 OPT/magnesium-oxide/magnesium-oxide3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=10 SCF(Tight,Save,MaxCycle=
+Psi4 MP2/aug-cc-pvtz optimization, energy -274.75239083 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    0.6980 Mg  0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.0470 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.6953 Mg  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.0426 O   0  0  0  0  0  0  0  0  0  0  0  0
   2  1  2  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision C.02
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$

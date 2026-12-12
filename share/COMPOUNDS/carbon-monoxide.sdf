@@ -1,19 +1,19 @@
 OPT/carbon-monoxide/carbon-monoxide3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -113.17127319 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    0.4825 O   0  3  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -0.6433 C   0  5  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.4862 O   0  3  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -0.6481 C   0  5  0  0  0  0  0  0  0  0  0  0
   2  1  3  0  0  0  0
 M  CHG  2   1   1   2  -1
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$

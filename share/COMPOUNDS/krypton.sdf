@@ -1,13 +1,13 @@
 krypton-g4.log.gz
  OpenBabel05151511463D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P G4 Int=UltraFine SCF(MaxCycle=1000) max
+Psi4 MP2/aug-cc-pvtz optimization, energy -463.18249138 Hartree
   1  0  0  0  0  0  0  0  0  0999 V2000
     0.0000    0.0000    0.0000 Kr  0  0  0  0  0  0  0  0  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-GFHFB2 (5D, 7F)
+aug-cc-pvtz
 
 $$$$

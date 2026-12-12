@@ -1,18 +1,18 @@
 OPT/oxygen/oxygen3-opt.log.gz
  OpenBabel07261715163D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -150.16819335 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    0.6028 O   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -0.6028 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.6235 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -0.6235 O   0  0  0  0  0  0  0  0  0  0  0  0
   2  1  2  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$

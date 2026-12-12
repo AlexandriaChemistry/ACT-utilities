@@ -1,18 +1,18 @@
 OPT/boron-nitride/boron-nitride3-opt.log.gz
  OpenBabel07261715143D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -79.28128288 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000   -0.7372 B   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    0.5265 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -0.7397 B   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.5815 N   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  3  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$

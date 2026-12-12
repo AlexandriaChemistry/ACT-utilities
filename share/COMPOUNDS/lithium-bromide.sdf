@@ -1,18 +1,18 @@
 OPT/lithium-bromide/lithium-bromide3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -2580.30598321 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000   -2.0070 Li  0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    0.1720 Br  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.9937 Li  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.1772 Br  0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
 
 $$$$
