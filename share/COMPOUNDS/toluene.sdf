@@ -39,4 +39,13 @@ Psi4
 >  <basis>
 aug-cc-pvtz
 
+>  <method>
+MP2
+
+>  <energy>
+-271.10560484
+
+>  <energy_unit>
+Hartree
+
 $$$$

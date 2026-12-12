@@ -32,5 +32,20 @@ M  END
 >  <input_name>  (1)
 2-aminoethanimidamide#
 
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-244.31619093
+
+>  <energy_unit>
+Hartree
+
 $$$$
 

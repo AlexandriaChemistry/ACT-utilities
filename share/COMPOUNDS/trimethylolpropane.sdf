@@ -57,4 +57,19 @@ M  END
 >  <MASTER>
         0    0    0    0    0    0    0    0   23    0   23    0
 
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-462.07605044
+
+>  <energy_unit>
+Hartree
+
 $$$$

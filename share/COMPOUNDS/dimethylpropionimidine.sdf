@@ -49,5 +49,20 @@ dimethylpropionimidne
 >  <formula>
 C5H12N2
 
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-306.77876238
+
+>  <energy_unit>
+Hartree
+
 $$$$
 

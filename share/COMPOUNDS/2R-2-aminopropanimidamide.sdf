@@ -35,5 +35,20 @@ M  END
 >  <compound>  (1)
 2R-2-aminopropanimidamide
 
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-283.56476072
+
+>  <energy_unit>
+Hartree
+
 $$$$
 

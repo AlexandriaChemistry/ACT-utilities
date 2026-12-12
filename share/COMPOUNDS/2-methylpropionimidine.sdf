@@ -43,5 +43,20 @@ CH3-CH(CH3)-C(=NH)-NH2
 >  <note>  (1)
 Connectivity inferred from interatomic distances; amidine form assigned.
 
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-267.53002660
+
+>  <energy_unit>
+Hartree
+
 $$$$
 ~    

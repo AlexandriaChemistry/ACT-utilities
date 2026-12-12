@@ -25,5 +25,20 @@ formidine
 >  <mult>  (1)
 1
 
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-149.78489216
+
+>  <energy_unit>
+Hartree
+
 $$$$
 

@@ -34,5 +34,20 @@ propionimidine
 >  <connectivity_note>  (1)
 Atom order preserved from ORCA input; encoded as CH3-CH2-C(=NH)-NH2
 
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-228.28189840
+
+>  <energy_unit>
+Hartree
+
 $$$$
 

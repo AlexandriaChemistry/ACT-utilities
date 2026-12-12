@@ -32,4 +32,19 @@ M  END
 >  <MOL Chiral Flag>
 0
 
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-306.71673312
+
+>  <energy_unit>
+Hartree
+
 $$$$

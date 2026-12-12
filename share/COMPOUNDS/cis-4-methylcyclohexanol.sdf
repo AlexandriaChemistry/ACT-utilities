@@ -47,4 +47,19 @@ Psi4 MP2/aug-cc-pvtz optimization, energy -349.84531720 Hartree
  19  7  1  0  0  0  0
  20  8  1  0  0  0  0
 M  END
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-349.84531720
+
+>  <energy_unit>
+Hartree
+
 $$$$
