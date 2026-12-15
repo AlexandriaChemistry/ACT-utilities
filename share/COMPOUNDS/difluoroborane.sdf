@@ -1,22 +1,28 @@
 OPT/difluoroborane/difluoroborane3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -225.01515929 Hartree
   4  3  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    0.4599 B   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    1.6449 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    1.1300   -0.2191 F   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000   -1.1300   -0.2191 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.4892 B   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    1.6661 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    1.1293   -0.1859 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000   -1.1293   -0.1859 F   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   3  1  1  0  0  0  0
   4  1  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-225.01515929
+
+>  <energy_unit>
+Hartree
 
 $$$$

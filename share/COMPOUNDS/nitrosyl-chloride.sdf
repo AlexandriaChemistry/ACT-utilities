@@ -1,20 +1,26 @@
 OPT/nitrosyl-chloride/nitrosyl-chloride3-opt.log.gz
  OpenBabel07261715163D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -589.48273025 Hartree
   3  2  0  0  0  0  0  0  0  0999 V2000
-   -0.5245   -0.9470    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.9800    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    1.1145    1.1548    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5185   -0.9387    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0070    1.0038    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    1.1274    1.1734    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   2  3  2  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-589.48273025
+
+>  <energy_unit>
+Hartree
 
 $$$$

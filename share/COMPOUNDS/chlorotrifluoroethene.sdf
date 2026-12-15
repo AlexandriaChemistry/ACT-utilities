@@ -1,13 +1,13 @@
 OPT/chlorotrifluoroethene/chlorotrifluoroethene3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -835.03545797 Hartree
   6  5  0  0  0  0  0  0  0  0999 V2000
-    1.7087    0.5651    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.4703    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.6385    1.6407    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.6836   -0.6644    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.1330   -1.8600    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
-   -2.0003   -0.7185    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+    1.7021    0.5582    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0147    0.4759    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6261    1.6384    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6695   -0.6574    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1153   -1.8424    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.9778   -0.7088    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   2  3  1  0  0  0  0
   2  4  2  0  0  0  0
@@ -15,12 +15,18 @@ Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
   4  6  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-835.03545797
+
+>  <energy_unit>
+Hartree
 
 $$$$

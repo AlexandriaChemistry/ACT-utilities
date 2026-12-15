@@ -1,15 +1,15 @@
 OPT/1122-tetrabromoethane/1122-tetrabromoethane3-opt.log.gz
  OpenBabel07261715143D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
+Psi4 MP2/aug-cc-pvtz optimization, energy -10368.30484078 Hartree
   8  7  0  0  0  0  0  0  0  0999 V2000
-    2.2563   -0.5436   -0.8364 Br  0  0  0  0  0  0  0  0  0  0  0  0
-    0.5937    0.4730   -0.5738 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.5275    1.1267   -1.4339 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.7052    1.6471    0.9757 Br  0  0  0  0  0  0  0  0  0  0  0  0
-   -0.5937   -0.4731   -0.5738 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.5275   -1.1267   -1.4339 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.7052   -1.6471    0.9757 Br  0  0  0  0  0  0  0  0  0  0  0  0
-   -2.2563    0.5436   -0.8364 Br  0  0  0  0  0  0  0  0  0  0  0  0
+    2.1950   -0.5522   -0.8067 Br  0  0  0  0  0  0  0  0  0  0  0  0
+    0.5902    0.4649   -0.6060 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.5208    1.1077   -1.4712 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6500    1.6004    0.9176 Br  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5889   -0.4650   -0.6059 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5204   -1.1081   -1.4715 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6497   -1.6007    0.9178 Br  0  0  0  0  0  0  0  0  0  0  0  0
+   -2.1955    0.5525   -0.8068 Br  0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   2  5  1  0  0  0  0
   2  4  1  0  0  0  0
@@ -19,12 +19,18 @@ Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
   8  5  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-10368.30484078
+
+>  <energy_unit>
+Hartree
 
 $$$$

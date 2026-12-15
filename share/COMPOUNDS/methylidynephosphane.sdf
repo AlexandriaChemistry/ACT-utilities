@@ -1,20 +1,26 @@
 OPT/methylidynephosphane/methylidynephosphane3-opt.log.gz
  OpenBabel07261715153D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+Psi4 MP2/aug-cc-pvtz optimization, energy -379.51834021 Hartree
   3  2  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000   -2.0700 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -0.9996 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    0.5379 P   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -2.1358 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.0707 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.4843 P   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   2  3  3  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-379.51834021
+
+>  <energy_unit>
+Hartree
 
 $$$$

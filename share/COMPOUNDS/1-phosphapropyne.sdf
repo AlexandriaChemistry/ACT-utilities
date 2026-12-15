@@ -1,13 +1,13 @@
 OPT/1-phosphapropyne/1-phosphapropyne3-opt.log.gz
  OpenBabel07261715203D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+Psi4 MP2/aug-cc-pvtz optimization, energy -418.77470181 Hartree
   6  5  0  0  0  0  0  0  0  0999 V2000
-    1.7523   -0.0001   -0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.2969    0.0001    0.0003 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.2483   -0.0000   -0.0000 P   0  0  0  0  0  0  0  0  0  0  0  0
-    2.1428    0.8778   -0.5203 H   0  0  0  0  0  0  0  0  0  0  0  0
-    2.1431   -0.8894   -0.5001 H   0  0  0  0  0  0  0  0  0  0  0  0
-    2.1440    0.0117    1.0198 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.8893    0.0001   -0.0002 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4375    0.0000    0.0001 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.1238    0.0000    0.0001 P   0  0  0  0  0  0  0  0  0  0  0  0
+    2.2774    0.8738   -0.5182 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.2775   -0.8853   -0.4981 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.2779    0.0116    1.0152 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   1  6  1  0  0  0  0
   3  2  3  0  0  0  0
@@ -15,12 +15,18 @@ Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
   5  1  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-418.77470181
+
+>  <energy_unit>
+Hartree
 
 $$$$

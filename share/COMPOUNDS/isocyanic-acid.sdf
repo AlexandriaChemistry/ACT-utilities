@@ -1,22 +1,28 @@
 OPT/isocyanic-acid/isocyanic-acid3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -168.46920806 Hartree
   4  3  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0493    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.3962   -1.0946    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.5167    1.0929    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
-    1.3606   -1.3766    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0365    0.0199    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4284   -1.1302    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4900    1.0633    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3909   -1.4097    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  2  0  0  0  0
   1  3  2  0  0  0  0
   2  4  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-168.46920806
+
+>  <energy_unit>
+Hartree
 
 $$$$

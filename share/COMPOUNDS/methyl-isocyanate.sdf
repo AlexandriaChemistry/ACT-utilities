@@ -1,14 +1,14 @@
 OPT/methyl-isocyanate/methyl-isocyanate3-opt.log.gz
  OpenBabel07261715153D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+Psi4 MP2/aug-cc-pvtz optimization, energy -207.70259028 Hartree
   7  6  0  0  0  0  0  0  0  0999 V2000
-   -1.3205   -1.1398    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000   -0.5684    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.5506    0.4928    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    1.2010    1.4695    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.8761   -0.8357    0.8877 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.8761   -0.8357   -0.8877 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.2365   -2.2239    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4066   -1.2088    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0944   -0.6371    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4592    0.4280    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.1230    1.4015    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.9563   -0.9024    0.8849 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.9563   -0.9024   -0.8849 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3176   -2.2883    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   1  7  1  0  0  0  0
   1  5  1  0  0  0  0
@@ -17,12 +17,18 @@ Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
   6  1  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-207.70259028
+
+>  <energy_unit>
+Hartree
 
 $$$$

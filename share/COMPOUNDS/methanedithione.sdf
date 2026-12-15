@@ -1,20 +1,26 @@
 OPT/methanedithione/methanedithione3-opt.log.gz
  OpenBabel07261715163D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -833.56146597 Hartree
   3  2  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    1.5574 S   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.5573 S   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    1.5571 S   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.5571 S   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
   2  3  2  0  0  0  0
   3  1  2  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-833.56146597
+
+>  <energy_unit>
+Hartree
 
 $$$$

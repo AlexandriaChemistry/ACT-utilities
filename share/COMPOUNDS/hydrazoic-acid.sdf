@@ -1,23 +1,29 @@
 OPT/hydrazoic-acid/hydrazoic-acid3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -164.57716889 Hartree
   4  3  0  0  0  0  0  0  0  0999 V2000
-   -0.2392    1.2111    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.1115    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0873   -1.1211    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    1.0631   -1.4099    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.2193    1.1885    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0282    0.0743    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.1129   -1.1589    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0866   -1.4446    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  2  0  0  0  0
   2  3  2  0  0  0  0
   3  4  1  0  0  0  0
 M  CHG  2   1  -1   2   1
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-164.57716889
+
+>  <energy_unit>
+Hartree
 
 $$$$

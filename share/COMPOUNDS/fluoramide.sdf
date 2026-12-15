@@ -1,22 +1,28 @@
 OPT/fluoramide/fluoramide3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -155.54389736 Hartree
   4  3  0  0  0  0  0  0  0  0999 V2000
-    0.9485    0.8120    0.4158 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.6826    0.0000   -0.1410 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.9485   -0.8120    0.4158 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.7417   -0.0000    0.0173 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0173    0.4368    0.8071 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.7497   -0.1172    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0173    0.4368   -0.8071 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6605    0.0401    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
   2  4  1  0  0  0  0
   2  1  1  0  0  0  0
   2  3  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-155.54389736
+
+>  <energy_unit>
+Hartree
 
 $$$$

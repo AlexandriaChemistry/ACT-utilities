@@ -1,24 +1,30 @@
 OPT/bromochlorofluoromethane/bromochlorofluoromethane3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -3170.88357209 Hartree
   5  4  0  0  1  0  0  0  0  0999 V2000
-    0.5771    0.4637    0.4124 C   0  0  1  0  0  0  0  0  0  0  0  0
-   -1.2132   -0.1861   -0.0282 Br  0  0  0  0  0  0  0  0  0  0  0  0
-    1.8419   -0.6867   -0.0674 Cl  0  0  0  0  0  0  0  0  0  0  0  0
-    0.7853    1.6453   -0.2029 F   0  0  0  0  0  0  0  0  0  0  0  0
-    0.6184    0.5959    1.4864 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6179    0.4616    0.4233 C   0  0  1  0  0  0  0  0  0  0  0  0
+   -1.1264   -0.1755   -0.0137 Br  0  0  0  0  0  0  0  0  0  0  0  0
+    1.8612   -0.6723   -0.0542 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.8277    1.6431   -0.1900 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6632    0.5995    1.4914 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  5  1  1  0  0  0
   2  1  1  0  0  0  0
   3  1  1  0  0  0  0
   4  1  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-3170.88357209
+
+>  <energy_unit>
+Hartree
 
 $$$$

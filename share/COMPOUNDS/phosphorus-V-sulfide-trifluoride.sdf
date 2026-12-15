@@ -1,24 +1,30 @@
 OPT/phosphorus-V-sulfide-trifluoride/phosphorus-V-sulfide-trifluoride3-opt.log.gz
  OpenBabel07261715183D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -1038.10580555 Hartree
   5  4  0  0  0  0  0  0  0  0999 V2000
-    0.1738   -0.0000    0.0000 P   0  0  0  0  0  0  0  0  0  0  0  0
-    0.9168    1.2256   -0.6174 F   0  0  0  0  0  0  0  0  0  0  0  0
-    0.9170   -1.1475   -0.7524 F   0  0  0  0  0  0  0  0  0  0  0  0
-    0.9168   -0.0779    1.3699 F   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.7102   -0.0000   -0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
+    0.1480    0.0000    0.0000 P   0  0  0  0  0  0  0  0  0  0  0  0
+    0.8857    1.2154   -0.6124 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.8858   -1.1380   -0.7463 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.8857   -0.0773    1.3588 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7223   -0.0001    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
   1  4  1  0  0  0  0
   2  1  1  0  0  0  0
   3  1  1  0  0  0  0
   5  1  2  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-1038.10580555
+
+>  <energy_unit>
+Hartree
 
 $$$$

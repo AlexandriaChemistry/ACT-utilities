@@ -1,9 +1,9 @@
 OPT/phosphorus-nitride/phosphorus-nitride3-opt.log.gz
  OpenBabel07261715163D
-Psi4 MP2/aug-cc-pvtz optimization, energy -395.59120713 Hartree
+Psi4 MP2/aug-cc-pvtz optimization, energy -395.59120710 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
     0.0000    0.0000    0.4741 P   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.0487 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.0486 N   0  0  0  0  0  0  0  0  0  0  0  0
   2  1  3  0  0  0  0
 M  END
 >  <program>
@@ -16,7 +16,7 @@ aug-cc-pvtz
 MP2
 
 >  <energy>
--395.59120713
+-395.59120710
 
 >  <energy_unit>
 Hartree

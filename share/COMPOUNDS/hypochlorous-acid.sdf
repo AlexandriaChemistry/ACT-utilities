@@ -1,20 +1,26 @@
 OPT/hypochlorous-acid/hypochlorous-acid3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -535.42140171 Hartree
   3  2  0  0  0  0  0  0  0  0999 V2000
-   -0.9054    1.3306    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0362    1.1090    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0362   -0.6002    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9181    1.3502    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0232    1.1344    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0158   -0.5578    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   2  3  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-535.42140171
+
+>  <energy_unit>
+Hartree
 
 $$$$

@@ -1,6 +1,6 @@
 OPT/bromine-chloride/bromine-chloride3-opt.log.gz
  OpenBabel07261715143D
-Psi4 MP2/aug-cc-pvtz optimization, energy -3032.46760117 Hartree
+Psi4 MP2/aug-cc-pvtz optimization, energy -3032.46760118 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
     0.0000    0.0000    0.6545 Br  0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000   -1.4772 Cl  0  0  0  0  0  0  0  0  0  0  0  0
@@ -16,7 +16,7 @@ aug-cc-pvtz
 MP2
 
 >  <energy>
--3032.46760117
+-3032.46760118
 
 >  <energy_unit>
 Hartree

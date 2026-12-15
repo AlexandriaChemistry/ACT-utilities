@@ -1,22 +1,28 @@
 OPT/thionylimide/thionylimide3-opt.log.gz
  OpenBabel07261715183D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -528.14109130 Hartree
   4  3  0  0  0  0  0  0  0  0999 V2000
-   -0.0339   -0.3907   -0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.2695    0.3897    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
-    1.2368    0.4707   -0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    2.0409   -0.1612    0.0003 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0007   -0.3952    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.2418    0.3793   -0.0001 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2724    0.4820    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0531   -0.1784    0.0002 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  2  0  0  0  0
   3  1  2  0  0  0  0
   3  4  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-528.14109130
+
+>  <energy_unit>
+Hartree
 
 $$$$

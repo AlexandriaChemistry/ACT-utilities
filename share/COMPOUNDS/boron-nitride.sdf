@@ -1,9 +1,9 @@
 OPT/boron-nitride/boron-nitride3-opt.log.gz
  OpenBabel07261715143D
-Psi4 MP2/aug-cc-pvtz optimization, energy -79.28128288 Hartree
+Psi4 MP2/aug-cc-pvtz optimization, energy -79.28137501 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000   -0.7397 B   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    0.5815 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -0.7394 B   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.5813 N   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  3  0  0  0  0
 M  END
 >  <program>
@@ -16,7 +16,7 @@ aug-cc-pvtz
 MP2
 
 >  <energy>
--79.28128288
+-79.28137501
 
 >  <energy_unit>
 Hartree

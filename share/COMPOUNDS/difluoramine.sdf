@@ -1,22 +1,28 @@
 OPT/difluoramine/difluoramine3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -254.63149865 Hartree
   4  3  0  0  0  0  0  0  0  0999 V2000
-   -0.9471    0.8781    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0379    0.5891    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0379   -0.2779    1.1010 F   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0379   -0.2779   -1.1010 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9596    0.8975    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0200    0.6128    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0181   -0.2496    1.0892 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0181   -0.2496   -1.0892 F   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   2  3  1  0  0  0  0
   4  2  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-254.63149865
+
+>  <energy_unit>
+Hartree
 
 $$$$

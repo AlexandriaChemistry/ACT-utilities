@@ -1,14 +1,14 @@
 OPT/2H-tetrazole/2H-tetrazole3-opt.log.gz
  OpenBabel07261715143D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
+Psi4 MP2/aug-cc-pvtz optimization, energy -257.91505344 Hartree
   7  7  0  0  0  0  0  0  0  0999 V2000
-    0.0000    1.0330    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    1.1164    0.3233    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.6297   -0.9073    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.7230   -0.9306    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.1096    0.3160    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    1.2447   -1.7887    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.0091    2.0408    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0219    1.0318    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    1.1351    0.3354    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6409   -0.9058    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6998   -0.9347    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0979    0.3251    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2601   -1.7783    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0116    2.0383    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   1  5  1  0  0  0  0
   1  7  1  0  0  0  0
@@ -18,12 +18,18 @@ Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
   4  5  2  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-257.91505344
+
+>  <energy_unit>
+Hartree
 
 $$$$

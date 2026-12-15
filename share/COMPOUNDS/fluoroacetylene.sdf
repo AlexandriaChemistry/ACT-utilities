@@ -1,22 +1,28 @@
 OPT/fluoroacetylene/fluoroacetylene3-opt.log.gz
  OpenBabel07261715153D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+Psi4 MP2/aug-cc-pvtz optimization, energy -176.32381768 Hartree
   4  3  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000   -2.3469 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.2871 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -0.0956 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    1.1825 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -2.4256 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.3730 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -0.1717 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    1.1043 F   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   2  3  3  0  0  0  0
   3  4  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-176.32381768
+
+>  <energy_unit>
+Hartree
 
 $$$$
