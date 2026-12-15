@@ -1,9 +1,9 @@
 OPT/hydrogen-chloride/hydrogen-chloride3-opt.log.gz
  OpenBabel07261715153D
-Psi4 MP2/aug-cc-pvtz optimization, energy -460.35100559 Hartree
+Psi4 MP2/aug-cc-pvtz optimization, energy -460.35100565 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
     0.0000    0.0000    0.0356 Cl  0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.2356 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.2353 H   0  0  0  0  0  0  0  0  0  0  0  0
   2  1  1  0  0  0  0
 M  END
 >  <program>
@@ -16,7 +16,7 @@ aug-cc-pvtz
 MP2
 
 >  <energy>
--460.35100559
+-460.35100565
 
 >  <energy_unit>
 Hartree

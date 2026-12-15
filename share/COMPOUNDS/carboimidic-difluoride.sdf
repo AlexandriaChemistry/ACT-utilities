@@ -1,24 +1,30 @@
 OPT/carboimidic-difluoride/carboimidic-difluoride3-opt.log.gz
  OpenBabel07261715173D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -292.81088613 Hartree
   5  4  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.1155    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.1571    1.3425    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.1360    1.6075    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.9308   -0.8355    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
-    1.1792   -0.4643    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0217    0.1557    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1715    1.3876    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.1539    1.6292    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9485   -0.7863    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+    1.1498   -0.4213    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  2  0  0  0  0
   1  4  1  0  0  0  0
   1  5  1  0  0  0  0
   2  3  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-292.81088613
+
+>  <energy_unit>
+Hartree
 
 $$$$

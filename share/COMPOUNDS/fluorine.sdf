@@ -1,9 +1,9 @@
 OPT/fluorine/fluorine3-opt.log.gz
  OpenBabel07261715153D
-Psi4 MP2/aug-cc-pvtz optimization, energy -199.31804682 Hartree
+Psi4 MP2/aug-cc-pvtz optimization, energy -199.31804690 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    0.6991 F   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -0.6991 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.6989 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -0.6989 F   0  0  0  0  0  0  0  0  0  0  0  0
   2  1  1  0  0  0  0
 M  END
 >  <program>
@@ -16,7 +16,7 @@ aug-cc-pvtz
 MP2
 
 >  <energy>
--199.31804682
+-199.31804690
 
 >  <energy_unit>
 Hartree

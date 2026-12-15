@@ -1,13 +1,13 @@
 OPT/bromotrifluoroethylene/bromotrifluoroethylene3-opt.log.gz
  OpenBabel07261715213D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+Psi4 MP2/aug-cc-pvtz optimization, energy -2948.03472097 Hartree
   6  5  0  0  0  0  0  0  0  0999 V2000
-   -1.1277   -0.9058    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
-   -0.6127    1.7740    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
-    2.0180   -0.5900    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
-    2.0979    1.5945    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.5886    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    1.3232    0.5274    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0646   -0.8643    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5835    1.7989    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0239   -0.5618    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+    2.1179    1.6129    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0229    0.6163    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3447    0.5558    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
   1  5  1  0  0  0  0
   2  5  1  0  0  0  0
   3  6  1  0  0  0  0
@@ -15,12 +15,18 @@ Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
   5  6  2  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-2948.03472097
+
+>  <energy_unit>
+Hartree
 
 $$$$

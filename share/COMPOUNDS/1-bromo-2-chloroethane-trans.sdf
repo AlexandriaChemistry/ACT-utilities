@@ -1,15 +1,15 @@
 OPT/1-bromo-2-chloroethane-trans/1-bromo-2-chloroethane-trans3-opt.log.gz
  OpenBabel07261715143D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
+Psi4 MP2/aug-cc-pvtz optimization, energy -3110.99151417 Hartree
   8  7  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.6451    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    1.2385   -0.2132    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    2.7040    0.8623    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
-   -1.5961   -0.5173    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
-   -0.0740    1.2596    0.8900 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.0740    1.2596   -0.8900 H   0  0  0  0  0  0  0  0  0  0  0  0
-    1.3055   -0.8320   -0.8881 H   0  0  0  0  0  0  0  0  0  0  0  0
-    1.3055   -0.8320    0.8881 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0747    0.6702    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3125   -0.1750    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.7373    0.8910    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4591   -0.4827    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0188    1.2879    0.8865 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0188    1.2879   -0.8865 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3626   -0.7967   -0.8854 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3626   -0.7967    0.8854 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   1  4  1  0  0  0  0
   1  5  1  0  0  0  0
@@ -19,12 +19,18 @@ Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Tight,Save,MaxCycl
   7  2  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-3110.99151417
+
+>  <energy_unit>
+Hartree
 
 $$$$

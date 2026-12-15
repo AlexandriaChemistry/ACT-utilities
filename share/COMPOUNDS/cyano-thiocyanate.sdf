@@ -1,24 +1,30 @@
 OPT/cyano-thiocyanate/cyano-thiocyanate3-opt.log.gz
  OpenBabel07261715183D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -583.14726341 Hartree
   5  4  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    0.9021 S   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    2.2466   -0.8608 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000   -2.2466   -0.8608 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    1.3023   -0.1985 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000   -1.3023   -0.1985 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.9291 S   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    2.2056   -0.8968 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000   -2.2056   -0.8968 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    1.2711   -0.1912 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000   -1.2711   -0.1912 C   0  0  0  0  0  0  0  0  0  0  0  0
   2  4  3  0  0  0  0
   3  5  3  0  0  0  0
   4  1  1  0  0  0  0
   5  1  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-583.14726341
+
+>  <energy_unit>
+Hartree
 
 $$$$

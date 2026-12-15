@@ -1,14 +1,14 @@
 OPT/125-thiadiazole/125-thiadiazole3-opt.log.gz
  OpenBabel07261715143D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+Psi4 MP2/aug-cc-pvtz optimization, energy -584.39464627 Hartree
   7  7  0  0  0  0  0  0  0  0999 V2000
-    0.0000   -1.1079    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
-    1.2467   -0.0306    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.7107    1.1716    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.7108    1.1716    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.2466   -0.0307    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.3434    2.0476    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
-    1.3432    2.0477    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000   -1.0476    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2470    0.0003    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6982    1.2201    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6983    1.2200    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.2470    0.0002    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.3350    2.0860    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3348    2.0861    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   1  5  1  0  0  0  0
   2  3  2  0  0  0  0
@@ -18,12 +18,18 @@ Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
   4  6  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-584.39464627
+
+>  <energy_unit>
+Hartree
 
 $$$$

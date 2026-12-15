@@ -1,9 +1,9 @@
 84878
   -OEChem-12152415463D
-
+Psi4 MP2/aug-cc-pvtz optimization, energy -129.40670263 Hartree
   2  1  0     0  0  0  0  0  0999 V2000
-    0.5380    0.0000    0.0000 O   0  3  0  0  0  0  0  0  0  0  0  0
-   -0.5380    0.0000    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.5031 O   0  3  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -0.5747 N   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  3  0  0  0  0
 M  CHG  1   1   1
 M  END
@@ -84,5 +84,20 @@ M  END
 10
 5
 2
+
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-129.40670263
+
+>  <energy_unit>
+Hartree
 
 $$$$

@@ -1,14 +1,14 @@
 OPT/33-difluorocyclopropene/33-difluorocyclopropene3-opt.log.gz
  OpenBabel07261715143D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+Psi4 MP2/aug-cc-pvtz optimization, energy -314.73529153 Hartree
   7  7  0  0  0  0  0  0  0  0999 V2000
-    1.1720   -0.0008    0.6562 C   0  0  0  0  0  0  0  0  0  0  0  0
-    1.1720    0.0008   -0.6562 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.1112    0.0000   -0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.9372    1.0909    0.0004 F   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.9372   -1.0909   -0.0004 F   0  0  0  0  0  0  0  0  0  0  0  0
-    1.7365   -0.0004    1.5722 H   0  0  0  0  0  0  0  0  0  0  0  0
-    1.7364    0.0004   -1.5722 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2328   -0.0003    0.6612 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2329    0.0003   -0.6612 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0423    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.8609    1.0845    0.0005 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.8609   -1.0845   -0.0004 F   0  0  0  0  0  0  0  0  0  0  0  0
+    1.8017   -0.0006    1.5689 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.8016    0.0006   -1.5689 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  6  1  0  0  0  0
   2  3  1  0  0  0  0
   2  1  2  0  0  0  0
@@ -18,12 +18,18 @@ Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
   7  2  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-314.73529153
+
+>  <energy_unit>
+Hartree
 
 $$$$

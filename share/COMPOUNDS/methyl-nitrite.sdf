@@ -1,14 +1,14 @@
 OPT/methyl-nitrite/methyl-nitrite3-opt.log.gz
  OpenBabel07261715183D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -244.69397364 Hartree
   7  6  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.6342    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
-    1.4622   -0.9288    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
-    0.3076   -0.7524    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.4231    0.8240    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.5717    1.8999    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.8703    0.3897    0.8932 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.8703    0.3897   -0.8932 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0730    0.6817    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3645   -0.8926    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    0.2027   -0.6923    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4947    0.8569    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.6512    1.9278    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.9323    0.4184    0.8905 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.9323    0.4184   -0.8905 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  3  1  0  0  0  0
   1  4  1  0  0  0  0
   2  3  2  0  0  0  0
@@ -17,12 +17,18 @@ Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
   7  4  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-244.69397364
+
+>  <energy_unit>
+Hartree
 
 $$$$

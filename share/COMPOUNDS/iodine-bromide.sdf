@@ -1,9 +1,9 @@
 OPT/iodine-bromide/iodine-bromide3-opt.log.gz
  OpenBabel07261715153D
-Psi4 MP2/aug-cc-pvtz optimization, energy -2867.65337331 Hartree
+Psi4 MP2/aug-cc-pvtz optimization, energy -2867.65337323 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    0.9432 I   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.5166 Br  0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.9430 I   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.5163 Br  0  0  0  0  0  0  0  0  0  0  0  0
   2  1  1  0  0  0  0
 M  END
 >  <program>
@@ -16,7 +16,7 @@ aug-cc-pvtz
 MP2
 
 >  <energy>
--2867.65337331
+-2867.65337323
 
 >  <energy_unit>
 Hartree

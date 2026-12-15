@@ -1,22 +1,28 @@
 OPT/fluorophosphine/fluorophosphine3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -441.88879722 Hartree
   4  3  0  0  0  0  0  0  0  0999 V2000
-   -0.8219   -1.0246    0.8226 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.5392   -0.0000   -0.1288 P   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.8218    1.0247    0.8225 H   0  0  0  0  0  0  0  0  0  0  0  0
-    1.0813   -0.0000    0.0319 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.8524   -1.0127    0.8466 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5774    0.0000   -0.0952 P   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.8523    1.0128    0.8465 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0318    0.0000    0.0654 F   0  0  0  0  0  0  0  0  0  0  0  0
   2  4  1  0  0  0  0
   2  3  1  0  0  0  0
   2  1  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-441.88879722
+
+>  <energy_unit>
+Hartree
 
 $$$$

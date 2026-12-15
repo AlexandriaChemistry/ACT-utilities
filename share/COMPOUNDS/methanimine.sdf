@@ -1,24 +1,30 @@
 OPT/methanimine/methanimine3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -94.48048326 Hartree
   5  4  0  0  0  0  0  0  0  0999 V2000
-    0.0560    0.5834    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0560   -0.6806    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.8939   -1.0529    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.8435    1.2064    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
-    1.0091    1.1106    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0290    0.6307    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0335   -0.6410    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9199   -0.9959    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.8691    1.2421    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.9777    1.1507    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  2  0  0  0  0
   1  4  1  0  0  0  0
   1  5  1  0  0  0  0
   2  3  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-94.48048326
+
+>  <energy_unit>
+Hartree
 
 $$$$

@@ -1,20 +1,26 @@
 OPT/cyanogen-iodide/cyanogen-iodide3-opt.log.gz
  OpenBabel07261715153D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+Psi4 MP2/aug-cc-pvtz optimization, energy -387.60134286 Hartree
   3  2  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000   -2.6387 N   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.4849 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    0.5166 I   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -2.7045 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.5328 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.4434 I   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  3  0  0  0  0
   2  3  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-387.60134286
+
+>  <energy_unit>
+Hartree
 
 $$$$

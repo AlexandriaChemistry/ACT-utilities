@@ -1,13 +1,13 @@
 OPT/dihydroxy-phosphine/dihydroxy-phosphine3-opt.log.gz
  OpenBabel07261715153D
-Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
+Psi4 MP2/aug-cc-pvtz optimization, energy -493.05890307 Hartree
   6  5  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.5207   -0.1425 P   0  0  0  0  0  0  0  0  0  0  0  0
-    1.3070   -0.4655    0.1449 O   0  0  0  0  0  0  0  0  0  0  0  0
-    1.7450   -0.7076   -0.6768 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.3070   -0.4655    0.1449 O   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.7450   -0.7077   -0.6768 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.0000    1.0526    1.1723 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.5042   -0.1455 P   0  0  0  0  0  0  0  0  0  0  0  0
+    1.2968   -0.4760    0.1471 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.7340   -0.7084   -0.6757 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.2968   -0.4760    0.1471 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7340   -0.7084   -0.6757 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    1.0309    1.1546 H   0  0  0  0  0  0  0  0  0  0  0  0
   1  4  1  0  0  0  0
   1  2  1  0  0  0  0
   1  6  1  0  0  0  0
@@ -15,12 +15,18 @@ Gaussian 03 #P B3LYP/gen Int(Grid=Ultrafine) maxdisk=40GB SCF(Save,MaxCycle=100)
   5  4  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 03, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-493.05890307
+
+>  <energy_unit>
+Hartree
 
 $$$$

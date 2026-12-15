@@ -2,8 +2,8 @@ OPT/iodine-fluoride/iodine-fluoride3-opt.log.gz
  OpenBabel07261715153D
 Psi4 MP2/aug-cc-pvtz optimization, energy -394.61823312 Hartree
   2  1  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    0.2494 I   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000   -1.6656 F   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.2493 I   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000   -1.6654 F   0  0  0  0  0  0  0  0  0  0  0  0
   2  1  1  0  0  0  0
 M  END
 >  <program>

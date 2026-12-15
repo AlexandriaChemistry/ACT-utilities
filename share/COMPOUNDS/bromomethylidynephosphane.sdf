@@ -1,20 +1,26 @@
 OPT/bromomethylidynephosphane/bromomethylidynephosphane3-opt.log.gz
  OpenBabel07261715223D
-Gaussian 09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafine) maxdisk=100GB SCF(Tight
+Psi4 MP2/aug-cc-pvtz optimization, energy -2951.67522124 Hartree
   3  2  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.7098    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.0002   -1.0896    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
-    0.0006    2.2585    0.0000 P   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1034   -0.7489    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.1410    1.0165    0.0000 Br  0  0  0  0  0  0  0  0  0  0  0  0
+   -0.3193   -2.2998    0.0000 P   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   1  3  3  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision A.02
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-2951.67522124
+
+>  <energy_unit>
+Hartree
 
 $$$$
