@@ -1,24 +1,30 @@
 OPT/diiodomethane/diiodomethane3-opt.log.gz
  OpenBabel07261715153D
-Gaussian lap/gaussian/09.d.01/g09/g09 #P B3LYP/gen Pseudo=Read Int(Grid=Ultrafin
+Psi4 MP2/aug-cc-pvtz optimization, energy -629.05541899 Hartree
   5  4  0  0  0  0  0  0  0  0999 V2000
-    1.8240   -0.0907    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    1.0508    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.0000    1.6540   -0.8959 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -0.0000    1.6540    0.8959 H   0  0  0  0  0  0  0  0  0  0  0  0
-   -1.8240   -0.0907    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0
+    1.7809    0.0000   -0.0641 I   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    1.0731 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.8903    1.6813 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000   -0.8903    1.6813 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7809    0.0000   -0.0641 I   0  0  0  0  0  0  0  0  0  0  0  0
   1  2  1  0  0  0  0
   2  5  1  0  0  0  0
   2  4  1  0  0  0  0
   3  2  1  0  0  0  0
 M  END
 >  <program>
-Gaussian 09, Revision D.01
+Psi4
 
 >  <basis>
-gen
+aug-cc-pvtz
 
 >  <method>
-B3LYP
+MP2
+
+>  <energy>
+-629.05541899
+
+>  <energy_unit>
+Hartree
 
 $$$$
