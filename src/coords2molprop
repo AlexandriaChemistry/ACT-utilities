@@ -61,6 +61,7 @@ def parseArguments():
     parser.add_argument("-qa", "--charge_a", help="charge of frag A", type=int, default=0)
     parser.add_argument("-qb", "--charge_b", help="charge of frag B", type=int, default=0)
 
+    parser.add_argument("-ff", "--forcefield", help="ACT force field file. Only its atom types are assigned: a rule of atom_bond.xml with another atom type is not used, as in ACT. Without it all rules are used, also those for the atom types of ions such as om and n2p, which older force fields lack", type=str, default=None)
     parser.add_argument("-v", "--verbose", help="write debug statements", action="store_true")
     defref = "Spoel2026a"
     parser.add_argument("-ref", "--reference", help="Reference, default "+defref, type=str, default=defref)
@@ -235,7 +236,7 @@ def read_xyz(args, infile:str, filetype:str, mp:Molprop, addBasics:bool, md:Mole
         
 def read_file(args, mp:Molprop, infile:str, addBasics:bool):
     # Create a molecule reader
-    md = MoleculeDict()
+    md = MoleculeDict(atomtypes=get_forcefield_atomtypes(args.forcefield) if args.forcefield else None)
     filetype = infile[-3:]
     if not md.read(infile, infile, filetype, args.charge_a + args.charge_b):
         print("Could not read file %s" % infile)

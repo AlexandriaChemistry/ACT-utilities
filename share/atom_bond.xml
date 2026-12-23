@@ -2,7 +2,257 @@
 <!DOCTYPE atombondDB.dtd PUBLIC "atombondDB.dtd" "atombondDB.dtd">
 <atombondtypes>
  <!-- Special cases with bond order overrides -->
-<atombondtype name="diaminomethylidene-ethyl-azanium" smarts="[#7](-[#6X4](-[H])-[H])(~[#6](~[#7](-[H])-[H])~[#7](-[H])-[H])-[H]" charge="1" multiplicity="1">
+  <!-- Cations with a charge that is shared by nitrogen atoms. They need the atom type n2p. -->
+  <atombondtype name="guanidinium_n2p" smarts="[#6X3;$([#6]=,:[#7X3+])](~[#7X3])(~[#7X3])~[#7X3]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="c2" atomnumber="6"/>
+      <atomtype index="1" name="n2p" atomnumber="7"/>
+      <atomtype index="2" name="n2p" atomnumber="7"/>
+      <atomtype index="3" name="n2p" atomnumber="7"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="amidinium_n2p" smarts="[#6X3;!$([#6](~[#7X3])(~[#7X3])~[#7X3])](=,:[#7X3+;!$([#7]~[-,-2,-3,-4])])-,:[#7X3;+0]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="c2" atomnumber="6"/>
+      <atomtype index="1" name="n2p" atomnumber="7"/>
+      <atomtype index="2" name="n2p" atomnumber="7"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <!-- Anions with a charge that is shared by terminal oxygen atoms. They need the atom type om.
+       The central atom has two, three or four terminal oxygen atoms, one or more of them with a charge. -->
+  <atombondtype name="nitrate" smarts="[#7X3;+1;$([#7](-[#8X1-])-[#8X1-])](~[#8X1])(~[#8X1])~[#8X1]" charge="-1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="n2" atomnumber="7"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+      <atomtype index="3" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="nitrite" smarts="[#7X2;+0;!$([#7X2](~[#8X1])(~[#8X1])~[#8X1]);$([#7X2]-[#8X1-])](~[#8X1])~[#8X1]" charge="-1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="n2" atomnumber="7"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="carbonate_om" smarts="[#6X3;+0;!$([#6X3](~[#8X1])(~[#8X1])(~[#8X1])~[#8X1]);$([#6X3]-[#8X1-])](~[#8X1])(~[#8X1])~[#8X1]" charge="-2" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="c2" atomnumber="6"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+      <atomtype index="3" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="carboxylate_om" smarts="[#6X3;+0;!$([#6X3](~[#8X1])(~[#8X1])~[#8X1]);$([#6X3]-[#8X1-])](~[#8X1])~[#8X1]" charge="-1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="c2" atomnumber="6"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="sulfate_om" smarts="[#16X4;+0;$([#16X4]-[#8X1-])](~[#8X1])(~[#8X1])(~[#8X1])~[#8X1]" charge="-2" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="s3" atomnumber="16"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+      <atomtype index="3" name="om" atomnumber="8"/>
+      <atomtype index="4" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+      <bondtype ai="0" aj="4" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="sulfonate_om" smarts="[#16;X3,X4;+0;!$([#16](~[#8X1])(~[#8X1])(~[#8X1])~[#8X1]);$([#16]-[#8X1-])](~[#8X1])(~[#8X1])~[#8X1]" charge="-1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="s3" atomnumber="16"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+      <atomtype index="3" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="sulfinate_om" smarts="[#16;X3,X4;+0;!$([#16](~[#8X1])(~[#8X1])~[#8X1]);$([#16]-[#8X1-])](~[#8X1])~[#8X1]" charge="-1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="s3" atomnumber="16"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="phosphate_om" smarts="[#15X4;+0;$([#15X4]-[#8X1-])](~[#8X1])(~[#8X1])(~[#8X1])~[#8X1]" charge="-3" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="p3" atomnumber="15"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+      <atomtype index="3" name="om" atomnumber="8"/>
+      <atomtype index="4" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+      <bondtype ai="0" aj="4" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="phosphonate_om" smarts="[#15X4;+0;!$([#15X4](~[#8X1])(~[#8X1])(~[#8X1])~[#8X1]);$([#15X4]-[#8X1-])](~[#8X1])(~[#8X1])~[#8X1]" charge="-2" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="p3" atomnumber="15"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+      <atomtype index="3" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="phosphinate_om" smarts="[#15X4;+0;!$([#15X4](~[#8X1])(~[#8X1])~[#8X1]);$([#15X4]-[#8X1-])](~[#8X1])~[#8X1]" charge="-1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="p3" atomnumber="15"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="selenate_om" smarts="[#34X4;+0;$([#34X4]-[#8X1-])](~[#8X1])(~[#8X1])(~[#8X1])~[#8X1]" charge="-2" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="se3" atomnumber="34"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+      <atomtype index="3" name="om" atomnumber="8"/>
+      <atomtype index="4" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+      <bondtype ai="0" aj="4" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="selenonate_om" smarts="[#34;X3,X4;+0;!$([#34](~[#8X1])(~[#8X1])(~[#8X1])~[#8X1]);$([#34]-[#8X1-])](~[#8X1])(~[#8X1])~[#8X1]" charge="-1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="se3" atomnumber="34"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+      <atomtype index="3" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="seleninate_om" smarts="[#34;X3,X4;+0;!$([#34](~[#8X1])(~[#8X1])~[#8X1]);$([#34]-[#8X1-])](~[#8X1])~[#8X1]" charge="-1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="se3" atomnumber="34"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="arsenate_om" smarts="[#33X4;+0;$([#33X4]-[#8X1-])](~[#8X1])(~[#8X1])(~[#8X1])~[#8X1]" charge="-3" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="as3" atomnumber="33"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+      <atomtype index="3" name="om" atomnumber="8"/>
+      <atomtype index="4" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+      <bondtype ai="0" aj="4" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="arsonate_om" smarts="[#33X4;+0;!$([#33X4](~[#8X1])(~[#8X1])(~[#8X1])~[#8X1]);$([#33X4]-[#8X1-])](~[#8X1])(~[#8X1])~[#8X1]" charge="-2" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="as3" atomnumber="33"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+      <atomtype index="3" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+      <bondtype ai="0" aj="3" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <atombondtype name="arsinate_om" smarts="[#33X4;+0;!$([#33X4](~[#8X1])(~[#8X1])~[#8X1]);$([#33X4]-[#8X1-])](~[#8X1])~[#8X1]" charge="-1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="as3" atomnumber="33"/>
+      <atomtype index="1" name="om" atomnumber="8"/>
+      <atomtype index="2" name="om" atomnumber="8"/>
+    </atomtypes>
+    <bondtypes>
+      <bondtype ai="0" aj="1" order="1.5"/>
+      <bondtype ai="0" aj="2" order="1.5"/>
+    </bondtypes>
+  </atombondtype>
+
+  <!-- The rules below are for force fields without the atom types n2p and om. -->
+  <atombondtype name="diaminomethylidene-ethyl-azanium" smarts="[#7](-[#6X4](-[H])-[H])(~[#6](~[#7](-[H])-[H])~[#7](-[H])-[H])-[H]" charge="1" multiplicity="1">
     <atomtypes>
       <atomtype index="0" name="n2" atomnumber="7"/>
       <atomtype index="1" name="c3" atomnumber="6"/>
@@ -166,7 +416,7 @@
     </bondtypes>
   </atombondtype>
 
-  <atombondtype name="water" smarts="[#8](-[#1])-[#1]" charge="0" multiplicity="1">
+  <atombondtype name="water" smarts="[#8X2;+0](-[#1])-[#1]" charge="0" multiplicity="1">
     <atomtypes>
       <atomtype index="0" name="ow" atomnumber="8"/>
       <atomtype index="1" name="hw" atomnumber="1"/>
@@ -299,6 +549,24 @@
     </atomtypes>
   </atombondtype>
 
+  <atombondtype name="hsi" smarts="[#1X1;$(*-[#14])]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="hsi" atomnumber="1"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="has" smarts="[#1X1;$(*-[#33])]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="has" atomnumber="1"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="hse" smarts="[#1X1;$(*-[#34])]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="hse" atomnumber="1"/>
+    </atomtypes>
+  </atombondtype>
+
   <atombondtype name="gaff_ha_generic" smarts="[#1X1]" charge="0" multiplicity="1">
     <atomtypes>
       <atomtype index="0" name="ha" atomnumber="1"/>
@@ -313,6 +581,19 @@
 
 
 <!-- CONSP elements -->
+  <!-- A cation, not next to an anion as in an ylide -->
+  <atombondtype name="p_sp2_+1" smarts="[#15+;^2;!$([#15]~[-,-2,-3,-4])]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="p2p" atomnumber="15"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="p_sp3_+1" smarts="[#15+;^3;!$([#15]~[-,-2,-3,-4])]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="p3p" atomnumber="15"/>
+    </atomtypes>
+  </atombondtype>
+
   <atombondtype name="p_sp" smarts="[#15;^1]" charge="0" multiplicity="1">
     <atomtypes>
       <atomtype index="0" name="p1" atomnumber="15"/>
@@ -336,6 +617,19 @@
   <atombondtype name="p_sp3_sp3d2" smarts="[#15;^5]" charge="0" multiplicity="1">
     <atomtypes>
       <atomtype index="0" name="p3" atomnumber="15"/>
+    </atomtypes>
+  </atombondtype>
+
+  <!-- A cation, not next to an anion as in a sulfoxide written with charges -->
+  <atombondtype name="s_sp2_+1" smarts="[#16+;^2;!$([#16]~[-,-2,-3,-4])]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="s2p" atomnumber="16"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="s_sp3_+1" smarts="[#16+;^3;!$([#16]~[-,-2,-3,-4])]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="s3p" atomnumber="16"/>
     </atomtypes>
   </atombondtype>
 
@@ -366,6 +660,66 @@
   </atombondtype>
 
 
+  <atombondtype name="as_sp" smarts="[#33;!X0;^1]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="as1" atomnumber="33"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="as_sp2" smarts="[#33;!X0;^2]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="as2" atomnumber="33"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="as_sp3" smarts="[#33;!X0;^3]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="as3" atomnumber="33"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="as_sp3_sp3d" smarts="[#33;!X0;^4]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="as3" atomnumber="33"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="as_sp3_sp3d2" smarts="[#33;!X0;^5]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="as3" atomnumber="33"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="se_sp" smarts="[#34;!X0;^1]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="se1" atomnumber="34"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="se_sp2" smarts="[#34;!X0;^2]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="se2" atomnumber="34"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="se_sp3" smarts="[#34;!X0;^3]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="se3" atomnumber="34"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="se_sp3_sp3d" smarts="[#34;!X0;^4]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="se3" atomnumber="34"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="se_sp3_sp3d2" smarts="[#34;!X0;^5]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="se3" atomnumber="34"/>
+    </atomtypes>
+  </atombondtype>
+
   <atombondtype name="c_sp" smarts="[#6;^1]" charge="0" multiplicity="1">
     <atomtypes>
       <atomtype index="0" name="c1" atomnumber="6"/>
@@ -392,6 +746,25 @@
     </atomtypes>
   </atombondtype>
 
+
+  <!-- A cation, not next to an anion as in a nitro group or an N-oxide -->
+  <atombondtype name="n_sp_+1" smarts="[#7+;^1;!$([#7]~[-,-2,-3,-4])]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="n1p" atomnumber="7"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="n_sp2_+1" smarts="[#7+;^2;!$([#7]~[-,-2,-3,-4])]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="n2p" atomnumber="7"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="n_sp2_shared_+1" smarts="[#7X3;+0;^2;$([#7]-,:[#6X3]=,:[#7+;^2;!$([#7]~[-,-2,-3,-4])])]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="n2p" atomnumber="7"/>
+    </atomtypes>
+  </atombondtype>
 
   <atombondtype name="n_sp3_+1" smarts="[#7+;^3]" charge="1" multiplicity="1">
     <atomtypes>
@@ -424,6 +797,32 @@
     </atomtypes>
   </atombondtype>
 
+
+  <!-- A terminal oxygen anion, not next to a cation as in a nitro group or an N-oxide -->
+  <atombondtype name="o_-1" smarts="[#8X1-;!$([#8]~[+,+2,+3,+4,+5,+6,+7])]" charge="-1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="om" atomnumber="8"/>
+    </atomtypes>
+  </atombondtype>
+
+  <!-- A cation, not next to an anion as in carbon monoxide -->
+  <atombondtype name="o_sp_+1" smarts="[#8+;^1;!$([#8]~[-,-2,-3,-4])]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="o1p" atomnumber="8"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="o_sp2_+1" smarts="[#8+;^2;!$([#8]~[-,-2,-3,-4])]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="o2p" atomnumber="8"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="o_sp3_+1" smarts="[#8+;^3;!$([#8]~[-,-2,-3,-4])]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="o3p" atomnumber="8"/>
+    </atomtypes>
+  </atombondtype>
 
   <atombondtype name="o_sp" smarts="[#8;^1]" charge="0" multiplicity="1">
     <atomtypes>
@@ -564,6 +963,36 @@
   </atombondtype>
 
   <!-- Group 14 -->
+  <atombondtype name="si_sp" smarts="[#14;!X0;^1]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="si1" atomnumber="14"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="si_sp2" smarts="[#14;!X0;^2]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="si2" atomnumber="14"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="si_sp3" smarts="[#14;!X0;^3]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="si3" atomnumber="14"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="si_sp3_sp3d" smarts="[#14;!X0;^4]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="si3" atomnumber="14"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="si_sp3_sp3d2" smarts="[#14;!X0;^5]" charge="0" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="si3" atomnumber="14"/>
+    </atomtypes>
+  </atombondtype>
+
   <atombondtype name="si_-4" smarts="[Si-4]" charge="-4" multiplicity="1">
     <atomtypes>
       <atomtype index="0" name="Si4-" atomnumber="14"/>
@@ -774,6 +1203,120 @@
   <atombondtype name="rn_+2" smarts="[Rn+2]" charge="2" multiplicity="1">
     <atomtypes>
       <atomtype index="0" name="Rn2+" atomnumber="86"/>
+    </atomtypes>
+  </atombondtype>
+  <!-- Transition metal ions, with the multiplicity of the free ion -->
+  <atombondtype name="v_+2" smarts="[V+2]" charge="2" multiplicity="4">
+    <atomtypes>
+      <atomtype index="0" name="V2+" atomnumber="23"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="v_+3" smarts="[V+3]" charge="3" multiplicity="3">
+    <atomtypes>
+      <atomtype index="0" name="V3+" atomnumber="23"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="v_+4" smarts="[V+4]" charge="4" multiplicity="2">
+    <atomtypes>
+      <atomtype index="0" name="V4+" atomnumber="23"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="v_+5" smarts="[V+5]" charge="5" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="V5+" atomnumber="23"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="cr_+2" smarts="[Cr+2]" charge="2" multiplicity="5">
+    <atomtypes>
+      <atomtype index="0" name="Cr2+" atomnumber="24"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="cr_+3" smarts="[Cr+3]" charge="3" multiplicity="4">
+    <atomtypes>
+      <atomtype index="0" name="Cr3+" atomnumber="24"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="cr_+6" smarts="[Cr+6]" charge="6" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="Cr6+" atomnumber="24"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="mn_+2" smarts="[Mn+2]" charge="2" multiplicity="6">
+    <atomtypes>
+      <atomtype index="0" name="Mn2+" atomnumber="25"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="mn_+3" smarts="[Mn+3]" charge="3" multiplicity="5">
+    <atomtypes>
+      <atomtype index="0" name="Mn3+" atomnumber="25"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="mn_+4" smarts="[Mn+4]" charge="4" multiplicity="4">
+    <atomtypes>
+      <atomtype index="0" name="Mn4+" atomnumber="25"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="mn_+7" smarts="[Mn+7]" charge="7" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="Mn7+" atomnumber="25"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="fe_+2" smarts="[Fe+2]" charge="2" multiplicity="5">
+    <atomtypes>
+      <atomtype index="0" name="Fe2+" atomnumber="26"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="fe_+3" smarts="[Fe+3]" charge="3" multiplicity="6">
+    <atomtypes>
+      <atomtype index="0" name="Fe3+" atomnumber="26"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="co_+2" smarts="[Co+2]" charge="2" multiplicity="4">
+    <atomtypes>
+      <atomtype index="0" name="Co2+" atomnumber="27"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="co_+3" smarts="[Co+3]" charge="3" multiplicity="5">
+    <atomtypes>
+      <atomtype index="0" name="Co3+" atomnumber="27"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="ni_+2" smarts="[Ni+2]" charge="2" multiplicity="3">
+    <atomtypes>
+      <atomtype index="0" name="Ni2+" atomnumber="28"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="cu_+1" smarts="[Cu+]" charge="1" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="Cu+" atomnumber="29"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="cu_+2" smarts="[Cu+2]" charge="2" multiplicity="2">
+    <atomtypes>
+      <atomtype index="0" name="Cu2+" atomnumber="29"/>
+    </atomtypes>
+  </atombondtype>
+
+  <atombondtype name="zn_+2" smarts="[Zn+2]" charge="2" multiplicity="1">
+    <atomtypes>
+      <atomtype index="0" name="Zn2+" atomnumber="30"/>
     </atomtypes>
   </atombondtype>
 </atombondtypes>

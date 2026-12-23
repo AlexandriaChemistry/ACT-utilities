@@ -62,8 +62,8 @@ jobs:
           # of the OpenMM interface are skipped, since they need alexandria
           # and OpenMM; the CI of ACT runs them.
           cd ../src/tests
-          python -m unittest -v test_coords2molprop 2>&1 | tee coords2molprop.log
+          python -m unittest -v test_coords2molprop test_atom_types 2>&1 | tee coords2molprop.log
           if grep -q "skipped" coords2molprop.log; then
-            echo "::error::The tests of coords2molprop were skipped"
+            echo "::error::The tests of coords2molprop or of the atom types were skipped"
             exit 1
           fi
