@@ -43,12 +43,23 @@ def get_order(order:str)->float:
         return orders[order]
     sys.exit("Unknown bond order '%s'" % order)
 
+# The rules of the atom_bond.xml files that were read, by file name and time of change
+abeCache = {}
+
 def get_atom_bond_xml()->list:
+    """
+    Return the rules of atom_bond.xml in the order of the file, each with
+    its SMARTS pattern compiled by RDKit under "pattern". The file is read
+    once, and again when it changes.
+    """
     xmlname = "atom_bond.xml"
     # Match C++ lookup order: CWD first, then the data directory
     dbname = act_library_filename(xmlname)
     if not os.path.exists(dbname):
         sys.exit("Cannot find %s" % xmlname)
+    key = ( os.path.abspath(dbname), os.path.getmtime(dbname) )
+    if key in abeCache:
+        return abeCache[key]
 
     with open(dbname) as fd:
         doc = xmltodict.parse(fd.read())
@@ -85,12 +96,32 @@ def get_atom_bond_xml()->list:
                                            "aj": mybtp["@aj"],
                                            "order": mybtp["@order"] })
 
+            ab["pattern"] = Chem.MolFromSmarts(ab["smarts"])
+            if ab["pattern"] is None:
+                sys.exit("Invalid SMARTS pattern '%s' for %s in %s" % ( ab["smarts"], ab["name"], dbname ))
             abe.append(ab)
+    abeCache.clear()
+    abeCache[key] = abe
     return abe
 
-# Elements that form monatomic ions, which are not bonded to other atoms
+def get_forcefield_atomtypes(filename:str)->set:
+    """
+    Return the names of the particle types in an ACT force field file, to
+    pass to MoleculeDict as the atom types that may be assigned.
+    """
+    import xml.etree.ElementTree as ET
+    types = set()
+    for _, elem in ET.iterparse(filename, events=( "start", )):
+        if elem.tag == "particletype" and elem.get("identifier"):
+            types.add(elem.get("identifier"))
+    return types
+
+# Elements that form monatomic ions, which are not bonded to other atoms.
+# The transition metals have more than one charge: that of an atom must
+# be in the file or, for a single atom, be the total charge.
 ionElements = { "Li", "Na", "K", "Rb", "Cs", "Be", "Mg", "Ca", "Sr", "Ba",
-                "F", "Cl", "Br", "I" }
+                "F", "Cl", "Br", "I",
+                "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn" }
 
 def determineBondsWithoutIons(m, charge:int):
     """
@@ -128,13 +159,35 @@ def determineBondsWithoutIons(m, charge:int):
 
 class MoleculeDict:
     '''Class to hold and extract molecule information'''
-    def __init__(self, verbose=False):
-        self.molecule = {}
-        self.atoms    = []
-        self.bonds    = {}
-        self.verbose  = verbose
-        self.charge   = 0
-        self.mol      = None
+    def __init__(self, verbose=False, atomtypes=None):
+        """
+        atomtypes: the names of the atom types of a force field, see
+        get_forcefield_atomtypes. A rule of atom_bond.xml that names another
+        atom type is not used, as in ACT, and the atoms get the type of a
+        later rule. That gives a force field without the atom types of ions
+        such as om and n2p the types that it has, for instance o2 for the
+        oxygens of a carboxylate. Without atomtypes all rules are used.
+        """
+        self.molecule  = {}
+        self.atoms     = []
+        self.bonds     = {}
+        self.verbose   = verbose
+        self.charge    = 0
+        self.mol       = None
+        self.atomtypes = set(atomtypes) if atomtypes is not None else None
+
+    def supported(self, ab:dict, oneH:bool)->bool:
+        """ Whether the force field has the atom types of a rule """
+        if self.atomtypes is None:
+            return True
+        for atype in ab[atomtypes]:
+            if atype["name"] in self.atomtypes:
+                continue
+            # A force field with one type for all hydrogens
+            if oneH and atype["atomnumber"] == "1" and "h" in self.atomtypes:
+                continue
+            return False
+        return True
 
     def lookUpSpecial(self, mol2, oneH:bool):
         abe = get_atom_bond_xml()
@@ -146,8 +199,9 @@ class MoleculeDict:
         bondAssigned = { b: False for b in self.bonds }
         # Check whether we have any of those special cases.
         for i in range(len(abe)):
-            # Make RDKit matcher for our pattern
-            pattern = Chem.MolFromSmarts(abe[i]["smarts"])
+            if not self.supported(abe[i], oneH):
+                continue
+            pattern = abe[i]["pattern"]
             if mol2.HasSubstructMatch(pattern):
                 # Loop over all matches, there may be more than one, e.g.
                 # a compound with two carboxylic groups.

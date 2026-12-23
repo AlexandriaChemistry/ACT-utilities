@@ -98,8 +98,8 @@ install(PROGRAMS annealing_plot.py calc_tip4p_dummy.py energy_distributions repl
 # Tests of the python scripts. The tests of the OpenMM interface need
 # alexandria, from the PATH or the environment variable ACT_ALEXANDRIA,
 # OpenMM, and the test data of ACT in the environment variable ACT_TESTDATA,
-# and are skipped without them; the test of coords2molprop is skipped
-# if RDKit cannot be imported.
+# and are skipped without them; the tests of coords2molprop and of the
+# atom types are skipped if RDKit cannot be imported.
 if(BUILD_TESTING)
     add_test(NAME ActOpenMMTest
              COMMAND ${Python3_EXECUTABLE} -m unittest -v test_act_openmm
@@ -115,6 +115,9 @@ if(BUILD_TESTING)
              WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
     add_test(NAME Coords2MolpropTest
              COMMAND ${Python3_EXECUTABLE} -m unittest -v test_coords2molprop
+             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+    add_test(NAME AtomTypesTest
+             COMMAND ${Python3_EXECUTABLE} -m unittest -v test_atom_types
              WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
     add_test(NAME ReadGaussianLogTest
              COMMAND ${Python3_EXECUTABLE} -m unittest -v test_read_gaussian_log

@@ -78,11 +78,11 @@ class Coords2MolpropTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.workDir, ignore_errors=True)
 
-    def run_script(self, inFile:str, chargeA:int=0):
+    def run_script(self, inFile:str, chargeA:int=0, extra:list=[]):
         """ Return the exit code and the formula and atoms of the fragments """
         outFile = os.path.join(self.workDir, "out.xml")
         result  = subprocess.run([ sys.executable, script, "-i", inFile, "-nA", "a", "-nB", "b",
-                                   "-qa", str(chargeA), "-o", outFile ],
+                                   "-qa", str(chargeA), "-o", outFile ] + extra,
                                  cwd=self.workDir, capture_output=True, text=True,
                                  env=dict(os.environ, PYTHONPATH=os.path.dirname(script),
                                           ACTDATA=dataDir))
@@ -134,10 +134,11 @@ class Coords2MolpropTest(unittest.TestCase):
                          self.run_script(pdb, chargeA=1))
         self.assertEqual([ ( 3, 2 ), ( 4, 2 ) ], self.bonds())
 
-    def test_guanidinium(self):
+    def guanidinium(self, n2:str, extra:list=[]):
         """
         The three bonds between carbon and nitrogen of guanidinium are
-        equivalent, with bond order 1.5 from the entry in atom_bond.xml
+        equivalent, with bond order 1.5 from the entry in atom_bond.xml.
+        n2 is the type of the nitrogens.
         """
         pdb = os.path.join(self.workDir, "guanidinium_water.pdb")
         writePdb(pdb, [ ( "C", 1, -0.007,  0.025, 0.0 ), ( "N", 1, -1.093, -0.750, 0.0 ),
@@ -149,7 +150,7 @@ class Coords2MolpropTest(unittest.TestCase):
                         ( "H", 2, -0.760,  0.000, 3.8 ) ])
         self.assertEqual((0, [ ( "CH6N3+", [ str(i) for i in range(1, 11) ] ),
                                ( "H2O", [ "11", "12", "13" ] ) ]),
-                         self.run_script(pdb, chargeA=1))
+                         self.run_script(pdb, chargeA=1, extra=extra))
         root   = ET.parse(os.path.join(self.workDir, "out.xml")).getroot()
         orders = { ( int(b.get("ai")), int(b.get("aj")) ): float(b.get("bondorder"))
                    for b in root.iter("bond") }
@@ -157,7 +158,21 @@ class Coords2MolpropTest(unittest.TestCase):
         for bond, order in orders.items():
             self.assertEqual(1.5 if 1 in bond else 1, order, msg="bond %s" % str(bond))
         obtypes = [ a.get("obtype") for a in root.iter("atom") ]
-        self.assertEqual([ "c2" ] + [ "n2" ]*3 + [ "hn" ]*6 + [ "ow", "hw", "hw" ], obtypes)
+        self.assertEqual([ "c2" ] + [ n2 ]*3 + [ "hn" ]*6 + [ "ow", "hw", "hw" ], obtypes)
+
+    def test_guanidinium(self):
+        """ The nitrogens share the charge and have the type n2p """
+        self.guanidinium("n2p")
+
+    def test_guanidinium_force_field(self):
+        """ A force field without the type n2p gets n2 with the option -ff """
+        ff = os.path.join(self.workDir, "ff.xml")
+        with open(ff, "w") as outf:
+            outf.write('<?xml version="1.0"?>\n<alexandria_chemistry>\n  <particletypes>\n')
+            for ptype in [ "c2", "n2", "hn", "ow", "hw" ]:
+                outf.write('    <particletype identifier="%s" type="Atom" description="%s"/>\n' % ( ptype, ptype ))
+            outf.write('  </particletypes>\n</alexandria_chemistry>\n')
+        self.guanidinium("n2", [ "-ff", ff ])
 
     def test_xyz(self):
         """ Without residues the compounds are found from the bonds """
