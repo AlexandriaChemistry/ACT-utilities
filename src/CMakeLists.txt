@@ -70,6 +70,7 @@ install(FILES molprops.py DESTINATION ${ACT_PYTHON_LIB_PATH})
 install(FILES molutils.py DESTINATION ${ACT_PYTHON_LIB_PATH})
 install(FILES ncia_reader_from_xyz.py DESTINATION ${ACT_PYTHON_LIB_PATH})
 install(FILES read_gaussian_log.py DESTINATION ${ACT_PYTHON_LIB_PATH})
+install(FILES selection_file.py DESTINATION ${ACT_PYTHON_LIB_PATH})
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/mol_csv_api.py DESTINATION ${ACT_PYTHON_LIB_PATH})
 
 # Executable scripts
@@ -121,5 +122,8 @@ if(BUILD_TESTING)
              WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
     add_test(NAME ReadGaussianLogTest
              COMMAND ${Python3_EXECUTABLE} -m unittest -v test_read_gaussian_log
+             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+    add_test(NAME SelectionFileTest
+             COMMAND ${Python3_EXECUTABLE} -m unittest -v test_selection_file
              WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
 endif()
