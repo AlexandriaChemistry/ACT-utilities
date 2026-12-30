@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 
 import argparse, random, os, sys
-from get_csv_rows import *
+
+# ACT python code
+sys.path.insert(1, "@ACT_PYTHON_LIB_PATH@")
+from selection_file import IGNORE, TRAIN, SelectionError, read_selection, reshuffle, write_selection
 
 def parse_args():
-    desc = "Randomly assign Train status to a selection file"
+    desc = """Randomly assign the compounds of a selection file to the Train and the Test set.
+    The compounds keep their weights, the optional third field of a line, and compounds
+    that are ignored stay ignored."""
     parser  = argparse.ArgumentParser(description=desc)
     parser.add_argument("-f", "--infile", help="Selection input file", type=str, default=None)
     parser.add_argument("-o", "--outfile", help="Selection output file", type=str, default=None)
     train = 0.3
     parser.add_argument("-train","--train", help="Fraction training compounds, default "+str(train), type=float, default=train)
+    parser.add_argument("-seed", "--seed", help="Seed for the random numbers, to get the same selection each time. Default a different one each time", type=int, default=None)
     args = parser.parse_args()
     return args
 
@@ -20,15 +26,15 @@ if __name__ == "__main__":
         sys.exit("Please pass an infile name")
     if not args.outfile:
         sys.exit("Please pass an outfile name")
-    ntrain = 0
-    ntotal = 0
-    with open(args.outfile, "w") as outf:
-        for row in get_csv_rows(args.infile, 2, comment='%'):
-            ntotal += 1
-            r = random.uniform(0, 1)
-            if r < args.train:
-                outf.write("%s|Train\n" % row[0])
-                ntrain += 1
-            else:
-                outf.write("%s|Test\n" % row[0])
+    try:
+        entries = read_selection(args.infile)
+    except SelectionError as error:
+        sys.exit(str(error))
+    shuffled = reshuffle(entries, args.train, random.Random(args.seed))
+    write_selection(args.outfile, shuffled)
+    ntrain   = sum(1 for entry in shuffled if entry.dataset == TRAIN)
+    ntotal   = sum(1 for entry in shuffled if entry.dataset != IGNORE)
     print("Generated %s with %d Train compounds out of %d" % ( args.outfile, ntrain, ntotal ))
+    nignore  = len(shuffled) - ntotal
+    if nignore > 0:
+        print("%d compounds are ignored as in %s" % ( nignore, args.infile ))

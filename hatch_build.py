@@ -39,7 +39,7 @@ MODULES = [
     "atomic_heat_of_formation.py", "dofit.py", "elements.py",
     "get_csv_rows.py", "get_mol_dict.py", "jacobi.py", "mol_json.py",
     "molprops.py", "molutils.py", "ncia_reader_from_xyz.py",
-    "read_gaussian_log.py", "mol_csv_api.py.cmakein",
+    "read_gaussian_log.py", "selection_file.py", "mol_csv_api.py.cmakein",
 ]
 
 ## The scripts, from src

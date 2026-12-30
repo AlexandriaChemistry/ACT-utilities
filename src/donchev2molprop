@@ -6,20 +6,19 @@ import argparse, csv, gc, os, sys
 # to this script come first.
 sys.path.insert(1, "@ACT_PYTHON_LIB_PATH@")
 # ACT stuff
-from get_csv_rows import get_csv_rows
 from mol_csv_api  import Molecules
+from selection_file import TRAIN, read_selection, selected_names, selection_line
 import get_mol_dict as gmd
 import molprops     as mp
 
 debug = False
 
 def get_selection(selection:str)->list:
-    sel = []
-    if selection: 
-        for row in get_csv_rows(selection, 2):
-            if row[1] == "Train" or row[1] == "Test":
-                sel.append(row[0])
-    return sel
+    # The compounds for training and testing, those that are ignored or
+    # have weight zero are not used
+    if selection:
+        return selected_names(read_selection(selection))
+    return []
 
 missing_inchi = {}
 missing_smile = {}
@@ -235,7 +234,7 @@ def convert(csv_file:str, outfile:str, selection:str,
         mp1.set_molname(molname)
         # Add name to the dimer selection.
         if None != ds:
-            ds.write("%s|Train\n" % ( molname ))
+            ds.write(selection_line(molname, TRAIN) + "\n")
         filenames[fragnames[0]] = 1
         filenames[fragnames[1]] = 1
         # Done with the generic stuff for this molprop, now add all the experiments
@@ -287,7 +286,7 @@ def convert(csv_file:str, outfile:str, selection:str,
     if None != monomer_selection:
         with open(monomer_selection, "w") as ms:
             for fn in filenames.keys():
-                ms.write("%s|Train\n" % fn)
+                ms.write(selection_line(fn, TRAIN) + "\n")
     molprops.close()
 
 def parse_args():

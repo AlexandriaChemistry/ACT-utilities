@@ -13,6 +13,7 @@ This directory contains Python scripts and utilities that complement the C++ `al
 - **mol_json.py** — Reads and writes alexandria.json in UTF-8.
 - **get_mol_dict.py** — Builds a dictionary of molecules from a directory of structure files.
 - **get_csv_rows.py** — Extracts rows matching given criteria from ACT CSV output files.
+- **selection_file.py** — Reads and writes the selection files of ACT (compound, data set and optional weight), for all scripts that use them.
 - **jacobi.py** — Jacobi eigenvalue solver used for inertia-tensor diagonalisation.
 - **atomic_heat_of_formation.py** — Calculates heats of formation from atomisation energies and QM total energies.
 - **read_gaussian_log.py** — Parses Gaussian 16/09 log files to extract energies, geometries, frequencies, and multipoles.
@@ -37,6 +38,6 @@ This directory contains Python scripts and utilities that complement the C++ `al
 
 ### Selection and configuration
 - **molselect** (`molselect.cmakein`) — Command-line tool to select molecule subsets for training.
-- **reshuffle_selection** (`reshuffle_selection.cmakein`) — Randomly reshuffles a molecule selection file.
+- **reshuffle_selection** (`reshuffle_selection.cmakein`) — Randomly reshuffles a molecule selection file, keeping the weights of the compounds.
 
 Scripts ending in `.cmakein` are processed by CMake at build time to inject the correct installation paths.

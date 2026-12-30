@@ -12,6 +12,7 @@ sys.path.insert(1, "@ACT_PYTHON_LIB_PATH@")
 from actutils    import *
 from mol_csv_api import *
 from molutils    import *
+from selection_file import TEST, TRAIN, selection_line
 from datetime    import datetime
 try:
   import numpy as np
@@ -190,10 +191,10 @@ def filter_mols_by_class(mols, molclass):
 def write_selection(M, mols, probability, filename, MustHaveList):
   MustHave = []
   if MustHaveList:
-    MustHave = get_MustHavelist(M, MustHaveList)
+    MustHave = getMustHaveList(M, MustHaveList)
   with open(filename, "w") as f:
     for w in MustHave:
-      f.write("%s|Train\n" % w.filename[:-4])
+      f.write(selection_line(w.filename[:-4], TRAIN) + "\n")
       if w in mols:
         mols.remove(w)
     if len(mols) > 0:
@@ -202,9 +203,9 @@ def write_selection(M, mols, probability, filename, MustHaveList):
     for mol in mols:
       filename = Path(mol.filename).stem
       if np.random.uniform(0, 1) > probability:
-        f.write("%s|Train\n" % filename)
+        f.write(selection_line(filename, TRAIN) + "\n")
       else:
-        f.write("%s|Test\n" % filename)
+        f.write(selection_line(filename, TEST) + "\n")
   f.close()
 
 if __name__ == '__main__':
