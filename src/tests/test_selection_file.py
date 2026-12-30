@@ -86,13 +86,23 @@ class SelectionFileTest(unittest.TestCase):
         self.assertEqual([ "methanol" ], sf.selected_names(entries))
 
     def test_wrong_weight(self):
-        # Also digits of another script, that Python takes for a number
-        for weight in [ "-1", "-0.5", "abc", "2x", "1,5", "nan", "inf", " ", "1 2", "0x10", "1_0", "|", "\u0661" ]:
-            with self.assertRaises(sf.SelectionError, msg="'%s'" % weight) as raised:
-                self.parse("water|Train\nethanol|Train|%s\n" % weight)
-            # The compound and the line are named
-            self.assertIn("ethanol", str(raised.exception))
-            self.assertIn("line 2", str(raised.exception))
+        # A compound with a weight that alexandria cannot read is ignored,
+        # with a warning. Also digits of another script, that Python takes
+        # for a number.
+        for weight in [ "-1", "-0.5", "abc", "2x", "1,5", "nan", "inf", " ", "1 2", "0x10", "1_0", "\u0661" ]:
+            with self.subTest(weight=weight):
+                entries, messages = self.parse("water|Train\nethanol|Train|%s\nmethanol|Test|%s\nmethane|Train|2\n" %
+                                               ( weight, weight ))
+                self.assertEqual([ sf.SelectionEntry("water", sf.TRAIN), sf.SelectionEntry("ethanol", sf.IGNORE),
+                                   sf.SelectionEntry("methanol", sf.IGNORE), sf.SelectionEntry("methane", sf.TRAIN, 2) ],
+                                 entries)
+                self.assertEqual([ "water", "methane" ], sf.selected_names(entries))
+                # The compound, its weight and what it was meant for are told
+                self.assertEqual(2, messages.count("Warning: the weight"))
+                self.assertIn("the weight '%s' of ethanol in selection file test.dat" % weight, messages)
+                self.assertIn("it is ignored instead of used for Train", messages)
+                self.assertIn("it is ignored instead of used for Test", messages)
+        # A weight that a program gives is not written if it cannot be used
         for weight in [ -1, float("nan"), float("inf"), None, "x", True ]:
             with self.assertRaises(sf.SelectionError, msg=repr(weight)):
                 sf.SelectionEntry("water", sf.TRAIN, weight)
@@ -214,12 +224,13 @@ class ReshuffleSelectionTest(unittest.TestCase):
         # The same seed gives the same selection
         self.assertEqual(( 0, after ), self.run_script(text, [ "-train", "0.5", "-seed", "3" ])[:2])
 
-    def test_wrong_weight_stops(self):
-        code, after, output = self.run_script("water|Train|2\nethanol|Train|many\n")
-        self.assertNotEqual(0, code)
-        self.assertIsNone(after)
-        self.assertIn("ethanol", output)
-        self.assertIn("not a number", output)
+    def test_wrong_weight_is_ignored(self):
+        # As alexandria does: a warning, and the compound is not used
+        code, after, output = self.run_script("water|Train|2\nethanol|Train|many\n", [ "-train", "1" ])
+        self.assertEqual(0, code, output)
+        self.assertEqual([ sf.SelectionEntry("water", sf.TRAIN, 2), sf.SelectionEntry("ethanol", sf.IGNORE) ], after)
+        self.assertIn("Warning: the weight 'many' of ethanol", output)
+        self.assertIn("1 compounds are ignored", output)
 
 if __name__ == "__main__":
     unittest.main()

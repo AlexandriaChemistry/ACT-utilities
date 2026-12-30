@@ -128,8 +128,8 @@ def parse_selection(lines, source:str="selection", messages=sys.stderr)->list:
     them: a line needs two or three fields, a name and a data set of more
     than one character, and a known data set, other lines are skipped with a
     message. A compound with weight zero gets the data set Ignore, with a
-    message. A weight that is not a number, not finite or negative raises
-    a SelectionError.
+    message, and so does a compound with a weight that is not a number, not
+    finite or negative, with a warning.
     @param lines    The lines
     @param source   The name of the file, for the messages
     @param messages Where the messages go, None for nowhere
@@ -160,8 +160,12 @@ def parse_selection(lines, source:str="selection", messages=sys.stderr)->list:
         if len(fields) == 3:
             try:
                 weight = check_weight(fields[2], name)
-            except SelectionError as error:
-                raise SelectionError("%s, line %d of selection file %s" % ( error, number, source )) from None
+            except SelectionError:
+                # Not used, rather than used with a weight that was not meant
+                tell("Warning: the weight '%s' of %s in selection file %s is not a number that is zero or larger, it is ignored instead of used for %s" %
+                     ( fields[2], name, source, dataset ))
+                weight  = 1.0
+                dataset = IGNORE
             if weight == 0 and dataset != IGNORE:
                 tell("The weight of %s in selection file %s is zero, it is ignored instead of used for %s" %
                      ( name, source, dataset ))
