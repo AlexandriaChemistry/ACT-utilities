@@ -99,6 +99,13 @@ notLoading = '''
 import a_module_that_does_not_exist
 '''
 
+def testName(owner, method):
+    """The name that unittest gives a test of a class: the runner prints
+    what unittest prints, and that has the method once more from Python 3.11."""
+    if sys.version_info >= ( 3, 11 ):
+        return "%s (%s.%s)" % ( method, owner, method )
+    return "%s (%s)" % ( method, owner )
+
 class RunParallelTest(unittest.TestCase):
     def setUp(self):
         self.workDir = tempfile.mkdtemp()
@@ -124,8 +131,8 @@ class RunParallelTest(unittest.TestCase):
         self.assertIn("Ran 7 tests in ", result.stderr)
         self.assertIn("with 3 processes", result.stderr)
         self.assertIn("OK (skipped=1, expected failures=1)", result.stderr)
-        self.assertIn("test_one (sample_passing.First.test_one) ... ok", result.stderr)
-        self.assertIn("test_skipped (sample_passing.Skips.test_skipped) ... skipped 'not today'", result.stderr)
+        self.assertIn(testName("sample_passing.First", "test_one") + " ... ok", result.stderr)
+        self.assertIn(testName("sample_passing.Skips", "test_skipped") + " ... skipped 'not today'", result.stderr)
         # What a test that passes prints is not shown
         self.assertNotIn("printed by a test that passes", result.stdout + result.stderr)
 
@@ -153,12 +160,12 @@ class RunParallelTest(unittest.TestCase):
         self.assertEqual(1, result.returncode, result.stderr)
         self.assertIn("Ran 11 tests in ", result.stderr)
         self.assertIn("FAILED (failures=2, errors=1, skipped=1, expected failures=1)", result.stderr)
-        self.assertIn("FAIL: test_fails (sample_failing.Fails.test_fails)", result.stderr)
-        self.assertIn("ERROR: test_raises (sample_failing.Fails.test_raises)", result.stderr)
+        self.assertIn("FAIL: " + testName("sample_failing.Fails", "test_fails"), result.stderr)
+        self.assertIn("ERROR: " + testName("sample_failing.Fails", "test_raises"), result.stderr)
         self.assertIn("RuntimeError: raised by a test", result.stderr)
-        self.assertIn("FAIL: test_subtests (sample_failing.Fails.test_subtests) (i=1)", result.stderr)
-        self.assertIn("test_fails (sample_failing.Fails.test_fails) ... FAIL", result.stderr)
-        self.assertIn("test_passes (sample_failing.Fails.test_passes) ... ok", result.stderr)
+        self.assertIn("FAIL: " + testName("sample_failing.Fails", "test_subtests") + " (i=1)", result.stderr)
+        self.assertIn(testName("sample_failing.Fails", "test_fails") + " ... FAIL", result.stderr)
+        self.assertIn(testName("sample_failing.Fails", "test_passes") + " ... ok", result.stderr)
         # What the test that fails printed comes with its failure
         self.assertIn("printed by the test that fails", result.stderr)
         self.assertIn("Slowest test durations", result.stderr)
