@@ -126,4 +126,7 @@ if(BUILD_TESTING)
     add_test(NAME SelectionFileTest
              COMMAND ${Python3_EXECUTABLE} -m unittest -v test_selection_file
              WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+    add_test(NAME RunParallelTest
+             COMMAND ${Python3_EXECUTABLE} -m unittest -v test_run_parallel
+             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/tests)
 endif()

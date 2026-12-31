@@ -63,6 +63,13 @@ the directory `src/act/testdata` of its source code, in the environment
 variable `ACT_TESTDATA`. It is skipped without them, unless
 `ACT_REQUIRE_OPENMM` is set; the CI of ACT runs it.
 
+The tests of the OpenMM interface take some minutes on one core. The script
+`run_parallel.py` runs the tests that `python -m unittest discover` finds in
+several processes at once, by default one for each core, and reports as
+`unittest` does:
+
+    cd src/tests && python run_parallel.py -v -p "test_*openmm*.py"
+
 ## Version
 
 The version is not written in any file: it is that of the git tag
