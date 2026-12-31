@@ -2,7 +2,7 @@ OPT/hexafluoroacetone/hexafluoroacetone3-opt.log.gz
  OpenBabel07261715213D
 Psi4 MP2/aug-cc-pvtz optimization, energy -787.78983181 Hartree
  10  9  0  0  0  0  0  0  0  0999 V2000
-    1.3022   -0.0832    0.0016 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3023   -0.0832    0.0016 C   0  0  0  0  0  0  0  0  0  0  0  0
     0.0001    0.7302    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
    -1.3022   -0.0833   -0.0018 C   0  0  0  0  0  0  0  0  0  0  0  0
    -0.0001    1.9277    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
