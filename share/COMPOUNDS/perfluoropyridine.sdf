@@ -2,7 +2,7 @@ OPT/perfluoropyridine/perfluoropyridine3-opt.log.gz
  OpenBabel07261715173D
 Psi4 MP2/aug-cc-pvtz optimization, energy -743.62883969 Hartree
  11 11  0  0  0  0  0  0  0  0999 V2000
-    0.0000    0.0000    1.6355 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    1.6356 N   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    1.1247    0.9700 C   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    1.1947   -0.4097 C   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000   -1.1071 C   0  0  0  0  0  0  0  0  0  0  0  0
