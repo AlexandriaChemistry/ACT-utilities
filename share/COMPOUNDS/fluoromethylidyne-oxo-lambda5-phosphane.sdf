@@ -1,0 +1,28 @@
+fluoromethylidyne-oxo-lambda5-phosphane
+     RDKit          3D
+Psi4 MP2/aug-cc-pvtz optimization, energy -553.73843071 Hartree
+  4  3  0  0  0  0  0  0  0  0999 V2000
+   -2.0661    0.1293   -0.3830 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.8070    0.4175   -0.4051 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.5371   -0.2187    0.2285 P   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0194   -0.0432    0.3165 O   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  3  0
+  3  4  2  0
+M  END
+>  <program>
+Psi4
+
+>  <method>
+MP2
+
+>  <basis>
+aug-cc-pvtz
+
+>  <energy>
+-553.73843071
+
+>  <energy_unit>
+Hartree
+
+$$$$
